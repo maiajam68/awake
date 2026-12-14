@@ -197,7 +197,8 @@ h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.1vw,54px);lin
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;--p:0%}
 input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--moss) var(--p),var(--line) var(--p))}
 input[type=range]::-moz-range-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--moss) var(--p),var(--line) var(--p))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--moss);margin-top:-5.5px;border:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--moss);margin-top:-6.5px;border:0;transition:transform .15s var(--ease)}
+#seek{pointer-events:none}.track{touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none}.track.drag #seek::-webkit-slider-thumb{transform:scale(1.35)}.track.drag #seek::-moz-range-thumb{transform:scale(1.35)}
 input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--moss);border:0}
 .settle{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border-radius:99px;font-size:14px;font-weight:500;background:var(--chip)}
 @media (max-aspect-ratio:1/1){.caps{min-height:6em}.cap{font-size:clamp(22px,6vw,27px)}#sPlay{padding-bottom:calc(max(20px,env(safe-area-inset-bottom)) + 120px)}.bar{grid-template-columns:1fr auto;grid-template-areas:"t t" "c s";row-gap:4px}.track{grid-area:t}.ctrl{grid-area:c}.settle{grid-area:s}}
@@ -838,7 +839,7 @@ function showCap(i){
 }
 function lineAt(t){const T=V().t;for(let i=T.length-1;i>=0;i--){const nxt=T[i+1]?T[i+1][0]:V().d;if(t>=T[i][0]-.25&&t<Math.min(T[i][1]+1.3,nxt-.45))return i;if(t>=T[i][0])return -1}return -1}
 let tick=false;
-function loop(){if(!tick)return;const t=nar.currentTime||0,d=nar.duration||V().d;showCap(lineAt(t));const p=Math.min(1000,t/d*1000);const sk=$('#seek');if(!seeking){sk.value=p;sk.style.setProperty('--p',p/10+'%')}$('#tCur').textContent=fmt(t);requestAnimationFrame(loop)}
+function loop(){if(!tick)return;const t=nar.currentTime||0,d=nar.duration||V().d;if(!seeking)showCap(lineAt(t));const p=Math.min(1000,t/d*1000);const sk=$('#seek');if(!seeking){sk.value=p;sk.style.setProperty('--p',p/10+'%');$('#tCur').textContent=fmt(t)}requestAnimationFrame(loop)}
 let seeking=false;
 function playIcon(playing){$('#playIco').innerHTML=playing?'<path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z"/>':'<path d="M8 5.5v13l10.5-6.5z"/>';$('#bPlay').setAttribute('aria-label',playing?'Pause':'Play')}
 async function playNar(from){
@@ -859,6 +860,14 @@ $('#bSkip').onclick=()=>go('sSettle');
 const seek=$('#seek');
 seek.addEventListener('input',()=>{seeking=true;seek.style.setProperty('--p',seek.value/10+'%');const d=nar.duration||V().d;$('#tCur').textContent=fmt(seek.value/1000*d)});
 seek.addEventListener('change',()=>{const d=nar.duration||V().d;try{nar.currentTime=seek.value/1000*d}catch(e){}seeking=false;capIdx=-2});
+/* touch/mouse scrubbing: grab anywhere on the bar, follows the finger, captions update live */
+{const tr=seek.parentElement;let pid=null;
+ const at=e=>{const r=seek.getBoundingClientRect(),tw=16,f=Math.min(1,Math.max(0,(e.clientX-r.left-tw/2)/(r.width-tw)));const v=Math.round(f*1000),d=nar.duration||V().d,t=f*d;
+   seek.value=v;seek.style.setProperty('--p',v/10+'%');$('#tCur').textContent=fmt(t);showCap(lineAt(t));return t};
+ tr.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('span'))return;e.preventDefault();pid=e.pointerId;try{tr.setPointerCapture(pid)}catch(_){}seeking=true;tr.classList.add('drag');at(e)});
+ tr.addEventListener('pointermove',e=>{if(e.pointerId===pid)at(e)});
+ const end=e=>{if(e.pointerId!==pid)return;pid=null;tr.classList.remove('drag');const t=at(e);try{nar.currentTime=t}catch(_){}seeking=false;capIdx=-2;showCap(lineAt(t))};
+ tr.addEventListener('pointerup',end);tr.addEventListener('pointercancel',e=>{if(e.pointerId!==pid)return;pid=null;tr.classList.remove('drag');seeking=false;capIdx=-2});}
 
 /* reading */
 
