@@ -1,0 +1,200 @@
+{
+ "collection": "Ripples · First collection",
+ "note": "Original reflections inspired by Alan Watts; not direct quotations. '|' marks a phrase line break.",
+ "ripples": [
+  {
+   "id": "r1",
+   "n": 1,
+   "status": "live",
+   "title": "And Life Was Happening",
+   "theme": "Presence",
+   "lines": [
+    "We spend so much of our time|thinking about what's next.",
+    "Even when we're doing something we enjoy,|our minds are often somewhere else.",
+    "What's interesting is|that the future we're always looking forward to,|eventually becomes another ordinary day.",
+    "And perhaps these ordinary moments|aren't the spaces between the important ones.",
+    "They are life itself."
+   ],
+   "memo": "Ordinary moments are life itself.",
+   "art": "spring: teahouse-lantern-blossom-bowl / autumn: maple teahouse"
+  },
+  {
+   "id": "r2",
+   "n": 2,
+   "status": "draft",
+   "title": "The Sky Behind the Clouds",
+   "theme": "Awareness beyond thought",
+   "lines": [
+    "It's interesting how a single thought|can change the way the whole world feels.",
+    "The same room, the same people, the same day,|yet everything seems different.",
+    "And then another thought comes along,|and the world changes again.",
+    "Perhaps we don't need to take every thought|quite so seriously."
+   ],
+   "memo": "Not everything the mind says needs to be believed.",
+   "art": "ref: sky-behind-the-clouds-banner (Fuji with blossoms), full-size original needed"
+  },
+  {
+   "id": "r3",
+   "n": 3,
+   "status": "draft",
+   "title": "For the Joy of It",
+   "theme": "Non-striving · Life as play",
+   "lines": [
+    "When we listen to music,|we're not waiting for it to finish.",
+    "When we dance,|we're not trying to arrive at a particular place.",
+    "Yet somehow, we approach life|as though its meaning lies somewhere at the end.",
+    "What if the point of some things|is simply the experience of doing them?"
+   ],
+   "memo": "Not everything needs to lead somewhere.",
+   "art": "library: railway-crossing-sunset"
+  },
+  {
+   "id": "r4",
+   "n": 4,
+   "status": "draft",
+   "title": "A Little Less Certain",
+   "theme": "Living with uncertainty",
+   "lines": [
+    "We often think we'll enjoy life more|once we've figured everything out.",
+    "Once we know where we're going,|what comes next, and how things will turn out.",
+    "But some of the most beautiful experiences in life|are things we never could have planned.",
+    "Perhaps not knowing|is also part of what makes life interesting."
+   ],
+   "memo": "Leave a little room for the unexpected.",
+   "art": "library: autumn-teahouse-path"
+  },
+  {
+   "id": "r5",
+   "n": 5,
+   "status": "draft",
+   "title": "Already Part of It",
+   "theme": "Interconnectedness · Non-duality",
+   "lines": [
+    "We sometimes speak of nature|as though it's somewhere we go.",
+    "A forest, a mountain, the ocean.",
+    "But the air moving through our lungs,|the warmth of the sun on our skin,|even our own heartbeat.|All belong to the same natural world.",
+    "We were never really separate from it."
+   ],
+   "memo": "You are not separate from the world you admire.",
+   "art": "library: bamboo-grove-sunset"
+  },
+  {
+   "id": "r6",
+   "n": 6,
+   "status": "draft",
+   "title": "As Things Change",
+   "theme": "Impermanence · Letting go",
+   "lines": [
+    "We wish beautiful moments|would last a little longer.",
+    "A lovely evening, a conversation,|a certain time in our lives.",
+    "But perhaps part of what makes these moments precious|is that they don't last forever.",
+    "Like music, life gets much of its beauty|from the fact that it keeps moving."
+   ],
+   "memo": "Something doesn't have to last forever to be beautiful.",
+   "art": "ref: as-things-change-banner (boat at sunset), full-size original needed"
+  },
+  {
+   "id": "r7",
+   "n": 7,
+   "status": "draft",
+   "title": "In the Meantime",
+   "theme": "Self-acceptance · The endless pursuit of becoming",
+   "lines": [
+    "There's always another version of ourselves|we're trying to become.",
+    "A little wiser, more successful,|more confident, more at peace.",
+    "And there's nothing wrong with growing.",
+    "But while we're becoming someone else,|there's a person here, right now, experiencing this life.",
+    "That person is worth getting to know, too."
+   ],
+   "memo": "You don't have to become someone else to begin living.",
+   "art": "ref: in-the-meantime-banner (rain, hydrangea, cat), full-size original needed"
+  },
+  {
+   "id": "r8",
+   "n": 8,
+   "status": "backlog",
+   "title": "Seeing Again",
+   "theme": "Inspired by Jiddu Krishnamurti",
+   "lines": [
+    "Sometimes we know someone for so long|that we stop really seeing them.",
+    "The same happens with places,|familiar streets, even ourselves.",
+    "We begin to see what we remember|instead of what's actually there.",
+    "But everything is changing,|even the things we think we know by heart."
+   ],
+   "memo": "Even the familiar is new today.",
+   "art": "not yet chosen"
+  },
+  {
+   "id": "r9",
+   "n": 9,
+   "status": "backlog",
+   "title": "In Its Own Time",
+   "theme": "Inspired by Lao Tzu",
+   "lines": [
+    "A flower doesn't bloom faster|because we want it to.",
+    "And yet, we often expect ourselves|to grow according to a schedule.",
+    "To have everything figured out by a certain age.|To feel better by a certain day.",
+    "Perhaps some things simply need the space|to unfold in their own time."
+   ],
+   "memo": "Growth has its own rhythm.",
+   "art": "not yet chosen"
+  },
+  {
+   "id": "r10",
+   "n": 10,
+   "status": "backlog",
+   "title": "So Much to Notice",
+   "theme": "Inspired by Mary Oliver",
+   "lines": [
+    "A bird singing somewhere outside.",
+    "The way the afternoon light|falls across the floor.",
+    "The smell of the earth after rain.",
+    "None of these things need to happen for our benefit,|and yet we get to experience them.",
+    "There is something wonderful about that."
+   ],
+   "memo": "There is so much here already.",
+   "art": "not yet chosen"
+  },
+  {
+   "id": "r11",
+   "n": 11,
+   "status": "backlog",
+   "title": "Having and Being",
+   "theme": "Inspired by Erich Fromm",
+   "lines": [
+    "We collect photographs of beautiful places, books we want to read,|and things we hope will make our lives richer.",
+    "But owning something and experiencing it|are two different things.",
+    "Perhaps a rich life has less to do with how much we've gathered,|and more to do with how deeply we've experienced what is here."
+   ],
+   "memo": "A rich life is a deeply experienced life.",
+   "art": "not yet chosen"
+  },
+  {
+   "id": "r12",
+   "n": 12,
+   "status": "backlog",
+   "title": "Whose Dream Is It?",
+   "theme": "Inspired by Anthony de Mello",
+   "lines": [
+    "From an early age, we learn|what a good life is supposed to look like.",
+    "What we should achieve, what we should own,|who we should become.",
+    "And sometimes we spend years pursuing those things|without ever asking whether they truly matter to us.",
+    "It's an interesting question to leave open."
+   ],
+   "memo": "What does a good life mean to you?",
+   "art": "not yet chosen"
+  }
+ ],
+ "core_voices": [
+  "Alan Watts, the art of being alive",
+  "Jiddu Krishnamurti, the art of seeing",
+  "Lao Tzu, the art of letting life unfold",
+  "Thich Nhat Hanh, the art of being present",
+  "Anthony de Mello, the art of waking up",
+  "Mary Oliver, the art of noticing",
+  "Sohrab Sepehri, the art of seeing beauty in the ordinary"
+ ],
+ "ideas": [
+  "Behind the Thought: optional section showing the original concept, source and recommended reading for each Ripple"
+ ]
+}

@@ -1,0 +1,90 @@
+/* AWAKE Ripples service worker
+   - The app shell is cached on install, so the app opens offline.
+   - Paintings, narration and music are cached the first time they are used.
+   Bump VERSION whenever you deploy changed files. */
+const VERSION = 'awake-v10';
+const SHELL = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/apple-touch-icon.png',
+  'img/enso.png',
+  'img/enso-lg.png',
+  'img/scene.jpg',
+  'img/lantern.png',
+  'img/autumn/scene.jpg',
+  'img/autumn/lantern.png',
+  'img/autumn/thumb.jpg',
+  'img/library/teahouse-lantern-blossom-bowl.jpg',
+  'fonts/figtree-latin-400-normal.woff2',
+  'fonts/figtree-latin-500-normal.woff2',
+  'fonts/figtree-latin-600-normal.woff2',
+  'fonts/figtree-latin-700-normal.woff2',
+  'fonts/lora-latin-400-normal.woff2',
+  'fonts/lora-latin-500-normal.woff2',
+  'fonts/literata-latin-500-italic.woff2',
+  'fonts/literata-latin-600-italic.woff2',
+  'fonts/marcellus-latin-400-normal.woff2',
+  'audio/music-pad.mp3'
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // Audio elements send Range requests; serve them from a full cached copy.
+  const range = req.headers.get('range');
+  const isPage = req.mode === 'navigate';
+
+  if (isPage) {
+    // Network first for the page, so deploys show up; fall back to cache offline.
+    e.respondWith(
+      fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put('index.html', copy)); return r; })
+        .catch(() => caches.match('index.html'))
+    );
+    return;
+  }
+
+  e.respondWith((async () => {
+    const url = req.url.split('#')[0];
+    const cache = await caches.open(VERSION);
+    let hit = await cache.match(url, { ignoreSearch: true });
+    if (!hit) {
+      try {
+        const full = await fetch(url);
+        if (full.ok && full.status === 200) { await cache.put(url, full.clone()); hit = full; }
+        else return full;
+      } catch (err) {
+        return new Response('', { status: 504 });
+      }
+    }
+    if (!range) return hit;
+    // Build a 206 partial response from the cached file.
+    const buf = await hit.clone().arrayBuffer();
+    const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+    const start = m[1] ? parseInt(m[1], 10) : 0;
+    const end = m[2] ? Math.min(parseInt(m[2], 10), buf.byteLength - 1) : buf.byteLength - 1;
+    return new Response(buf.slice(start, end + 1), {
+      status: 206,
+      headers: {
+        'Content-Type': hit.headers.get('Content-Type') || 'audio/mpeg',
+        'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`,
+        'Content-Length': String(end - start + 1),
+        'Accept-Ranges': 'bytes'
+      }
+    });
+  })());
+});

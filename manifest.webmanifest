@@ -1,0 +1,75 @@
+{
+  "name": "AWAKE",
+  "short_name": "AWAKE",
+  "description": "The art of being alive. Begins with Ripples: short narrated reflections over living watercolor art.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbfaf7",
+  "theme_color": "#F7F0E5",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "And Life Was Happening",
+      "short_name": "And Life Was Happening",
+      "url": "./#r1",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "The Sky Behind the Clouds",
+      "short_name": "The Sky Behind the Cloud",
+      "url": "./#r2",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "For the Joy of It",
+      "short_name": "For the Joy of It",
+      "url": "./#r3",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "A Little Less Certain",
+      "short_name": "A Little Less Certain",
+      "url": "./#r4",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
