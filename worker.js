@@ -105,7 +105,8 @@ export class Hub extends DurableObject {
     this.sql = ctx.storage.sql;
     this.sql.exec(`CREATE TABLE IF NOT EXISTS subs(id TEXT PRIMARY KEY, endpoint TEXT, p256dh TEXT, auth TEXT, tz TEXT, origin TEXT, created INTEGER);
       CREATE TABLE IF NOT EXISTS rems(sub TEXT, rid TEXT, hhmm TEXT, rep TEXT, next_at INTEGER, PRIMARY KEY(sub, rid));
-      CREATE INDEX IF NOT EXISTS rems_next ON rems(next_at);`);
+      CREATE INDEX IF NOT EXISTS rems_next ON rems(next_at);
+      CREATE TABLE IF NOT EXISTS pools(sub TEXT PRIMARY KEY, items TEXT, ord TEXT, idx INTEGER);`);
   }
   async vapid() {
     let v = await this.ctx.storage.get("vapid");
@@ -117,7 +118,29 @@ export class Hub extends DurableObject {
     const row = this.sql.exec("SELECT MIN(next_at) AS t FROM rems").one();
     if (row && row.t) await this.ctx.storage.setAlarm(row.t); else await this.ctx.storage.deleteAlarm();
   }
-  payload(rid, tz, now) {
+  pickMemo(sub) {
+    const row = this.sql.exec("SELECT items, ord, idx FROM pools WHERE sub = ?", sub).toArray()[0];
+    if (!row) return null;
+    const items = JSON.parse(row.items || "[]"); if (!items.length) return null;
+    const ids = items.map((x) => x.id);
+    let ord = JSON.parse(row.ord || "[]"), idx = row.idx || 0;
+    const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    ord = ord.filter((id) => ids.includes(id));
+    if (idx >= ord.length || !ord.length) {           // cycle finished (or first run): new shuffle, no back-to-back repeat
+      const last = ord[ord.length - 1]; ord = shuffle(ids); idx = 0;
+      if (ord.length > 1 && ord[0] === last) [ord[0], ord[1]] = [ord[1], ord[0]];
+    }
+    const it = items.find((x) => x.id === ord[idx]);
+    this.sql.exec("UPDATE pools SET ord = ?, idx = ? WHERE sub = ?", JSON.stringify(ord), idx + 1, sub);
+    return it;
+  }
+  payload(rid, tz, now, sub) {
+    if (rid === "memo") {
+      const it = sub && this.pickMemo(sub);
+      if (it && it.kind === "note") return { title: "From your notes", body: it.text, url: "./#" + (RIPS[it.rid] ? it.rid : "r1"), tag: "awake-memo" };
+      if (it && RIPS[it.id]) return { title: "A thought to carry", body: RIPS[it.id].m, url: "./#" + it.id, tag: "awake-memo" };
+      rid = "today";                                      // nothing chosen yet: fall back to today's Ripple
+    }
     if (rid === "today") {
       const id = todayIdIn(tz, now), r = RIPS[id];
       return { title: "Today’s Ripple", body: r.m, url: "./", tag: "awake-today" };
@@ -142,7 +165,7 @@ export class Hub extends DurableObject {
       const { sub, tz, rid, time, rep } = b;
       if (!sub || !sub.keys || !sub.keys.p256dh || !sub.keys.auth) return json({ error: "keys" }, 400);
       if (!validTz(tz)) return json({ error: "tz" }, 400);
-      if (!(rid === "today" || RIPS[rid])) return json({ error: "rid" }, 400);
+      if (!(rid === "today" || rid === "memo" || RIPS[rid])) return json({ error: "rid" }, 400);
       if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time || "")) return json({ error: "time" }, 400);
       if (!["daily", "weekdays", "once"].includes(rep)) return json({ error: "rep" }, 400);
       this.sql.exec("INSERT INTO subs(id, endpoint, p256dh, auth, tz, origin, created) VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET p256dh=excluded.p256dh, auth=excluded.auth, tz=excluded.tz, origin=excluded.origin",
@@ -153,6 +176,19 @@ export class Hub extends DurableObject {
       this.sql.exec("INSERT INTO rems(sub, rid, hhmm, rep, next_at) VALUES(?,?,?,?,?) ON CONFLICT(sub, rid) DO UPDATE SET hhmm=excluded.hhmm, rep=excluded.rep, next_at=excluded.next_at", id, rid, time, rep, next);
       await this.schedule();
       return json({ ok: true, next, reminders: this.remindersFor(id) });
+    }
+    if (path === "/api/push/pool") {
+      const raw = Array.isArray(b.items) ? b.items.slice(0, 200) : [];
+      const items = [];
+      for (const x of raw) {
+        if (!x || typeof x.id !== "string" || x.id.length > 40) continue;
+        if (RIPS[x.id]) items.push({ id: x.id, kind: "ripple" });
+        else if (x.kind === "note" && typeof x.text === "string" && x.text.trim()) items.push({ id: x.id, kind: "note", text: x.text.trim().slice(0, 300), rid: String(x.rid || "r1") });
+      }
+      const old = this.sql.exec("SELECT ord, idx FROM pools WHERE sub = ?", id).toArray()[0];
+      this.sql.exec("INSERT INTO pools(sub, items, ord, idx) VALUES(?,?,?,?) ON CONFLICT(sub) DO UPDATE SET items=excluded.items",
+        id, JSON.stringify(items), old ? old.ord : "[]", old ? old.idx : 0);
+      return json({ ok: true, count: items.length });
     }
     if (path === "/api/push/list") return json({ reminders: this.remindersFor(id) });
     if (path === "/api/push/remove") {
@@ -175,9 +211,9 @@ export class Hub extends DurableObject {
     const vapid = due.length ? await this.vapid() : null;
     for (const d of due) {
       let status = 0;
-      try { status = await sendPush(vapid, d, this.payload(d.rid, d.tz, now), d.origin); } catch (e) { status = 0; }
+      try { status = await sendPush(vapid, d, this.payload(d.rid, d.tz, now, d.sub), d.origin); } catch (e) { status = 0; }
       if (status === 404 || status === 410) {           // device unsubscribed: forget it
-        this.sql.exec("DELETE FROM rems WHERE sub = ?", d.sub); this.sql.exec("DELETE FROM subs WHERE id = ?", d.sub); continue;
+        this.sql.exec("DELETE FROM rems WHERE sub = ?", d.sub); this.sql.exec("DELETE FROM pools WHERE sub = ?", d.sub); this.sql.exec("DELETE FROM subs WHERE id = ?", d.sub); continue;
       }
       if (d.rep === "once") this.sql.exec("DELETE FROM rems WHERE sub = ? AND rid = ?", d.sub, d.rid);
       else this.sql.exec("UPDATE rems SET next_at = ? WHERE sub = ? AND rid = ?", nextAt(d.tz, d.hhmm, d.rep, now + 60000), d.sub, d.rid);

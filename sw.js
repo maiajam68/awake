@@ -2,7 +2,7 @@
    - The app shell is cached on install, so the app opens offline.
    - Paintings, narration and music are cached the first time they are used.
    Bump VERSION whenever you deploy changed files. */
-const VERSION = 'awake-v17';
+const VERSION = 'awake-v18';
 const SHELL = [
   './',
   'index.html',

@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AWAKE">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="AWAKE Ripples: short narrated reflections over living watercolor art. Keep a thought, write a note, and carry a daily memo.">
+<meta name="description" content="AWAKE Ripples: short narrated reflections over living watercolor art. Keep a thought, write a note, and carry the thoughts you choose.">
 
 <link rel="preload" href="fonts/lora-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -262,7 +262,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .in-claude [data-remind]{display:none}
 .in-claude .acts{grid-template-columns:repeat(4,minmax(0,1fr))}
 .act[hidden]{display:none}
-.acts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:600px}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:480px;width:100%;margin-inline:auto}
 .act{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border-radius:18px;background:var(--chip);font-size:13.5px;font-weight:500;line-height:1.25;text-align:center;transition:background .3s,transform .35s var(--ease)}
 @media(hover:hover){.act:hover{transform:translateY(-2px);background:var(--chiph)}}
 .act.yes{background:var(--btn);color:var(--btntx)}
@@ -355,9 +355,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
         <div class="acts rise">
           <button class="act" id="aKeep"><svg viewBox="0 0 24 24" class="i"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span>Keep</span></button>
           <button class="act" id="aNote"><svg viewBox="0 0 24 24" class="i"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13 7l4 4"/></svg><span>Add a note</span></button>
-          <button class="act" id="aMemo"><svg viewBox="0 0 24 24" class="i"><path d="M4 17h16M7 17a5 5 0 0 1 10 0M12 6.5V8.5M5.6 9.6l1.4 1.4M18.4 9.6 17 11"/></svg><span>Daily memo</span></button>
+          <button class="act" id="aMemo"><svg viewBox="0 0 24 24" class="i"><path d="M4 17h16M7 17a5 5 0 0 1 10 0M12 6.5V8.5M5.6 9.6l1.4 1.4M18.4 9.6 17 11"/></svg><span>Add to my thoughts</span></button>
           <button class="act" id="aReplay"><svg viewBox="0 0 24 24" class="i"><path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M5 4.5v3.8h3.8"/></svg><span>Replay</span></button>
-          <button class="act" id="aRemind"><svg viewBox="0 0 24 24" class="i"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5h-14z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Remind me</span></button>
         </div>
         <button class="mynote rise" id="myNote" aria-label="Edit your note"><small>Your note <span class="ed"><svg viewBox="0 0 24 24" class="i" style="width:14px;height:14px"><path d="M15.5 4.5l4 4L9 19H5v-4z"/></svg>Edit</span></small><span id="myNoteTx"></span></button>
         <div class="rise next" id="nextBox"></div>
@@ -435,7 +434,7 @@ textarea{width:100%;min-height:180px;resize:vertical;border:1px solid var(--line
     <div class="sh-b">
       <p class="hint" style="margin:0 0 12px">On <i id="noteOn"></i></p>
       <textarea id="noteTx" placeholder="Anything that comes to mind…" aria-label="Note"></textarea>
-      <label class="chk"><input type="checkbox" class="sw" id="noteMemo"> Include this note in my daily memos</label>
+      <label class="chk"><input type="checkbox" class="sw" id="noteMemo"> Add this note to my thoughts</label>
     </div>
     <div class="sh-f"><button class="ghost" id="noteDel" hidden>Delete</button><button class="ghost" data-close>Cancel</button><button class="pri" id="noteSave">Save note</button></div>
   </div>
@@ -472,9 +471,9 @@ textarea{width:100%;min-height:180px;resize:vertical;border:1px solid var(--line
       <div class="seg mus" id="musicSeg"><button data-m="off">Off</button><button data-m="pad">Warm pad</button><button data-m="morning">Morning light</button><button data-m="evening">Evening calm</button></div>
       <div class="lbl">Levels</div>
       <div class="vol"><span>Voice</span><input type="range" id="vVol" min="0" max="100" aria-label="Voice volume"><span>Music</span><input type="range" id="mVol" min="0" max="100" aria-label="Music volume"></div>
-      <div class="lbl">Daily Ripple</div>
-      <div class="seg" id="dailySeg"><button data-d="off" aria-pressed="true">Off</button><button data-d="on" aria-pressed="false">Notify me</button></div>
-      <input type="time" id="dailyTime" value="08:30" class="tin" aria-label="Daily Ripple time" hidden>
+      <div class="lbl">Daily notification</div>
+      <div class="seg mus3" id="dailySeg"><button data-d="off" aria-pressed="true">Off</button><button data-d="today" aria-pressed="false">Today’s Ripple</button><button data-d="memo" aria-pressed="false">My thoughts</button></div>
+      <input type="time" id="dailyTime" value="08:30" class="tin" aria-label="Daily notification time" hidden>
       <p class="hint" id="dailyHint"></p>
       <details class="more"><summary>More: reflection font and season colors</summary>
       <div class="lbl">Reflection font</div>
@@ -718,7 +717,7 @@ function renderNext(){if(GIFT){$('#nextBox').innerHTML=`<p>This Ripple was sent 
    `<div class="row nextrow"><button class="upnext" data-go="${nx.id}"><img src="${thumbOf(nx)}" alt=""><span><small>${isT?'Explore another':esc(nx.theme.split(' · ')[0])}</small><b>${esc(nx.title)}</b></span></button><button class="sendb" data-send="1"><svg viewBox=\"0 0 24 24\" class=\"i\"><path d=\"M4 11.5 20 4l-6.5 16-2.5-6.5z\"/><path d=\"M11 13.5 20 4\"/></svg><span>Pass it on</span></button></div>`+
    `<div class="links"><button class="back" data-lib="1">All Ripples</button>${isT?'':'<button class="back" data-today="1">Back to today’s Ripple</button>'}</div>`}
 $('#nextBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.send){passOn(b);return}GIFT=false;if(b.dataset.go){setRipple(b.dataset.go);go('sToday')}else if(b.dataset.lib){openLib()}else if(b.dataset.today){setRipple(todayRip().id);go('sToday')}});
-function renderLib(){const tr=todayRip();$('#libGrid').innerHTML=RIP.map((r,i)=>(i===0||RIP[i-1].sec!==r.sec?`<h3 class="libsec"><span>${['I','II','III','IV','V'].indexOf(r.sec)+1}</span>${esc(SECS[r.sec])}</h3>`:'')+`<button class="card${r===CUR?' on':''}" data-rip="${r.id}"><img src="${thumbOf(r)}" alt="" loading="lazy"><span class="cb2"><b>${esc(r.title)}</b><span class="th">${esc(r.theme)}</span><span class="mt">${r===tr?'<span class="td">Today</span>':''}<span>about ${durOf(r)} sec</span>${S.kept[r.id]?'<span>Kept</span>':''}</span></span></button>`).join('')}
+function renderLib(){const tr=todayRip();$('#libGrid').innerHTML=RIP.map((r,i)=>(i===0||RIP[i-1].sec!==r.sec?`<h3 class="libsec">${esc(SECS[r.sec])}</h3>`:'')+`<button class="card${r===CUR?' on':''}" data-rip="${r.id}"><img src="${thumbOf(r)}" alt="" loading="lazy"><span class="cb2"><b>${esc(r.title)}</b><span class="th">${esc(r.theme)}</span><span class="mt">${r===tr?'<span class="td">Today</span>':''}<span>about ${durOf(r)} sec</span>${S.kept[r.id]?'<span>Kept</span>':''}</span></span></button>`).join('')}
 function openLib(){renderLib();go('sLib');$('#sLib').scrollTop=0}
 $('#libGrid').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;setRipple(b.dataset.rip);go('sToday')});
 $('#bLib').onclick=()=>{cur==='sLib'?go('sToday'):openLib()};
@@ -732,8 +731,8 @@ function openRemind(id){remId=id||CUR.id;const r=ripBy(remId);$('#remSrc').textC
   try{const t=localStorage.getItem('awake-remtime');if(t)$('#remTime').value=t}catch(e){}
   $$('#remRep button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===remRep));remMode();sheet('shRemind')}
 $('#remRep').onclick=e=>{const b=e.target.closest('button');if(!b)return;remRep=b.dataset.r;$$('#remRep button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-$('#aRemind').onclick=()=>openRemind(CUR.id);
-if(window.claude){$('#aRemind').hidden=true;document.documentElement.classList.add('in-claude');const sg=$('#sendGo');if(sg)sg.lastChild.textContent='Copy message';const sc=$('#sendCopy');if(sc)sc.hidden=true}
+
+if(window.claude){document.documentElement.classList.add('in-claude');const sg=$('#sendGo');if(sg)sg.lastChild.textContent='Copy message';const sc=$('#sendCopy');if(sc)sc.hidden=true}
 /* deep links: #r1 … #r7 open that Ripple */
 function openFromHash(){const h=location.hash.slice(1);if(isRip(h)){setRipple(h);go('sToday')}}
 addEventListener('hashchange',openFromHash);
@@ -770,18 +769,34 @@ $('#remPush').onclick=async()=>{const b=$('#remPush'),time=$('#remTime').value||
   catch(e){pushErr(e)}finally{b.disabled=false}};
 $('#remOk').onclick=()=>closeSheet();
 $('#remOff').onclick=async()=>{try{await dropReminder(remId);closeSheet();toast('Reminder turned off')}catch(e){pushErr(e)}};
+const dailyMode=()=>PUSH.rems.memo?'memo':PUSH.rems.today?'today':'off';
+function poolItems(){return S.pool.map(id=>isRip(id)?{id}:(S.notes[id]&&S.notes[id].text?{id,kind:'note',text:S.notes[id].text,rid:S.notes[id].rid||'r1'}:null)).filter(Boolean)}
+let poolSig='';
+async function syncPool(force){if(!PUSH.ok||dailyMode()!=='memo')return;const items=poolItems(),sig=JSON.stringify(items);if(!force&&sig===poolSig)return;
+  try{const s=await pushSub(false);if(!s)return;await papi('pool',{endpoint:s.endpoint,items});poolSig=sig}catch(e){}}
+let poolT=0;const _save=saveState;saveState=function(){_save.apply(this,arguments);clearTimeout(poolT);poolT=setTimeout(()=>syncPool(false),1200)};
 function dailyUI(){
-  const seg=$('#dailySeg'),tm=$('#dailyTime'),hint=$('#dailyHint');if(!seg)return;const d=PUSH.rems.today;
-  if(!PUSH.ok){seg.hidden=true;tm.hidden=true;hint.textContent=(isIOS&&!isStandalone)?'Add AWAKE to your Home Screen (Share, then Add to Home Screen) and open it from there to get a gentle notification with each day’s Ripple.':'This browser can’t show notifications. Open AWAKE in Safari, Chrome or the installed app.';return}
-  seg.hidden=false;$$('#dailySeg button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.d==='on')===!!d));tm.hidden=!d;if(d)tm.value=d.time;
-  hint.innerHTML=d?'Each day’s Ripple arrives as a quiet notification at '+esc(fmtClock(d.time))+'. <button class="lnk" id="dailyTest">Send a test</button>':'A quiet notification with each day’s Ripple, at a time you choose.';
+  const seg=$('#dailySeg'),tm=$('#dailyTime'),hint=$('#dailyHint');if(!seg)return;const mode=dailyMode(),d=PUSH.rems[mode];
+  if(!PUSH.ok){seg.hidden=true;tm.hidden=true;hint.textContent=(isIOS&&!isStandalone)?'Add AWAKE to your Home Screen (Share, then Add to Home Screen) and open it from there to get one gentle notification a day.':'This browser can’t show notifications. Open AWAKE in Safari, Chrome or the installed app.';return}
+  seg.hidden=false;$$('#dailySeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===mode));tm.hidden=mode==='off';if(d)tm.value=d.time;
+  const n=poolItems().length;
+  const what=mode==='today'?'Each day’s Ripple':(n===1?'Your thought':n?'One of your '+n+' thoughts, shuffled,':'Today’s Ripple (until you add thoughts)');
+  hint.innerHTML=mode==='off'?'One quiet notification a day: today’s Ripple, or one of the thoughts you’ve added with “Add to my thoughts”.':
+    esc(what)+' arrives at '+esc(fmtClock(d.time))+'. <button class="lnk" id="dailyTest">Send a test</button>';
   const t=$('#dailyTest');if(t)t.onclick=async()=>{try{const s=await pushSub(false);const j=await papi('test',{endpoint:s.endpoint});toast(j.ok?'Test sent. It should arrive in a few seconds.':'The test didn’t go through ('+j.status+').')}catch(e){pushErr(e)}}}
-if($('#dailySeg'))$('#dailySeg').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const on=b.dataset.d==='on';if(on===!!PUSH.rems.today)return;
-  try{if(on){const t=$('#dailyTime').value||'08:30';await setReminder('today',t,'daily');toast('Each day’s Ripple will arrive at '+fmtClock(t))}else{await dropReminder('today');toast('Daily Ripple notifications off')}}catch(err){pushErr(err);dailyUI()}};
-if($('#dailyTime'))$('#dailyTime').onchange=async()=>{if(!PUSH.rems.today)return;try{await setReminder('today',$('#dailyTime').value||'08:30','daily');toast('Daily Ripple moved to '+fmtClock($('#dailyTime').value))}catch(e){pushErr(e)}};
+async function setDaily(mode,time){
+  if(mode==='off'){await dropReminder('today');await dropReminder('memo');return}
+  const other=mode==='today'?'memo':'today';
+  if(mode==='memo'){await setReminder('memo',time,'daily');await syncPool(true)}else await setReminder('today',time,'daily');
+  if(PUSH.rems[other])await dropReminder(other)}
+if($('#dailySeg'))$('#dailySeg').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.d;if(m===dailyMode())return;
+  try{const t=$('#dailyTime').value||'08:30';await setDaily(m,t);toast(m==='off'?'Daily notification off':m==='today'?'Each day’s Ripple will arrive at '+fmtClock(t):'Your thoughts will arrive one a day at '+fmtClock(t))}catch(err){pushErr(err);dailyUI()}};
+if($('#dailyTime'))$('#dailyTime').onchange=async()=>{const m=dailyMode();if(m==='off')return;const t=$('#dailyTime').value||'08:30';try{await setReminder(m,t,'daily');toast('Daily notification moved to '+fmtClock(t))}catch(e){pushErr(e)}};
 if(PUSH.ok){
   navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.type!=='open')return;try{closeSheet()}catch(x){}const h=new URL(d.url).hash.slice(1);setRipple(isRip(h)?h:todayRip().id);go('sToday')});
-  if(Notification.permission==='granted')pushSub(false).then(s=>s?papi('list',{endpoint:s.endpoint}).then(j=>syncRems(j.reminders)):syncRems([])).catch(()=>{});
+  if(Notification.permission==='granted')pushSub(false).then(async s=>{if(!s)return syncRems([]);let j=await papi('list',{endpoint:s.endpoint});
+    for(const x of j.reminders.filter(x=>x.rid!=='today'&&x.rid!=='memo'))j=await papi('remove',{endpoint:s.endpoint,rid:x.rid});
+    syncRems(j.reminders);syncPool(true)}).catch(()=>{});
 }
 if(!PUSH.ok&&!isIOS){const b=$('#aRemind');if(b)b.hidden=true}
 setTimeout(()=>{dailyUI();remBtn()},0);
@@ -966,14 +981,14 @@ addEventListener('resize',fitPhrases);document.fonts?.ready?.then(fitPhrases);se
 function renderSettle(){requestAnimationFrame(fitThought);remBtn();
   const k=!!S.kept[CUR.id], m=S.pool.includes(CUR.id);
   $('#aKeep').classList.toggle('yes',k);$('#aKeep span').textContent=k?'Kept':'Keep';$('#aKeep').setAttribute('aria-pressed',k);
-  $('#aMemo').classList.toggle('yes',m);$('#aMemo span').textContent=m?'In daily memos':'Daily memo';$('#aMemo').setAttribute('aria-pressed',m);
+  $('#aMemo').classList.toggle('yes',m);$('#aMemo span').textContent=m?'In my thoughts':'Add to my thoughts';$('#aMemo').setAttribute('aria-pressed',m);
   const n=Object.values(S.notes).filter(x=>(x.rid||'r1')===CUR.id).sort((a,b)=>b.at-a.at)[0];
   $('#myNote').classList.toggle('has',!!n);$('#myNoteTx').textContent=n?(n.text||'Empty note'):'';$('#myNoteTx').classList.toggle('emp',!!n&&!n.text);
   $('#aNote span').textContent=n?'Add another note':'Add a note';
   renderNext();renderBadge();
 }
 $('#aKeep').onclick=()=>{const id=CUR.id;if(S.kept[id]){delete S.kept[id];toast('Removed from your collection')}else{S.kept[id]=Date.now();toast('Kept in your collection')}saveState();renderSettle()};
-$('#aMemo').onclick=()=>{const id=CUR.id,i=S.pool.indexOf(id);if(i>=0){S.pool.splice(i,1);if(S.pin===id)S.pin=null;toast('Removed from daily memos')}else{S.pool.push(id);toast('Added to your daily memos')}saveState();renderSettle()};
+$('#aMemo').onclick=()=>{const id=CUR.id,i=S.pool.indexOf(id);if(i>=0){S.pool.splice(i,1);if(S.pin===id)S.pin=null;toast('Removed from your thoughts')}else{S.pool.push(id);toast('Added to your thoughts')}saveState();renderSettle()};
 $('#aReplay').onclick=()=>playNar(0);
 $('#aNote').onclick=()=>openNote(null);
 
@@ -981,7 +996,7 @@ $('#aNote').onclick=()=>openNote(null);
 function renderChip(){
   const m=todayMemo(); const d=new Date();
   if(m){$('#chipLb').textContent=S.pin===m.id?'Pinned memo':"Today's memo";$('#chipTx').textContent=m.text}
-  else{$('#chipLb').textContent='Your daily memos';$('#chipTx').textContent='Choose a thought to carry, and it will meet you here.'}
+  else{$('#chipLb').textContent='Your thoughts';$('#chipTx').textContent='Choose a thought to carry, and it will meet you here.'}
   renderBadge();
 }
 $('#chip').onclick=()=>{const m=todayMemo();if(!m){playNar(0);return}setRipple(m.kind==='note'?m.rid:m.id);go('sSettle')};
@@ -1015,10 +1030,10 @@ function renderColl(){
   const fmtD=ts=>new Date(ts).toLocaleDateString(undefined,{day:'numeric',month:'short'});
   let h=`<div class="lbl" style="margin-top:6px">On your home screen</div>
   <button class="widget" id="wPrev"><span class="art" role="img" aria-label="Watercolor teahouse"></span><span><small>${S.pin&&m&&S.pin===m.id?'Pinned':'Today'} · awake</small><b>${m?esc(m.text):'Your memo will appear here'}</b></span></button>
-  <p class="hint">Widget preview. Your daily memo rotates through the thoughts you choose, without repeats until each has appeared. Pin one to keep it in place.</p>`;
+  <p class="hint">Your thoughts rotate one per day, without repeats until each has appeared. Turn on Daily notification in Settings to receive them. Pin one to keep it here.</p>`;
   const row=x=>{const inP=S.pool.includes(x.id),pin=S.pin===x.id,note=x.kind==='note';
     return `<div class="item">${note?`<button class="qbtn" data-edit="${x.id}" aria-label="Edit note"><q class="${x.empty?'emp':''}">${x.empty?'Empty note':esc(x.text)}</q></button>`:`<q>${esc(x.text)}</q>`}<div class="src">${esc(note?'Note on '+x.src+' · '+fmtD(S.notes[x.id].at):x.src+(S.kept[x.id]?' · kept '+fmtD(S.kept[x.id]):''))}</div>
-    <div class="tools"><label class="chk"><input type="checkbox" class="sw" data-pool="${x.id}" ${inP?'checked':''} ${x.empty?'disabled':''}> Daily memo</label>
+    <div class="tools"><label class="chk"><input type="checkbox" class="sw" data-pool="${x.id}" ${inP?'checked':''} ${x.empty?'disabled':''}> My thoughts</label>
     <button class="tb" data-pin="${x.id}" aria-pressed="${pin}" ${inP?'':'disabled style="opacity:.45"'}>${pin?'Pinned':'Pin'}</button>
     ${note?`<button class="tb" data-edit="${x.id}">Edit</button>`:`<button class="tb" data-open="${x.id}">Open</button><button class="tb" data-remind="${x.id}">Remind</button>`}
     ${confirmDel===x.id?`<button class="tb warn" data-del="${x.id}">${note?'Delete':'Remove'}?</button><button class="tb" data-nodel="1">No</button>`:`<button class="tb" data-ask="${x.id}" aria-label="${note?'Delete note':'Remove from collection'}">${note?'Delete':'Remove'}</button>`}</div></div>`};
