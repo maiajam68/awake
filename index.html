@@ -443,13 +443,13 @@ textarea{width:100%;min-height:180px;resize:vertical;border:1px solid var(--line
     <div class="sh-h"><h2 id="remH">A gentle reminder</h2><button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" class="i"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="sh-b">
       <div class="rq"><small id="remSrc"></small><b id="remTx"></b></div>
-      <div class="lbl">Time</div>
+      <div id="remCtl"><div class="lbl">Time</div>
       <input type="time" id="remTime" value="08:30" class="tin" aria-label="Reminder time">
       <div class="lbl">Repeat</div>
-      <div class="seg mus3" id="remRep"><button data-r="daily" aria-pressed="true">Every day</button><button data-r="weekdays">Weekdays</button><button data-r="once">Once</button></div>
-      <p class="hint" id="remHint">Adds a short event with an alert to your phone's calendar. The event's link opens this Ripple.</p>
+      <div class="seg mus3" id="remRep"><button data-r="daily" aria-pressed="true">Every day</button><button data-r="weekdays">Weekdays</button><button data-r="once">Once</button></div></div>
+      <p class="hint" id="remHint"></p>
     </div>
-    <div class="sh-f"><button class="ghost" id="remG">Google Calendar</button><button class="pri" id="remIcs">Add to calendar</button><button class="ghost" id="remOff" hidden>Turn off</button><button class="pri" id="remPush" hidden>Notify me</button></div>
+    <div class="sh-f"><button class="ghost" id="remOff" hidden>Turn off</button><button class="pri" id="remOk" data-close hidden>OK</button><button class="pri" id="remPush" hidden>Notify me</button></div>
   </div>
   <div class="sheet" id="shSend" role="dialog" aria-modal="true" aria-labelledby="sendH">
     <div class="sh-h"><h2 id="sendH">Who might like this?</h2><button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" class="i"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -688,29 +688,12 @@ $('#bBrowse').onclick=openLib;
 $('#bToday').onclick=()=>{setRipple(todayRip().id)};
 
 
-/* ---------- calendar reminders ---------- */
+/* ---------- reminders ---------- */
 let remId='r1', remRep='daily';
-const pad2=n=>String(n).padStart(2,'0');
 function openRemind(id){remId=id||CUR.id;const r=ripBy(remId);$('#remSrc').textContent=r.title;$('#remTx').textContent=r.memo;
   try{const t=localStorage.getItem('awake-remtime');if(t)$('#remTime').value=t}catch(e){}
   $$('#remRep button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===remRep));remMode();sheet('shRemind')}
 $('#remRep').onclick=e=>{const b=e.target.closest('button');if(!b)return;remRep=b.dataset.r;$$('#remRep button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-function remStart(){const [h,m]=($('#remTime').value||'08:30').split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);if(d<=new Date())d.setDate(d.getDate()+1);
-  if(remRep==='weekdays')while([0,6].includes(d.getDay()))d.setDate(d.getDate()+1);return d}
-const icsDate=d=>d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate())+'T'+pad2(d.getHours())+pad2(d.getMinutes())+'00';
-const rrule=()=>remRep==='daily'?'RRULE:FREQ=DAILY':remRep==='weekdays'?'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR':'';
-const remLink=()=>location.origin+location.pathname.replace(/index\.html$/,'')+'#'+remId;
-const icsEsc=t=>String(t).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
-$('#remIcs').onclick=()=>{const r=ripBy(remId),st=remStart(),en=new Date(st.getTime()+5*60000),now=new Date();
-  try{localStorage.setItem('awake-remtime',$('#remTime').value)}catch(e){}
-  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AWAKE//Ripples//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+remId+'-'+now.getTime()+'@awake','DTSTAMP:'+now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),'DTSTART:'+icsDate(st),'DTEND:'+icsDate(en),rrule(),
-    'SUMMARY:'+icsEsc(r.memo),'DESCRIPTION:'+icsEsc('A thought to carry, from the Ripple "'+r.title+'".\nOpen it: '+remLink()),'URL:'+remLink(),
-    'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M','DESCRIPTION:'+icsEsc(r.memo),'END:VALARM','END:VEVENT','END:VCALENDAR'].filter(Boolean);
-  const blob=new Blob([L.join('\r\n')],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='awake-'+r.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
-  closeSheet();toast('Open the file to add it to your calendar')};
-$('#remG').onclick=()=>{const r=ripBy(remId),st=remStart(),en=new Date(st.getTime()+5*60000);try{localStorage.setItem('awake-remtime',$('#remTime').value)}catch(e){}
-  const q=new URLSearchParams({action:'TEMPLATE',text:r.memo,dates:icsDate(st)+'/'+icsDate(en),details:'A thought to carry, from the Ripple "'+r.title+'".\nOpen it: '+remLink()});if(rrule())q.set('recur',rrule());
-  window.open('https://calendar.google.com/calendar/render?'+q.toString(),'_blank','noopener');closeSheet()};
 $('#aRemind').onclick=()=>openRemind(CUR.id);
 if(window.claude){$('#aRemind').hidden=true;document.documentElement.classList.add('in-claude');const sg=$('#sendGo');if(sg)sg.lastChild.textContent='Copy message';const sc=$('#sendCopy');if(sc)sc.hidden=true}
 /* deep links: #r1 … #r7 open that Ripple */
@@ -739,14 +722,15 @@ const pushErr=e=>toast(e&&e.message==='denied'?'Notifications are off for AWAKE.
 function remBtn(){const b=$('#aRemind');if(!b||!CUR)return;const on=!!PUSH.rems[CUR.id];b.classList.toggle('yes',on);b.querySelector('span').textContent=on?'Reminder set':'Remind me'}
 function remMode(){
   const push=PUSH.ok,ex=PUSH.rems[remId];
-  $('#remG').hidden=push;$('#remIcs').hidden=push;$('#remPush').hidden=!push;$('#remOff').hidden=!(push&&ex);
+  $('#remCtl').hidden=!push;$('#remOk').hidden=push;$('#remPush').hidden=!push;$('#remOff').hidden=!(push&&ex);
   if(push){if(ex){$('#remTime').value=ex.time;remRep=ex.rep}$$('#remRep button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===remRep));
     $('#remPush').textContent=ex?'Update':'Notify me';
     $('#remHint').textContent=ex?'You’ll get a quiet notification '+repWords[ex.rep]+' at '+fmtClock(ex.time)+'. Tapping it opens this Ripple.':'A quiet notification at this time. Tapping it opens this Ripple.'}
-  else $('#remHint').textContent=(isIOS&&!isStandalone)?'Adds a calendar event with an alert. For a quiet notification instead, add AWAKE to your Home Screen (Share, then Add to Home Screen) and set the reminder from there.':'Adds a short event with an alert to your phone\'s calendar. The event\'s link opens this Ripple.'}
+  else $('#remHint').textContent='To get a gentle reminder for this Ripple, add AWAKE to your Home Screen (tap Share, then Add to Home Screen) and open it from there.'}
 $('#remPush').onclick=async()=>{const b=$('#remPush'),time=$('#remTime').value||'08:30',rep=remRep;b.disabled=true;
   try{await setReminder(remId,time,rep);try{localStorage.setItem('awake-remtime',time)}catch(e){}closeSheet();toast(rep==='once'?'You’ll get a gentle nudge at '+fmtClock(time):'A gentle nudge '+repWords[rep]+' at '+fmtClock(time))}
   catch(e){pushErr(e)}finally{b.disabled=false}};
+$('#remOk').onclick=()=>closeSheet();
 $('#remOff').onclick=async()=>{try{await dropReminder(remId);closeSheet();toast('Reminder turned off')}catch(e){pushErr(e)}};
 function dailyUI(){
   const seg=$('#dailySeg'),tm=$('#dailyTime'),hint=$('#dailyHint');if(!seg)return;const d=PUSH.rems.today;
@@ -761,6 +745,7 @@ if(PUSH.ok){
   navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.type!=='open')return;try{closeSheet()}catch(x){}const h=new URL(d.url).hash.slice(1);setRipple(isRip(h)?h:todayRip().id);go('sToday')});
   if(Notification.permission==='granted')pushSub(false).then(s=>s?papi('list',{endpoint:s.endpoint}).then(j=>syncRems(j.reminders)):syncRems([])).catch(()=>{});
 }
+if(!PUSH.ok&&!isIOS){const b=$('#aRemind');if(b)b.hidden=true}
 setTimeout(()=>{dailyUI();remBtn()},0);
 
 /* ---------- lock-screen controls (Media Session) ---------- */
