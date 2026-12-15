@@ -899,7 +899,7 @@ function go(id){if(id===cur)return;$('#'+cur).classList.remove('on');cur=id;requ
 
 /* narration */
 let settleT=0, capIdx=-2, capFlip=false;
-const V=()=>{const tv=TIM[CUR.id]||{},k=tv[P.voice]?P.voice:'bella',x=tv[k]||{t:[],d:30};return {src:'audio/'+CUR.id+'-'+k+'.mp3',t:x.t,d:x.d}};
+const V=()=>{const tv=TIM[CUR.id]||{},k=tv[P.voice]?P.voice:'bella',x=tv[k]||{t:[],d:30};return {src:'audio/'+CUR.id+'-'+k+'.mp3?v=2',t:x.t,d:x.d}};
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 function setSrc(){const want=V().src;if(!nar.src.endsWith(want)){nar.src=want;nar.load()}$('#tDur').textContent=fmt(V().d)}
 function showCap(i){
