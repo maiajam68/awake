@@ -4,7 +4,7 @@ AWAKE is the product. Ripples is its first space; Attention Garden, Mind Museum,
 
 ## Now (web app)
 
-- 12 Ripples with narration in two voices, seasonal colors and art, library, daily rotation
+- 50 Ripples in five sections, narration in two voices, seasonal colors and art, library, daily rotation, reminder notifications
 - Keep, notes, daily memo rotation, calendar reminders, offline install (PWA)
 
 ## Next: build it properly (about 4–6 weeks part-time to store-ready)

@@ -1,200 +1,688 @@
 {
- "collection": "Ripples · First collection",
- "note": "Original reflections inspired by Alan Watts; not direct quotations. '|' marks a phrase line break.",
- "ripples": [
-  {
-   "id": "r1",
-   "n": 1,
-   "status": "live",
-   "title": "And Life Was Happening",
-   "theme": "Presence",
-   "lines": [
-    "We spend so much of our time|thinking about what's next.",
-    "Even when we're doing something we enjoy,|our minds are often somewhere else.",
-    "What's interesting is|that the future we're always looking forward to,|eventually becomes another ordinary day.",
-    "And perhaps these ordinary moments|aren't the spaces between the important ones.",
-    "They are life itself."
-   ],
-   "memo": "Ordinary moments are life itself.",
-   "art": "spring: teahouse-lantern-blossom-bowl / autumn: maple teahouse"
-  },
-  {
-   "id": "r2",
-   "n": 2,
-   "status": "draft",
-   "title": "The Sky Behind the Clouds",
-   "theme": "Awareness beyond thought",
-   "lines": [
-    "It's interesting how a single thought|can change the way the whole world feels.",
-    "The same room, the same people, the same day,|yet everything seems different.",
-    "And then another thought comes along,|and the world changes again.",
-    "Perhaps we don't need to take every thought|quite so seriously."
-   ],
-   "memo": "Not everything the mind says needs to be believed.",
-   "art": "ref: sky-behind-the-clouds-banner (Fuji with blossoms), full-size original needed"
-  },
-  {
-   "id": "r3",
-   "n": 3,
-   "status": "draft",
-   "title": "For the Joy of It",
-   "theme": "Non-striving · Life as play",
-   "lines": [
-    "When we listen to music,|we're not waiting for it to finish.",
-    "When we dance,|we're not trying to arrive at a particular place.",
-    "Yet somehow, we approach life|as though its meaning lies somewhere at the end.",
-    "What if the point of some things|is simply the experience of doing them?"
-   ],
-   "memo": "Not everything needs to lead somewhere.",
-   "art": "library: railway-crossing-sunset"
-  },
-  {
-   "id": "r4",
-   "n": 4,
-   "status": "draft",
-   "title": "A Little Less Certain",
-   "theme": "Living with uncertainty",
-   "lines": [
-    "We often think we'll enjoy life more|once we've figured everything out.",
-    "Once we know where we're going,|what comes next, and how things will turn out.",
-    "But some of the most beautiful experiences in life|are things we never could have planned.",
-    "Perhaps not knowing|is also part of what makes life interesting."
-   ],
-   "memo": "Leave a little room for the unexpected.",
-   "art": "library: autumn-teahouse-path"
-  },
-  {
-   "id": "r5",
-   "n": 5,
-   "status": "draft",
-   "title": "Already Part of It",
-   "theme": "Interconnectedness · Non-duality",
-   "lines": [
-    "We sometimes speak of nature|as though it's somewhere we go.",
-    "A forest, a mountain, the ocean.",
-    "But the air moving through our lungs,|the warmth of the sun on our skin,|even our own heartbeat.|All belong to the same natural world.",
-    "We were never really separate from it."
-   ],
-   "memo": "You are not separate from the world you admire.",
-   "art": "library: bamboo-grove-sunset"
-  },
-  {
-   "id": "r6",
-   "n": 6,
-   "status": "draft",
-   "title": "As Things Change",
-   "theme": "Impermanence · Letting go",
-   "lines": [
-    "We wish beautiful moments|would last a little longer.",
-    "A lovely evening, a conversation,|a certain time in our lives.",
-    "But perhaps part of what makes these moments precious|is that they don't last forever.",
-    "Like music, life gets much of its beauty|from the fact that it keeps moving."
-   ],
-   "memo": "Something doesn't have to last forever to be beautiful.",
-   "art": "ref: as-things-change-banner (boat at sunset), full-size original needed"
-  },
-  {
-   "id": "r7",
-   "n": 7,
-   "status": "draft",
-   "title": "In the Meantime",
-   "theme": "Self-acceptance · The endless pursuit of becoming",
-   "lines": [
-    "There's always another version of ourselves|we're trying to become.",
-    "A little wiser, more successful,|more confident, more at peace.",
-    "And there's nothing wrong with growing.",
-    "But while we're becoming someone else,|there's a person here, right now, experiencing this life.",
-    "That person is worth getting to know, too."
-   ],
-   "memo": "You don't have to become someone else to begin living.",
-   "art": "ref: in-the-meantime-banner (rain, hydrangea, cat), full-size original needed"
-  },
-  {
-   "id": "r8",
-   "n": 8,
-   "status": "backlog",
-   "title": "Seeing Again",
-   "theme": "Inspired by Jiddu Krishnamurti",
-   "lines": [
-    "Sometimes we know someone for so long|that we stop really seeing them.",
-    "The same happens with places,|familiar streets, even ourselves.",
-    "We begin to see what we remember|instead of what's actually there.",
-    "But everything is changing,|even the things we think we know by heart."
-   ],
-   "memo": "Even the familiar is new today.",
-   "art": "not yet chosen"
-  },
-  {
-   "id": "r9",
-   "n": 9,
-   "status": "backlog",
-   "title": "In Its Own Time",
-   "theme": "Inspired by Lao Tzu",
-   "lines": [
-    "A flower doesn't bloom faster|because we want it to.",
-    "And yet, we often expect ourselves|to grow according to a schedule.",
-    "To have everything figured out by a certain age.|To feel better by a certain day.",
-    "Perhaps some things simply need the space|to unfold in their own time."
-   ],
-   "memo": "Growth has its own rhythm.",
-   "art": "not yet chosen"
-  },
-  {
-   "id": "r10",
-   "n": 10,
-   "status": "backlog",
-   "title": "So Much to Notice",
-   "theme": "Inspired by Mary Oliver",
-   "lines": [
-    "A bird singing somewhere outside.",
-    "The way the afternoon light|falls across the floor.",
-    "The smell of the earth after rain.",
-    "None of these things need to happen for our benefit,|and yet we get to experience them.",
-    "There is something wonderful about that."
-   ],
-   "memo": "There is so much here already.",
-   "art": "not yet chosen"
-  },
-  {
-   "id": "r11",
-   "n": 11,
-   "status": "backlog",
-   "title": "Having and Being",
-   "theme": "Inspired by Erich Fromm",
-   "lines": [
-    "We collect photographs of beautiful places, books we want to read,|and things we hope will make our lives richer.",
-    "But owning something and experiencing it|are two different things.",
-    "Perhaps a rich life has less to do with how much we've gathered,|and more to do with how deeply we've experienced what is here."
-   ],
-   "memo": "A rich life is a deeply experienced life.",
-   "art": "not yet chosen"
-  },
-  {
-   "id": "r12",
-   "n": 12,
-   "status": "backlog",
-   "title": "Whose Dream Is It?",
-   "theme": "Inspired by Anthony de Mello",
-   "lines": [
-    "From an early age, we learn|what a good life is supposed to look like.",
-    "What we should achieve, what we should own,|who we should become.",
-    "And sometimes we spend years pursuing those things|without ever asking whether they truly matter to us.",
-    "It's an interesting question to leave open."
-   ],
-   "memo": "What does a good life mean to you?",
-   "art": "not yet chosen"
+  "collection": "Ripples · First collection",
+  "note": "Original reflections inspired by Alan Watts; not direct quotations. '|' marks a phrase line break.",
+  "ripples": [
+    {
+      "id": "r1",
+      "n": 1,
+      "section": "I",
+      "title": "And Life Was Happening",
+      "lines": [
+        "We spend so much of our time looking forward|to something.",
+        "The weekend, a holiday,|a different chapter of our lives.",
+        "And when those moments finally arrive,|our minds are often somewhere else again.",
+        "Meanwhile, there are all these ordinary days|we barely notice.",
+        "But aren't those days|what our lives are made of?"
+      ],
+      "memo": "Ordinary moments are life itself."
+    },
+    {
+      "id": "r2",
+      "n": 2,
+      "section": "I",
+      "title": "The Sky Behind the Clouds",
+      "lines": [
+        "It's interesting how a single thought|can change the way the whole world feels.",
+        "The same room, the same people,|the same day,|yet everything seems different.",
+        "And then another thought comes along,|and the world changes again.",
+        "Perhaps we don't need|to take every thought quite so seriously."
+      ],
+      "memo": "Not everything the mind says needs to be believed."
+    },
+    {
+      "id": "r3",
+      "n": 3,
+      "section": "I",
+      "title": "For the Joy of It",
+      "lines": [
+        "Children draw without wondering|whether their drawings will be useful.",
+        "They dance without needing|to be good at dancing.",
+        "Somewhere along the way,|we begin to ask what everything is for.",
+        "But there is a particular kind of joy|in doing something simply|because we enjoy doing it."
+      ],
+      "memo": "Not everything needs to lead somewhere."
+    },
+    {
+      "id": "r4",
+      "n": 4,
+      "section": "I",
+      "title": "A Little Less Certain",
+      "lines": [
+        "Think of the people|who became important in your life.",
+        "The unexpected conversations,|the places you didn't plan to visit,|the decisions|that took you somewhere entirely different.",
+        "So much of what makes life meaningful|wasn't part of the original plan.",
+        "Perhaps uncertainty has given us more|than we realize."
+      ],
+      "memo": "Leave a little room for the unexpected."
+    },
+    {
+      "id": "r5",
+      "n": 5,
+      "section": "I",
+      "title": "Already Part of It",
+      "lines": [
+        "We talk about going out into nature,|as though nature is somewhere outside of us.",
+        "Yet the air in our lungs was moving|through the trees.",
+        "The warmth we feel comes from a star.",
+        "The water we drink has travelled|through rivers,|clouds and oceans.",
+        "We've always been part of the very thing|we go looking for."
+      ],
+      "memo": "You belong to the world you admire."
+    },
+    {
+      "id": "r6",
+      "n": 6,
+      "section": "I",
+      "title": "As Things Change",
+      "lines": [
+        "Part of what we love|about a sunset is the way it changes.",
+        "One color becomes another,|and before long, the sky is dark.",
+        "We don't expect a sunset to stay.",
+        "Yet when something beautiful happens|in our own lives,|it's so natural to wish it would last.",
+        "Perhaps we can love something|without asking it to remain the same."
+      ],
+      "memo": "Something doesn't have to last forever to be beautiful."
+    },
+    {
+      "id": "r7",
+      "n": 7,
+      "section": "I",
+      "title": "In the Meantime",
+      "lines": [
+        "There's always another version of ourselves|we're hoping to become.",
+        "Someone a little wiser,|more confident, more accomplished.",
+        "And there's nothing wrong with growing.",
+        "But the person we're trying so hard to improve|is also the person experiencing our life today.",
+        "Perhaps that person deserves|some of our attention, too."
+      ],
+      "memo": "You don't have to become someone else to begin living."
+    },
+    {
+      "id": "r8",
+      "n": 8,
+      "section": "I",
+      "title": "Seeing Again",
+      "lines": [
+        "Sometimes we know a person for so long|that we begin|to assume we know everything about them.",
+        "We do the same with familiar places,|familiar routines, even ourselves.",
+        "But the tree outside the window|is not quite the same tree it was yesterday.",
+        "And neither are we."
+      ],
+      "memo": "Even the familiar is new today."
+    },
+    {
+      "id": "r9",
+      "n": 9,
+      "section": "I",
+      "title": "In Its Own Time",
+      "lines": [
+        "When we plant something,|we understand that it needs time.",
+        "We give it water, light and space.",
+        "We rarely expect|to see a flower the following morning.",
+        "Yet with ourselves,|we often become impatient|when change isn't immediately visible.",
+        "Perhaps some kinds of growth are happening|long before we can see them."
+      ],
+      "memo": "Growth has its own rhythm."
+    },
+    {
+      "id": "r10",
+      "n": 10,
+      "section": "I",
+      "title": "So Much to Notice",
+      "lines": [
+        "Somewhere, a bird is singing.",
+        "Light is moving across a wall.",
+        "Leaves are turning toward the sun.",
+        "All these little things are happening|whether or not we're paying attention.",
+        "And every now and then,|when we really notice them,|an entirely ordinary day feels a little different."
+      ],
+      "memo": "There is so much here already."
+    },
+    {
+      "id": "r11",
+      "n": 11,
+      "section": "I",
+      "title": "Having and Being",
+      "lines": [
+        "We can own a beautiful book|without ever getting lost in its pages.",
+        "We can visit a wonderful place|without really noticing it.",
+        "We can fill our homes with things|we once thought would make us happy.",
+        "Having something|and experiencing it are quite different.",
+        "Perhaps the richness of life|is not always something we can count."
+      ],
+      "memo": "A rich life is a deeply experienced life."
+    },
+    {
+      "id": "r12",
+      "n": 12,
+      "section": "I",
+      "title": "Whose Dream Is It?",
+      "lines": [
+        "From an early age,|we learn what a successful life is supposed|to look like.",
+        "What to achieve, what to own,|what kind of person to become.",
+        "And sometimes we follow that picture for|so long that we forget where it came from.",
+        "It's worth wondering which parts of|that dream are truly ours."
+      ],
+      "memo": "What does a good life mean to you?"
+    },
+    {
+      "id": "r13",
+      "n": 13,
+      "section": "II",
+      "title": "A Story About Tomorrow",
+      "lines": [
+        "Sometimes we have an entire conversation|in our heads|before we've even met the other person.",
+        "We imagine what they'll say,|how we'll respond and what might go wrong.",
+        "By the time the actual conversation happens,|we've already lived|through several versions of it.",
+        "None of which were real."
+      ],
+      "memo": "Tomorrow is not happening yet."
+    },
+    {
+      "id": "r14",
+      "n": 14,
+      "section": "II",
+      "title": "The Space Before the Reply",
+      "lines": [
+        "Someone says something that bothers us.",
+        "Almost immediately,|there's an answer forming in our minds.",
+        "But sometimes,|when we give ourselves another moment,|something unexpected happens.",
+        "We hear what they actually said,|rather than what we thought they meant.",
+        "And the conversation becomes a different one."
+      ],
+      "memo": "There is room between hearing and responding."
+    },
+    {
+      "id": "r15",
+      "n": 15,
+      "section": "II",
+      "title": "More Than a Name",
+      "lines": [
+        "We describe ourselves in so many ways.",
+        "Quiet. Ambitious. Sensitive.|Creative. Impatient.",
+        "These words help us explain who we are,|but sometimes they become limits on|who we allow ourselves to be.",
+        "A person is always a little more complicated,|and a little more interesting,|than their description."
+      ],
+      "memo": "You are more than your description of yourself."
+    },
+    {
+      "id": "r16",
+      "n": 16,
+      "section": "II",
+      "title": "The Things We Assume",
+      "lines": [
+        "Two people can walk away from the same conversation|with entirely different impressions|of what happened.",
+        "Each carries their own memories,|expectations and fears into the encounter.",
+        "It's humbling|to realize how much of what seems obvious|to us might look completely different|to someone else."
+      ],
+      "memo": "There is more than one way to see this."
+    },
+    {
+      "id": "r17",
+      "n": 17,
+      "section": "II",
+      "title": "The Sound of Silence",
+      "lines": [
+        "It's surprising how quickly we reach|for something when nothing is happening.",
+        "A phone, a song, another conversation.",
+        "Even a few moments of waiting|can feel uncomfortable.",
+        "But when we leave a little space unfilled,|we sometimes discover|that silence isn't quite|as empty as we imagined."
+      ],
+      "memo": "Not every quiet moment needs to be filled."
+    },
+    {
+      "id": "r18",
+      "n": 18,
+      "section": "II",
+      "title": "Without a Verdict",
+      "lines": [
+        "Some days we feel energetic and connected.",
+        "Other days,|everything seems a little more difficult.",
+        "And then we begin to judge ourselves|for having the kind of day we're having.",
+        "Perhaps the feeling itself is enough|to experience,|without turning it|into an opinion about who we are."
+      ],
+      "memo": "A difficult day is not a verdict on your life."
+    },
+    {
+      "id": "r19",
+      "n": 19,
+      "section": "II",
+      "title": "The Mind's Window",
+      "lines": [
+        "We look through a window every day.",
+        "After a while, we barely notice|that we're looking through glass.",
+        "Our beliefs can be a little like that.",
+        "We become so accustomed to seeing the world|through them that we forget they're there."
+      ],
+      "memo": "Notice the window you are looking through."
+    },
+    {
+      "id": "r20",
+      "n": 20,
+      "section": "II",
+      "title": "The Freedom to Wonder",
+      "lines": [
+        "There was a time|when almost everything was new.",
+        "Rain, shadows,|the moon following us|through the car window.",
+        "As we grew older, we learned the names|and explanations for these things.",
+        "But knowing how something works|doesn't make it any less wonderful."
+      ],
+      "memo": "Knowing something doesn't have to end the wonder."
+    },
+    {
+      "id": "r21",
+      "n": 21,
+      "section": "II",
+      "title": "An Unfinished Thought",
+      "lines": [
+        "We like to arrive at conclusions.",
+        "To decide what something means,|whether a person is right,|or what we should believe.",
+        "But there are questions that become more interesting|the longer we live with them.",
+        "Sometimes understanding grows|because we haven't rushed|to settle everything."
+      ],
+      "memo": "Some questions deserve to remain open."
+    },
+    {
+      "id": "r22",
+      "n": 22,
+      "section": "II",
+      "title": "The Quiet Observer",
+      "lines": [
+        "A thought appears.",
+        "Perhaps a memory,|a worry or a completely unexpected idea.",
+        "For a moment, it occupies our attention.|Then another one arrives.",
+        "Isn't it curious how much happens in the mind|without our consciously deciding|what comes next?",
+        "There is an entire world|to discover within this simple observation."
+      ],
+      "memo": "Thoughts can be noticed as well as followed."
+    },
+    {
+      "id": "r23",
+      "n": 23,
+      "section": "III",
+      "title": "Muddy Water",
+      "lines": [
+        "When the water in a pond becomes muddy,|stirring it doesn't make it clearer.",
+        "Sometimes the best thing we can do|is leave it alone for a while.",
+        "Our minds can be a little like that.",
+        "Not every moment of confusion|needs another hour of thinking.",
+        "Sometimes clarity arrives|when we give it space."
+      ],
+      "memo": "Clarity sometimes needs space, not effort."
+    },
+    {
+      "id": "r24",
+      "n": 24,
+      "section": "III",
+      "title": "Moving With the Wind",
+      "lines": [
+        "A rigid branch may break in a strong wind.",
+        "A softer one bends and returns.",
+        "We often associate strength|with standing firm,|but there are moments|when flexibility requires just|as much courage.",
+        "Changing direction doesn't necessarily mean|we've lost our way."
+      ],
+      "memo": "There is strength in being flexible."
+    },
+    {
+      "id": "r25",
+      "n": 25,
+      "section": "III",
+      "title": "The Beautifully Useless",
+      "lines": [
+        "A tree doesn't need to provide shade|to deserve to exist.",
+        "A bird doesn't need an audience to sing.",
+        "And perhaps we don't always need|to justify our own existence|through what we accomplish.",
+        "There is something wonderfully freeing|about enjoying a day|without having anything to show for it."
+      ],
+      "memo": "Not everything beautiful needs to be useful."
+    },
+    {
+      "id": "r26",
+      "n": 26,
+      "section": "III",
+      "title": "Enough for Now",
+      "lines": [
+        "Have you noticed how quickly|something we once wanted|becomes something we take for granted?",
+        "The home, the job,|the little comforts we used|to imagine having.",
+        "Our attention moves|so easily toward the next thing.",
+        "And sometimes we forget|to enjoy what has already arrived."
+      ],
+      "memo": "Some of what you wished for is already here."
+    },
+    {
+      "id": "r27",
+      "n": 27,
+      "section": "III",
+      "title": "The Way Around",
+      "lines": [
+        "A stream meets a stone and flows around it.",
+        "It doesn't stop being a stream|because its path has changed.",
+        "We sometimes become so attached|to one particular way of reaching somewhere|that we overlook other possibilities.",
+        "There may be more than one way forward."
+      ],
+      "memo": "A different path is still a path."
+    },
+    {
+      "id": "r28",
+      "n": 28,
+      "section": "III",
+      "title": "An Unfinished Life",
+      "lines": [
+        "We sometimes imagine a day|when everything will finally be in order.",
+        "The work will be done.|The decisions will be made.|All the loose ends will be tied.",
+        "But life seems to keep opening new chapters.",
+        "Perhaps being unfinished|is not something we need to overcome.",
+        "Perhaps it's simply part of being alive."
+      ],
+      "memo": "Life can be meaningful while it is still unfinished."
+    },
+    {
+      "id": "r29",
+      "n": 29,
+      "section": "III",
+      "title": "A Different Kind of Rest",
+      "lines": [
+        "Sometimes we sit down to rest,|but spend the entire time thinking|about what we should be doing.",
+        "Our bodies have stopped,|but the demand to be useful continues.",
+        "It's interesting how difficult doing nothing|can become when we've learned|to measure our days by what we achieve."
+      ],
+      "memo": "Rest doesn't need to earn its place."
+    },
+    {
+      "id": "r30",
+      "n": 30,
+      "section": "III",
+      "title": "What Is in Your Hands",
+      "lines": [
+        "Some things are ours to influence.",
+        "Other things belong to circumstances,|chance, or the decisions of other people.",
+        "Much of our energy can disappear|into wishing those things were different.",
+        "Recognizing the difference|doesn't mean we stop caring.",
+        "It means we can care|without carrying everything."
+      ],
+      "memo": "Care deeply, without trying to control everything."
+    },
+    {
+      "id": "r31",
+      "n": 31,
+      "section": "III",
+      "title": "A Day Without a Score",
+      "lines": [
+        "Imagine looking back on a day|without asking how productive it was.",
+        "Perhaps there was a good conversation,|a delicious meal, a moment of laughter.",
+        "Perhaps you helped someone|or noticed something beautiful.",
+        "None of these things need to appear|on a list of accomplishments|for the day to have mattered."
+      ],
+      "memo": "There are many ways for a day to be worthwhile."
+    },
+    {
+      "id": "r32",
+      "n": 32,
+      "section": "III",
+      "title": "When the Seasons Turn",
+      "lines": [
+        "A tree looks different in every season.",
+        "There are months of flowering,|months of abundance|and months when its branches are bare.",
+        "We don't usually look at a winter tree|and think it has failed.",
+        "Perhaps our own changing seasons|deserve a little of that same understanding."
+      ],
+      "memo": "Not every season is a season of blooming."
+    },
+    {
+      "id": "r33",
+      "n": 33,
+      "section": "IV",
+      "title": "Room for Both",
+      "lines": [
+        "There are moments when we're happy|and sad at the same time.",
+        "A child growing older.|Leaving a place we love.|Remembering someone who is no longer here.",
+        "Perhaps these feelings|aren't contradicting each other.",
+        "Perhaps they are different expressions|of how deeply something matters to us."
+      ],
+      "memo": "Joy and sadness can belong to the same moment."
+    },
+    {
+      "id": "r34",
+      "n": 34,
+      "section": "IV",
+      "title": "A Little Space to Be",
+      "lines": [
+        "When we care about someone,|it's natural to want them to be happy.",
+        "Sometimes, without noticing,|we begin to decide|what their happiness should look like.",
+        "But loving someone also means discovering|who they are,|rather than shaping them|into someone we understand."
+      ],
+      "memo": "Love leaves room for another person to be."
+    },
+    {
+      "id": "r35",
+      "n": 35,
+      "section": "IV",
+      "title": "The Gift of Attention",
+      "lines": [
+        "Think of a time|when someone really listened to you.",
+        "They weren't looking at their phone|or preparing their next answer.",
+        "For a little while, you had their attention.",
+        "It's such a simple thing,|yet it can make us feel remarkably understood.",
+        "Perhaps attention is one of the quietest|forms of kindness."
+      ],
+      "memo": "Being present is a way of caring."
+    },
+    {
+      "id": "r36",
+      "n": 36,
+      "section": "IV",
+      "title": "Everyone Is Becoming",
+      "lines": [
+        "We meet people at particular moments|in their lives.",
+        "Sometimes on their best days,|sometimes on their worst.",
+        "And from those brief encounters,|we form lasting impressions.",
+        "But everyone has chapters we haven't read,|experiences we know nothing about,|and possibilities we haven't seen."
+      ],
+      "memo": "A person is more than the moment in which you meet them."
+    },
+    {
+      "id": "r37",
+      "n": 37,
+      "section": "IV",
+      "title": "A Place Within",
+      "lines": [
+        "Being alone can feel very different|from feeling lonely.",
+        "Sometimes solitude gives us the space|to hear our own thoughts,|rediscover our interests|and notice how we actually feel.",
+        "There is a kind of companionship|we can develop with ourselves.",
+        "And it can change the way we meet the world."
+      ],
+      "memo": "There is something worth discovering in your own company."
+    },
+    {
+      "id": "r38",
+      "n": 38,
+      "section": "IV",
+      "title": "Letting Someone Change",
+      "lines": [
+        "Sometimes we keep remembering a person|as they used to be.",
+        "The mistakes they made,|the things they said,|the person we first knew.",
+        "But we are all changing,|often in ways|that aren't immediately visible.",
+        "We can remember what happened|without assuming|that nothing new is possible."
+      ],
+      "memo": "Leave room for people to surprise you."
+    },
+    {
+      "id": "r39",
+      "n": 39,
+      "section": "IV",
+      "title": "The Invisible Hands",
+      "lines": [
+        "Consider a simple meal.",
+        "Someone grew the food.|Someone carried it. Someone prepared it.",
+        "There was soil, sunlight, rain|and the work of people we may never meet.",
+        "An ordinary moment can contain|an extraordinary number of connections.",
+        "We're supported by far more of the world|than we usually notice."
+      ],
+      "memo": "No ordinary moment exists entirely on its own."
+    },
+    {
+      "id": "r40",
+      "n": 40,
+      "section": "IV",
+      "title": "When Happiness Visits",
+      "lines": [
+        "Sometimes a little happiness appears|in the middle of a difficult time.",
+        "A joke, a warm cup of tea,|a moment of sunlight.",
+        "We might feel that we shouldn't enjoy it|while something else is wrong.",
+        "But a difficult life chapter|can still contain beautiful moments.",
+        "One doesn't have to cancel the other."
+      ],
+      "memo": "Even difficult days can hold moments of joy."
+    },
+    {
+      "id": "r41",
+      "n": 41,
+      "section": "IV",
+      "title": "A Kindness Without Witnesses",
+      "lines": [
+        "Someone holds a door open.",
+        "Someone moves a little closer|to make room for another person.",
+        "Someone takes a moment to help a stranger.",
+        "Most of these things will never be remembered|as important events.",
+        "Yet so much of the warmth we experience|in the world is made of these small,|almost invisible gestures."
+      ],
+      "memo": "Small kindnesses quietly shape the world."
+    },
+    {
+      "id": "r42",
+      "n": 42,
+      "section": "IV",
+      "title": "Being Human",
+      "lines": [
+        "We can understand something deeply|and still forget it the following morning.",
+        "We can know that life is precious|and still become impatient in traffic.",
+        "Perhaps wisdom isn't a state we arrive at once|and remain in forever.",
+        "Perhaps it's something we keep rediscovering|in the middle of being human."
+      ],
+      "memo": "Understanding life and learning to live it take time."
+    },
+    {
+      "id": "r43",
+      "n": 43,
+      "section": "V",
+      "title": "A World Within a Leaf",
+      "lines": [
+        "A leaf seems like such an ordinary thing.",
+        "Yet it grows from soil,|reaches toward sunlight|and quietly participates|in the life around it.",
+        "There is an entire process unfolding|in something we might walk past|a thousand times.",
+        "The world becomes remarkably interesting|when we look a little closer."
+      ],
+      "memo": "There is more to ordinary things than we usually see."
+    },
+    {
+      "id": "r44",
+      "n": 44,
+      "section": "V",
+      "title": "An Impossible Ordinary Day",
+      "lines": [
+        "We wake up in the morning,|make breakfast and go about our lives.",
+        "And somewhere beneath all these familiar activities,|a heart is beating, a planet is turning,|and light from a distant star|is reaching our skin.",
+        "Being alive is such an extraordinary thing|to have grown accustomed to."
+      ],
+      "memo": "How extraordinary it is to be here at all."
+    },
+    {
+      "id": "r45",
+      "n": 45,
+      "section": "V",
+      "title": "Before the Words",
+      "lines": [
+        "There is a difference between knowing the word rain|and feeling rain on your skin.",
+        "Between knowing what a rose is|and actually smelling one.",
+        "Words are wonderful things,|but they can only take us so far.",
+        "Some things can only be understood|through the experience of being here."
+      ],
+      "memo": "Life is more than our descriptions of it."
+    },
+    {
+      "id": "r46",
+      "n": 46,
+      "section": "V",
+      "title": "The Things That Don't Ask",
+      "lines": [
+        "The morning light doesn't ask us|to notice it.",
+        "A bird doesn't wait for us to listen|before it begins to sing.",
+        "The world is full of little beautiful things|that make no demands on our attention.",
+        "And perhaps that's why they're|so easy to miss."
+      ],
+      "memo": "Not everything worth noticing asks for your attention."
+    },
+    {
+      "id": "r47",
+      "n": 47,
+      "section": "V",
+      "title": "The River Is Never Still",
+      "lines": [
+        "We return to a favorite place|and find that something has changed.",
+        "Perhaps the trees have grown,|a building has disappeared,|or the light feels different.",
+        "But we have changed, too.",
+        "Every encounter|with the world is a little new,|even when it feels like a return."
+      ],
+      "memo": "There is no exact return to yesterday."
+    },
+    {
+      "id": "r48",
+      "n": 48,
+      "section": "V",
+      "title": "A Little Smaller, a Little Larger",
+      "lines": [
+        "Looking at the night sky,|we can feel very small.",
+        "And yet, the matter that makes up our bodies|has its own ancient cosmic history.",
+        "We are not simply spectators looking out|at the universe.",
+        "In a very real sense,|we are a small part of the universe|experiencing itself."
+      ],
+      "memo": "You are part of something unimaginably vast."
+    },
+    {
+      "id": "r49",
+      "n": 49,
+      "section": "V",
+      "title": "Just This Once",
+      "lines": [
+        "We don't always know|which moments we'll remember.",
+        "A walk with someone we love.|An afternoon at home.|An ordinary conversation.",
+        "At the time,|they might seem like any other day.",
+        "Only much later do we realize how precious|some of those unremarkable moments were."
+      ],
+      "memo": "Today will never happen in quite this way again."
+    },
+    {
+      "id": "r50",
+      "n": 50,
+      "section": "V",
+      "title": "Awake",
+      "lines": [
+        "Perhaps waking up isn't|about discovering some great secret.",
+        "Perhaps it's noticing the life|we've been living all along.",
+        "The people beside us, the changing sky,|the thoughts passing through our minds,|the simple feeling of being here.",
+        "Nothing extraordinary needs to happen.",
+        "Something extraordinary is already happening."
+      ],
+      "memo": "Being alive is already extraordinary."
+    }
+  ],
+  "core_voices": [
+    "Alan Watts, the art of being alive",
+    "Jiddu Krishnamurti, the art of seeing",
+    "Lao Tzu, the art of letting life unfold",
+    "Thich Nhat Hanh, the art of being present",
+    "Anthony de Mello, the art of waking up",
+    "Mary Oliver, the art of noticing",
+    "Sohrab Sepehri, the art of seeing beauty in the ordinary"
+  ],
+  "ideas": [
+    "Behind the Thought: optional section showing the original concept, source and recommended reading for each Ripple"
+  ],
+  "sections": {
+    "I": "Our original Ripples",
+    "II": "Understanding the mind",
+    "III": "The art of letting life unfold",
+    "IV": "Being human, together",
+    "V": "The wonder of being alive"
   }
- ],
- "core_voices": [
-  "Alan Watts, the art of being alive",
-  "Jiddu Krishnamurti, the art of seeing",
-  "Lao Tzu, the art of letting life unfold",
-  "Thich Nhat Hanh, the art of being present",
-  "Anthony de Mello, the art of waking up",
-  "Mary Oliver, the art of noticing",
-  "Sohrab Sepehri, the art of seeing beauty in the ordinary"
- ],
- "ideas": [
-  "Behind the Thought: optional section showing the original concept, source and recommended reading for each Ripple"
- ]
 }
