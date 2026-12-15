@@ -1,0 +1,198 @@
+// AWAKE server: serves the static app and sends reminder notifications.
+// Everything under /api/ is handled here; every other path is a static file.
+import { DurableObject } from "cloudflare:workers";
+
+const RIPS = {"r1": {"t": "And Life Was Happening", "m": "Ordinary moments are life itself."}, "r2": {"t": "The Sky Behind the Clouds", "m": "Not everything the mind says needs to be believed."}, "r3": {"t": "For the Joy of It", "m": "Not everything needs to lead somewhere."}, "r4": {"t": "A Little Less Certain", "m": "Leave a little room for the unexpected."}, "r5": {"t": "Already Part of It", "m": "You are not separate from the world you admire."}, "r6": {"t": "As Things Change", "m": "Something doesn't have to last forever to be beautiful."}, "r7": {"t": "In the Meantime", "m": "You don't have to become someone else to begin living."}, "r8": {"t": "Seeing Again", "m": "Even the familiar is new today."}, "r9": {"t": "In Its Own Time", "m": "Growth has its own rhythm."}, "r10": {"t": "So Much to Notice", "m": "There is so much here already."}, "r11": {"t": "Having and Being", "m": "A rich life is a deeply experienced life."}, "r12": {"t": "Whose Dream Is It?", "m": "What does a good life mean to you?"}};
+const ORDER = ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r11", "r12"];
+const ROTATION_START = Date.UTC(2026, 11, 12); // same as todayRip() in index.html
+const MAX_REMINDERS = 24;
+
+/* ---------------- small helpers ---------------- */
+const enc = new TextEncoder();
+const b64u = (buf) => {
+  const b = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  let s = ""; for (const x of b) s += String.fromCharCode(x);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+};
+const unb64u = (s) => {
+  s = String(s).replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "=";
+  return Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+};
+const concat = (...parts) => {
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; } return out;
+};
+const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+
+/* ---------------- time zones ---------------- */
+function partsIn(tz, ms) {
+  const f = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const p = {}; for (const { type, value } of f.formatToParts(new Date(ms))) p[type] = value;
+  return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour % 24, mi: +p.minute, s: +p.second };
+}
+const offsetAt = (tz, ms) => { const p = partsIn(tz, ms); return Date.UTC(p.y, p.m - 1, p.d, p.h, p.mi, p.s) - Math.floor(ms / 1000) * 1000; };
+function localToUTC(tz, y, m, d, h, mi) {
+  const guess = Date.UTC(y, m - 1, d, h, mi);
+  const o1 = offsetAt(tz, guess - offsetAt(tz, guess));
+  return guess - o1;
+}
+export function nextAt(tz, hhmm, rep, after) {
+  const [h, mi] = hhmm.split(":").map(Number);
+  const p = partsIn(tz, after);
+  for (let k = 0; k < 9; k++) {
+    const day = new Date(Date.UTC(p.y, p.m - 1, p.d + k));
+    const wd = day.getUTCDay();
+    if (rep === "weekdays" && (wd === 0 || wd === 6)) continue;
+    const t = localToUTC(tz, day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate(), h, mi);
+    if (t > after) return t;
+  }
+  return after + 864e5;
+}
+export function todayIdIn(tz, ms) {
+  const p = partsIn(tz, ms);
+  const n = Math.round((Date.UTC(p.y, p.m - 1, p.d) - ROTATION_START) / 864e5);
+  return ORDER[((n % ORDER.length) + ORDER.length) % ORDER.length];
+}
+const validTz = (tz) => { try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return true; } catch { return false; } };
+
+/* ---------------- Web Push (RFC 8291 encryption + RFC 8292 VAPID) ---------------- */
+async function hkdf(salt, ikm, info, len) {
+  const key = await crypto.subtle.importKey("raw", ikm, "HKDF", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: "HKDF", hash: "SHA-256", salt, info }, key, len * 8));
+}
+export async function encryptPayload(uaPublicB64, authB64, plaintext) {
+  const uaPub = unb64u(uaPublicB64), auth = unb64u(authB64);
+  const as = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]);
+  const asPub = new Uint8Array(await crypto.subtle.exportKey("raw", as.publicKey));
+  const uaKey = await crypto.subtle.importKey("raw", uaPub, { name: "ECDH", namedCurve: "P-256" }, false, []);
+  const shared = new Uint8Array(await crypto.subtle.deriveBits({ name: "ECDH", public: uaKey }, as.privateKey, 256));
+  const ikm = await hkdf(auth, shared, concat(enc.encode("WebPush: info\0"), uaPub, asPub), 32);
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const cek = await hkdf(salt, ikm, enc.encode("Content-Encoding: aes128gcm\0"), 16);
+  const nonce = await hkdf(salt, ikm, enc.encode("Content-Encoding: nonce\0"), 12);
+  const key = await crypto.subtle.importKey("raw", cek, "AES-GCM", false, ["encrypt"]);
+  const body = concat(enc.encode(plaintext), new Uint8Array([2]));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, key, body));
+  const header = new Uint8Array(21); header.set(salt, 0); new DataView(header.buffer).setUint32(16, 4096); header[20] = asPub.length;
+  return concat(header, asPub, ct);
+}
+export async function makeVapidKeys() {
+  const kp = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
+  return { pub: b64u(await crypto.subtle.exportKey("raw", kp.publicKey)), jwk: await crypto.subtle.exportKey("jwk", kp.privateKey) };
+}
+export async function vapidHeader(vapid, endpoint, subject) {
+  const aud = new URL(endpoint).origin;
+  const head = b64u(enc.encode(JSON.stringify({ typ: "JWT", alg: "ES256" })));
+  const claims = b64u(enc.encode(JSON.stringify({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: subject })));
+  const key = await crypto.subtle.importKey("jwk", vapid.jwk, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, enc.encode(head + "." + claims));
+  return `vapid t=${head}.${claims}.${b64u(sig)}, k=${vapid.pub}`;
+}
+async function sendPush(vapid, sub, payload, subject) {
+  const body = await encryptPayload(sub.p256dh, sub.auth, JSON.stringify(payload));
+  const res = await fetch(sub.endpoint, {
+    method: "POST", body,
+    headers: { Authorization: await vapidHeader(vapid, sub.endpoint, subject), TTL: "14400", Urgency: "normal", "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream" },
+  });
+  return res.status;
+}
+
+/* ---------------- the reminder store (one SQLite Durable Object) ---------------- */
+export class Hub extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS subs(id TEXT PRIMARY KEY, endpoint TEXT, p256dh TEXT, auth TEXT, tz TEXT, origin TEXT, created INTEGER);
+      CREATE TABLE IF NOT EXISTS rems(sub TEXT, rid TEXT, hhmm TEXT, rep TEXT, next_at INTEGER, PRIMARY KEY(sub, rid));
+      CREATE INDEX IF NOT EXISTS rems_next ON rems(next_at);`);
+  }
+  async vapid() {
+    let v = await this.ctx.storage.get("vapid");
+    if (!v) { v = await makeVapidKeys(); await this.ctx.storage.put("vapid", v); }
+    return v;
+  }
+  async subId(endpoint) { return b64u(await crypto.subtle.digest("SHA-256", enc.encode(endpoint))).slice(0, 32); }
+  async schedule() {
+    const row = this.sql.exec("SELECT MIN(next_at) AS t FROM rems").one();
+    if (row && row.t) await this.ctx.storage.setAlarm(row.t); else await this.ctx.storage.deleteAlarm();
+  }
+  payload(rid, tz, now) {
+    if (rid === "today") {
+      const id = todayIdIn(tz, now), r = RIPS[id];
+      return { title: "Today’s Ripple", body: r.m, url: "./", tag: "awake-today" };
+    }
+    const r = RIPS[rid];
+    return { title: r.t, body: r.m, url: "./#" + rid, tag: "awake-" + rid };
+  }
+  remindersFor(id) {
+    return this.sql.exec("SELECT rid, hhmm AS time, rep, next_at AS next FROM rems WHERE sub = ? ORDER BY rid", id).toArray();
+  }
+  async fetch(request) {
+    const url = new URL(request.url), path = url.pathname;
+    if (path === "/api/push/key") return json({ key: (await this.vapid()).pub });
+    if (request.method !== "POST") return json({ error: "method" }, 405);
+    let b; try { b = await request.json(); } catch { return json({ error: "bad json" }, 400); }
+    const endpoint = b && (b.endpoint || (b.sub && b.sub.endpoint));
+    if (!endpoint || !/^https:\/\//.test(endpoint) || endpoint.length > 1000) return json({ error: "endpoint" }, 400);
+    const id = await this.subId(endpoint);
+    const now = Date.now();
+
+    if (path === "/api/push/remind") {
+      const { sub, tz, rid, time, rep } = b;
+      if (!sub || !sub.keys || !sub.keys.p256dh || !sub.keys.auth) return json({ error: "keys" }, 400);
+      if (!validTz(tz)) return json({ error: "tz" }, 400);
+      if (!(rid === "today" || RIPS[rid])) return json({ error: "rid" }, 400);
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time || "")) return json({ error: "time" }, 400);
+      if (!["daily", "weekdays", "once"].includes(rep)) return json({ error: "rep" }, 400);
+      this.sql.exec("INSERT INTO subs(id, endpoint, p256dh, auth, tz, origin, created) VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET p256dh=excluded.p256dh, auth=excluded.auth, tz=excluded.tz, origin=excluded.origin",
+        id, endpoint, sub.keys.p256dh, sub.keys.auth, tz, url.origin, now);
+      const count = this.sql.exec("SELECT COUNT(*) AS n FROM rems WHERE sub = ? AND rid <> ?", id, rid).one().n;
+      if (count >= MAX_REMINDERS) return json({ error: "too many" }, 400);
+      const next = nextAt(tz, time, rep, now);
+      this.sql.exec("INSERT INTO rems(sub, rid, hhmm, rep, next_at) VALUES(?,?,?,?,?) ON CONFLICT(sub, rid) DO UPDATE SET hhmm=excluded.hhmm, rep=excluded.rep, next_at=excluded.next_at", id, rid, time, rep, next);
+      await this.schedule();
+      return json({ ok: true, next, reminders: this.remindersFor(id) });
+    }
+    if (path === "/api/push/list") return json({ reminders: this.remindersFor(id) });
+    if (path === "/api/push/remove") {
+      if (b.rid === "*") this.sql.exec("DELETE FROM rems WHERE sub = ?", id);
+      else this.sql.exec("DELETE FROM rems WHERE sub = ? AND rid = ?", id, String(b.rid || ""));
+      await this.schedule();
+      return json({ ok: true, reminders: this.remindersFor(id) });
+    }
+    if (path === "/api/push/test") {
+      const s = this.sql.exec("SELECT * FROM subs WHERE id = ?", id).toArray()[0];
+      if (!s) return json({ error: "unknown device" }, 404);
+      const status = await sendPush(await this.vapid(), s, { title: "AWAKE", body: "Notifications are on. A quiet nudge will arrive at your chosen time.", url: "./", tag: "awake-test" }, s.origin);
+      return json({ ok: status < 300, status });
+    }
+    return json({ error: "not found" }, 404);
+  }
+  async alarm() {
+    const now = Date.now();
+    const due = this.sql.exec("SELECT r.sub, r.rid, r.hhmm, r.rep, s.endpoint, s.p256dh, s.auth, s.tz, s.origin FROM rems r JOIN subs s ON s.id = r.sub WHERE r.next_at <= ? LIMIT 200", now + 30000).toArray();
+    const vapid = due.length ? await this.vapid() : null;
+    for (const d of due) {
+      let status = 0;
+      try { status = await sendPush(vapid, d, this.payload(d.rid, d.tz, now), d.origin); } catch (e) { status = 0; }
+      if (status === 404 || status === 410) {           // device unsubscribed: forget it
+        this.sql.exec("DELETE FROM rems WHERE sub = ?", d.sub); this.sql.exec("DELETE FROM subs WHERE id = ?", d.sub); continue;
+      }
+      if (d.rep === "once") this.sql.exec("DELETE FROM rems WHERE sub = ? AND rid = ?", d.sub, d.rid);
+      else this.sql.exec("UPDATE rems SET next_at = ? WHERE sub = ? AND rid = ?", nextAt(d.tz, d.hhmm, d.rep, now + 60000), d.sub, d.rid);
+    }
+    await this.schedule();
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/push/")) {
+      const hub = env.HUB.get(env.HUB.idFromName("main"));
+      return hub.fetch(request);
+    }
+    return env.ASSETS.fetch(request);
+  },
+};

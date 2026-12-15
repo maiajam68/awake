@@ -1,0 +1,12 @@
+worker.js
+wrangler.jsonc
+.assetsignore
+.git
+.gitignore
+.wrangler
+node_modules
+art-library
+README.md
+ROADMAP.md
+vercel.json
+push-test

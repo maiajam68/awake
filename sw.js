@@ -2,7 +2,7 @@
    - The app shell is cached on install, so the app opens offline.
    - Paintings, narration and music are cached the first time they are used.
    Bump VERSION whenever you deploy changed files. */
-const VERSION = 'awake-v13';
+const VERSION = 'awake-v14';
 const SHELL = [
   './',
   'index.html',
@@ -45,6 +45,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (new URL(req.url).pathname.startsWith('/api/')) return; // reminder server: always live
   // Audio elements send Range requests; serve them from a full cached copy.
   const range = req.headers.get('range');
   const isPage = req.mode === 'navigate';
@@ -86,5 +87,35 @@ self.addEventListener('fetch', e => {
         'Accept-Ranges': 'bytes'
       }
     });
+  })());
+});
+
+
+/* ---------- reminder notifications ---------- */
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'AWAKE', {
+    body: d.body || 'A Ripple is waiting for you.',
+    icon: 'icons/icon-192.png',
+    badge: 'icons/icon-192.png',
+    tag: d.tag || 'awake',
+    data: { url: d.url || './' }
+  }));
+});
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const target = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
+  e.waitUntil((async () => {
+    const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const w of wins) {
+      if (new URL(w.url).origin === location.origin) {
+        await w.focus();
+        w.postMessage({ type: 'open', url: target });
+        return;
+      }
+    }
+    await self.clients.openWindow(target);
   })());
 });
