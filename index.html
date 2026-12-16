@@ -610,7 +610,11 @@ function startFx(){if(RM.matches||run)return;run=true;last=0;requestAnimationFra
 function stopFx(){run=false}
 document.addEventListener('visibilitychange',()=>document.hidden?stopFx():startFx());
 RM.addEventListener?.('change',()=>{RM.matches?(stopFx(),drawStatic()):startFx()});
-const ro=new ResizeObserver(layout); ro.observe(app);
+/* iPadOS resizes backgrounded apps for its app-switcher snapshots: ignore those sizes, re-fit once on return */
+let lastWH='';const fit=()=>{if(document.hidden)return;const k=app.clientWidth+'x'+app.clientHeight;if(k===lastWH)return;lastWH=k;layout()};
+const ro=new ResizeObserver(()=>fit()); ro.observe(app);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastWH='';fit()}});
+addEventListener('pageshow',()=>{lastWH='';fit()});
 
 /* ---------- ambient sound (pond & breeze) ---------- */
 let AC=null, amb=null;
