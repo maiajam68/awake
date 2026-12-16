@@ -126,7 +126,7 @@ header{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items
   <header>
     <div class="brand"><img src="img/enso.png" alt="" class="enso">AWAKE</div>
     <div class="hbtns">
-      <button class="hb" id="bSound" aria-label="Sound settings"><svg viewBox="0 0 24 24" class="i"><path d="M4 9.5h3l4.5-4v13L7 14.5H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span class="lb" id="soundLb">Sound on</span></button>
+      <button class="hb" id="bSound" aria-label="Settings"><svg viewBox="0 0 24 24" class="i"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span class="lb" id="soundLb">Settings</span></button>
       <button class="hb" id="bLib" aria-label="All Ripples"><svg viewBox="0 0 24 24" class="i"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">Ripples</span></button>
       <button class="hb" id="bColl" aria-label="Your collection"><svg viewBox="0 0 24 24" class="i"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span class="lb">Collection</span><span class="badge" id="collN"></span></button>
     </div>
@@ -626,7 +626,7 @@ const nar=$('#nar');
 function applyLevels(){
   nar.volume=P.sound?P.vv/100:0; nar.muted=!P.sound;
   if(mGain&&AC)mGain.gain.setTargetAtTime(P.sound&&P.music!=='off'?(P.mv/100)*.55*(nar.paused?1:.62):0,AC.currentTime,.7);
-  $('#bSound').classList.toggle('off',!P.sound); $('#soundLb').textContent=P.sound?'Sound on':'Sound off';
+  
 }
 
 /* ---------- season ---------- */
