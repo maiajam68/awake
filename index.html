@@ -176,7 +176,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.1vw,54px);lin
           <button class="pri" id="bListen"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>Listen</button>
           <button class="ghost" id="bRead"><svg viewBox="0 0 24 24" class="i"><path d="M4 6.5c2.8-1.3 5.5-1.3 8 .5 2.5-1.8 5.2-1.8 8-.5V18c-2.8-1.3-5.5-1.3-8 .5-2.5-1.8-5.2-1.8-8-.5z"/><path d="M12 7v11.5"/></svg>Read quietly</button>
         </div>
-        <div class="rise links"><button class="back" id="bBrowse">Browse all Ripples</button><button class="back" id="bToday" hidden>Back to today’s Ripple</button></div>
+        <div class="rise links"><button class="back" id="bToday" hidden>Back to today’s Ripple</button></div>
       </div>
       <button class="memochip rise" id="chip"><span class="sun"><svg viewBox="0 0 24 24" class="i"><path d="M4 17h16M7 17a5 5 0 0 1 10 0M12 6.5V8.5M5.6 9.6l1.4 1.4M18.4 9.6 17 11"/></svg></span><span><small id="chipLb">Today's memo</small><b id="chipTx"></b></span></button>
     </section>
@@ -713,13 +713,13 @@ function renderToday(){const tr=todayRip(),isT=CUR.id===tr.id,d=new Date();
 function renderNext(){if(GIFT){$('#nextBox').innerHTML=`<p>This Ripple was sent to you with care. AWAKE offers a new one each day.</p><div class="row nextrow"><button class="sendb" data-send="1"><svg viewBox="0 0 24 24" class="i"><path d="M4 11.5 20 4l-6.5 16-2.5-6.5z"/><path d="M11 13.5 20 4"/></svg><span>Pass it on</span></button></div><div class="links"><button class="back" data-lib="1">Explore AWAKE</button><button class="back" data-today="1">Today’s Ripple</button></div>`;return}const tr=todayRip(),isT=CUR.id===tr.id,i=RIP.indexOf(CUR),nx=RIP[(i+1)%RIP.length]===tr?RIP[(i+2)%RIP.length]:RIP[(i+1)%RIP.length];
   $('#nextBox').innerHTML=(isT?'':`<p>Up next</p>`)+
    `<div class="row nextrow"><button class="upnext" data-go="${nx.id}"><img src="${thumbOf(nx)}" alt=""><span><small>${isT?'Explore another':esc(nx.theme.split(' · ')[0])}</small><b>${esc(nx.title)}</b></span></button><button class="sendb" data-send="1"><svg viewBox=\"0 0 24 24\" class=\"i\"><path d=\"M4 11.5 20 4l-6.5 16-2.5-6.5z\"/><path d=\"M11 13.5 20 4\"/></svg><span>Pass it on</span></button></div>`+
-   `<div class="links"><button class="back" data-lib="1">All Ripples</button>${isT?'':'<button class="back" data-today="1">Back to today’s Ripple</button>'}</div>`}
+   (isT?'':'<div class="links"><button class="back" data-today="1">Back to today’s Ripple</button></div>')}
 $('#nextBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.send){passOn(b);return}GIFT=false;if(b.dataset.go){setRipple(b.dataset.go);go('sToday')}else if(b.dataset.lib){openLib()}else if(b.dataset.today){setRipple(todayRip().id);go('sToday')}});
 function renderLib(){const tr=todayRip();$('#libGrid').innerHTML=RIP.map((r,i)=>(i===0||RIP[i-1].sec!==r.sec?`<h3 class="libsec">${esc(SECS[r.sec])}</h3>`:'')+`<button class="card${r===CUR?' on':''}" data-rip="${r.id}"><img src="${thumbOf(r)}" alt="" loading="lazy"><span class="cb2"><b>${esc(r.title)}</b><span class="th">${esc(r.theme)}</span><span class="mt">${r===tr?'<span class="td">Today</span>':''}<span>about ${durOf(r)} sec</span>${S.kept[r.id]?'<span>Kept</span>':''}</span></span></button>`).join('')}
 function openLib(){renderLib();go('sLib');$('#sLib').scrollTop=0}
 $('#libGrid').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;setRipple(b.dataset.rip);go('sToday')});
 $('#bLib').onclick=()=>{cur==='sLib'?go('sToday'):openLib()};
-$('#bBrowse').onclick=openLib;
+0;
 $('#bToday').onclick=()=>{setRipple(todayRip().id)};
 
 
