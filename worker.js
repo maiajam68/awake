@@ -262,7 +262,7 @@ export default {
       .on('meta[property="og:title"]', set(r.m))
       .on('meta[property="og:description"]', set(desc))
       .on('meta[name="description"]', set(desc))
-      .on('meta[property="og:image"]', set(url.origin + "/img/og/" + id + ".jpg"))
+      .on('meta[property="og:image"]', set(url.origin + "/img/og/" + id + ".jpg?v=2"))
       .on('meta[property="og:url"]', set(url.href))
       .on("title", { element(e) { e.setInnerContent(r.t + " · AWAKE"); } })
       .transform(res);
