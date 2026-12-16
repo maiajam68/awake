@@ -95,7 +95,8 @@ async function sendPush(vapid, sub, payload, subject) {
     method: "POST", body,
     headers: { Authorization: await vapidHeader(vapid, sub.endpoint, subject), TTL: "14400", Urgency: "normal", "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream" },
   });
-  return res.status;
+  let text = ""; if (res.status >= 300) { try { text = (await res.text()).slice(0, 200); } catch (e) {} }
+  return { status: res.status, text };
 }
 
 /* ---------------- the reminder store (one SQLite Durable Object) ---------------- */
@@ -106,7 +107,8 @@ export class Hub extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS subs(id TEXT PRIMARY KEY, endpoint TEXT, p256dh TEXT, auth TEXT, tz TEXT, origin TEXT, created INTEGER);
       CREATE TABLE IF NOT EXISTS rems(sub TEXT, rid TEXT, hhmm TEXT, rep TEXT, next_at INTEGER, PRIMARY KEY(sub, rid));
       CREATE INDEX IF NOT EXISTS rems_next ON rems(next_at);
-      CREATE TABLE IF NOT EXISTS pools(sub TEXT PRIMARY KEY, items TEXT, ord TEXT, idx INTEGER);`);
+      CREATE TABLE IF NOT EXISTS pools(sub TEXT PRIMARY KEY, items TEXT, ord TEXT, idx INTEGER);
+      CREATE TABLE IF NOT EXISTS log(at INTEGER, kind TEXT, host TEXT, status INTEGER, note TEXT);`);
   }
   async vapid() {
     let v = await this.ctx.storage.get("vapid");
@@ -154,6 +156,15 @@ export class Hub extends DurableObject {
   async fetch(request) {
     const url = new URL(request.url), path = url.pathname;
     if (path === "/api/push/key") return json({ key: (await this.vapid()).pub });
+    if (path === "/api/push/stats") {                   // diagnostics: no endpoints or keys, only counts, schedule and recent results
+      const alarm = await this.ctx.storage.getAlarm();
+      return json({
+        now: Date.now(), alarm,
+        devices: this.sql.exec("SELECT COUNT(*) AS n FROM subs").one().n,
+        reminders: this.sql.exec("SELECT r.rid, r.hhmm, r.rep, r.next_at, s.tz, substr(s.endpoint, 9, 24) AS host FROM rems r JOIN subs s ON s.id = r.sub ORDER BY r.next_at").toArray(),
+        log: this.sql.exec("SELECT at, kind, host, status, note FROM log ORDER BY at DESC LIMIT 30").toArray(),
+      });
+    }
     if (request.method !== "POST") return json({ error: "method" }, 405);
     let b; try { b = await request.json(); } catch { return json({ error: "bad json" }, 400); }
     const endpoint = b && (b.endpoint || (b.sub && b.sub.endpoint));
@@ -200,10 +211,19 @@ export class Hub extends DurableObject {
     if (path === "/api/push/test") {
       const s = this.sql.exec("SELECT * FROM subs WHERE id = ?", id).toArray()[0];
       if (!s) return json({ error: "unknown device" }, 404);
-      const status = await sendPush(await this.vapid(), s, { title: "AWAKE", body: "Notifications are on. A quiet nudge will arrive at your chosen time.", url: "./", tag: "awake-test" }, s.origin);
-      return json({ ok: status < 300, status });
+      let r;
+      try { r = await sendPush(await this.vapid(), s, { title: "AWAKE", body: "Notifications are on. A quiet nudge will arrive at your chosen time.", url: "./", tag: "awake-test" }, s.origin); }
+      catch (e) { r = { status: 0, text: e && e.message }; }
+      this.note("test", s.endpoint, r.status, r.text);
+      return json({ ok: r.status > 0 && r.status < 300, status: r.status, detail: r.text });
     }
     return json({ error: "not found" }, 404);
+  }
+  note(kind, endpoint, status, note) {
+    try {
+      this.sql.exec("INSERT INTO log(at, kind, host, status, note) VALUES(?,?,?,?,?)", Date.now(), kind, new URL(endpoint).host, status, String(note || "").slice(0, 200));
+      this.sql.exec("DELETE FROM log WHERE at < (SELECT MIN(at) FROM (SELECT at FROM log ORDER BY at DESC LIMIT 100))");
+    } catch (e) {}
   }
   async alarm() {
     const now = Date.now();
@@ -211,7 +231,8 @@ export class Hub extends DurableObject {
     const vapid = due.length ? await this.vapid() : null;
     for (const d of due) {
       let status = 0;
-      try { status = await sendPush(vapid, d, this.payload(d.rid, d.tz, now, d.sub), d.origin); } catch (e) { status = 0; }
+      try { const r = await sendPush(vapid, d, this.payload(d.rid, d.tz, now, d.sub), d.origin); status = r.status; this.note(d.rid, d.endpoint, status, r.text); }
+      catch (e) { status = 0; this.note(d.rid, d.endpoint, 0, e && e.message); }
       if (status === 404 || status === 410) {           // device unsubscribed: forget it
         this.sql.exec("DELETE FROM rems WHERE sub = ?", d.sub); this.sql.exec("DELETE FROM pools WHERE sub = ?", d.sub); this.sql.exec("DELETE FROM subs WHERE id = ?", d.sub); continue;
       }
@@ -229,6 +250,23 @@ export default {
       const hub = env.HUB.get(env.HUB.idFromName("main"));
       return hub.fetch(request);
     }
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    const id = url.searchParams.get("g"), r = id && RIPS[id];
+    const isPage = url.pathname === "/" || url.pathname === "/index.html";
+    if (!r || !isPage || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+    // A shared Ripple link (/?g=rN&n=note&f=from): give it its own preview, so the message is one link with the painting and the thought
+    const from = (url.searchParams.get("f") || "").replace(/\s+/g, " ").trim().slice(0, 40);
+    const desc = (from ? from + " passed you a Ripple" : "A Ripple for you") + " · " + r.t;
+    const set = (v) => ({ element(e) { e.setAttribute("content", v); } });
+    const out = new HTMLRewriter()
+      .on('meta[property="og:title"]', set(r.m))
+      .on('meta[property="og:description"]', set(desc))
+      .on('meta[name="description"]', set(desc))
+      .on('meta[property="og:image"]', set(url.origin + "/img/og/" + id + ".jpg"))
+      .on('meta[property="og:url"]', set(url.href))
+      .on("title", { element(e) { e.setInnerContent(r.t + " · AWAKE"); } })
+      .transform(res);
+    const h = new Headers(out.headers); h.set("cache-control", "no-cache");
+    return new Response(out.body, { status: out.status, headers: h });
   },
 };

@@ -12,7 +12,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AWAKE">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="AWAKE Ripples: short narrated reflections over living watercolor art. Keep a thought, write a note, and carry the thoughts you choose.">
+<meta name="description" content="AWAKE · The Art of Being Alive. Short narrated reflections to carry through your day.">
+<meta property="og:site_name" content="AWAKE">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AWAKE · The Art of Being Alive">
+<meta property="og:description" content="Short narrated reflections to carry through your day.">
+<meta property="og:image" content="/img/og/r1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="/">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preload" href="fonts/lora-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -459,7 +468,7 @@ textarea{width:100%;min-height:180px;resize:vertical;border:1px solid var(--line
       <input type="text" id="sendNote" class="tin" maxlength="90" placeholder="Thought of you today">
       <div class="lbl">From (optional)</div>
       <input type="text" id="sendFrom" class="tin" maxlength="30" placeholder="Your first name">
-      <p class="hint web-only">Your friend gets the card and a link to this Ripple. No sign-up needed.</p><p class="hint claude-only">Links for your friend work once AWAKE is live. Here you can copy the message, or press and hold the card to save or share it.</p>
+      <p class="hint web-only">Your friend gets one message: a link showing this painting and thought. It opens the Ripple with your note. No sign-up needed.</p><p class="hint claude-only">Links for your friend work once AWAKE is live. Here you can copy the message, or press and hold the card to save or share it.</p>
     </div>
     <div class="sh-f"><button class="ghost" id="sendCopy">Copy link</button><button class="pri" id="sendGo"><svg viewBox="0 0 24 24" class="i"><path d="M4 11.5 20 4l-6.5 16-2.5-6.5z"/><path d="M11 13.5 20 4"/></svg>Send</button></div>
   </div>
@@ -871,12 +880,9 @@ function passOn(btn){initAudio();plip(.7);
 $('#sendGo').onclick=async()=>{const r=ripBy(sendRid),url=giftURL(),note=$('#sendNote').value.trim();
   if(document.documentElement.classList.contains('in-claude')){const from=$('#sendFrom').value.trim();try{await navigator.clipboard.writeText(r.memo+(note?'\n\n'+note:'')+(from?'\n\nfrom '+from:'')+'\n\nA Ripple from AWAKE');toast('Message copied. Paste it to your friend.')}catch(e){toast('Press and hold the card to share it')}markSent();closeSheet();setTimeout(spread,500);return}
   const text=r.memo+(note?'\n\n'+note:'')+'\n\nA Ripple for you: '+url;
-  let file=cardFile;if(!file){try{await prepCard();file=cardFile}catch(e){}}
   const ok=()=>{markSent();closeSheet();setTimeout(spread,500)};
   if(!navigator.share){try{await navigator.clipboard.writeText(text);toast('Link copied. Paste it to your friend.');ok()}catch(e){toast('Sharing isn’t available here')}return}
-  try{if(file&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],text,title:r.title});
-    else await navigator.share({text,url,title:r.title});
-    ok()}catch(e){/* cancelled or failed: nothing was sent */}};
+  try{await navigator.share({url});ok()}catch(e){/* cancelled or failed: nothing was sent */}};
 $('#sendCopy').onclick=async()=>{const r=ripBy(sendRid),n=$('#sendNote').value.trim();try{await navigator.clipboard.writeText(r.memo+(n?'\n\n'+n:'')+'\n\nA Ripple for you: '+giftURL());toast('Link copied');markSent();closeSheet();setTimeout(spread,500)}catch(e){toast('Couldn’t copy here')}};
 
 
