@@ -475,9 +475,7 @@ textarea{width:100%;min-height:180px;resize:vertical;border:1px solid var(--line
       <div class="seg mus3" id="dailySeg"><button data-d="off" aria-pressed="true">Off</button><button data-d="today" aria-pressed="false">Today’s Ripple</button><button data-d="memo" aria-pressed="false">My thoughts</button></div>
       <input type="time" id="dailyTime" value="08:30" class="tin" aria-label="Daily notification time" hidden>
       <p class="hint" id="dailyHint"></p>
-      <details class="more"><summary>More: reflection font and season colors</summary>
-      <div class="lbl">Reflection font</div>
-      <div class="seg fonts" id="fontSeg"><button data-f="newsreader" style="font-family:Newsreader">Newsreader</button><button data-f="lora" style="font-family:'Lora Italic'">Lora</button><button data-f="garamond" style="font-family:'EB Garamond'">Garamond</button><button data-f="literata" style="font-family:Literata">Literata</button></div>
+      <details class="more"><summary>More: season colors</summary>
       <div class="lbl">Season colors</div>
       <div class="seg mus" id="seasonSeg"><button data-s="auto">Automatic</button><button data-s="spring">Spring</button><button data-s="summer">Summer</button><button data-s="autumn">Autumn</button><button data-s="winter">Winter</button></div>
       <p class="hint" id="seasonHint"></p>
@@ -538,7 +536,7 @@ const LS='awake-ripples-v1', LP='awake-prefs-v1';
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const S=Object.assign({kept:{},notes:{},pool:[],pin:null,cycle:{order:[],i:0,day:''},sent:[]},rd(LS)||{});if(!Array.isArray(S.sent))S.sent=[];
-const P=Object.assign({vv:90,sound:true,music:'pad',mv:50,season:'auto',font:'literata'},rd(LP)||{});if(!{off:1,pad:1,morning:1,evening:1}[P.music])P.music='pad';if((P.pv||0)<2){P.music='pad';P.pv=2;try{localStorage.setItem(LP,JSON.stringify(P))}catch(e){}}P.voice='bella';if((P.pv||0)<3){P.font='literata';P.pv=3;try{localStorage.setItem(LP,JSON.stringify(P))}catch(e){}}
+const P=Object.assign({vv:90,sound:true,music:'pad',mv:50,season:'auto',font:'literata'},rd(LP)||{});if(!{off:1,pad:1,morning:1,evening:1}[P.music])P.music='pad';if((P.pv||0)<2){P.music='pad';P.pv=2;try{localStorage.setItem(LP,JSON.stringify(P))}catch(e){}}P.voice='bella';P.font='literata';if((P.pv||0)<3){P.font='literata';P.pv=3;try{localStorage.setItem(LP,JSON.stringify(P))}catch(e){}}
 let DB=null, base='', stTimer=0;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let dirty=false;
@@ -891,7 +889,7 @@ const FONTS={newsreader:'"Newsreader"',lora:'"Lora Italic","Lora"',garamond:'"EB
 function applyFont(){if(!FONTS[P.font])P.font='literata';document.documentElement.style.setProperty('--voice',FONTS[P.font]+',Georgia,serif');
   $$('#fontSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===P.font));
   const fam=FONTS[P.font].split(',')[0];(document.fonts?.load?document.fonts.load('italic 500 40px '+fam):Promise.resolve()).then(()=>{try{fitPhrases();if(cur==='sSettle')fitThought()}catch(e){}})}
-$('#fontSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.font=b.dataset.f;savePrefs();applyFont()};
+
 applyFont();
 
 /* ---------- music ---------- */
