@@ -558,7 +558,7 @@ let tt=0; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add(
 /* ---------- boot ---------- */
 applyLevels(); setRipple(isRip(location.hash.slice(1))?location.hash.slice(1):todayRip().id); layout(); renderChip();
 
-const art=$('#art'); let booted=false; const boot=()=>{if(booted)return;booted=true;$('#splash').classList.add('go');app.classList.add('ready','dim');const gi=openGift();cur=gi?'sGift':'sToday';$('#'+cur).classList.add('on');startFx()};
+const art=$('#art'); let booted=false; const boot=()=>{if(booted)return;booted=true;$('#splash').classList.add('go');app.classList.add('ready','dim');const gi=openGift();if(gi&&app.classList.contains('sp-garden')){app.classList.remove('sp-garden')}cur=gi?'sGift':app.classList.contains('sp-garden')?'sGarden':'sToday';$$('.screen.on').forEach(x=>{if(x.id!==cur)x.classList.remove('on')});$('#'+cur).classList.add('on');startFx()};
 const splashMin=RM.matches?400:2600, t0=performance.now();
 const whenArt=()=>setTimeout(boot,Math.max(0,splashMin-(performance.now()-t0)));
 art.complete?whenArt():(art.onload=whenArt,art.onerror=whenArt);

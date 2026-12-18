@@ -56,3 +56,24 @@ button.brand{cursor:pointer;border:0;color:inherit}
 /* only the bloom (top of the plant) takes taps, so plants in front don't block the ones behind */
 .fl::before{content:'';position:absolute;left:8%;right:8%;top:0;height:48%;pointer-events:auto;border-radius:40%}
 .fl.st::before{top:0;height:100%}
+
+/* ---------- light through the day ---------- */
+#garden .g-sky{position:absolute;inset:0;transition:background 2s,opacity 2s;pointer-events:none}
+.g-tint{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:multiply;transition:background 2s}
+.g-fx{position:absolute;inset:0;z-index:2;pointer-events:none;width:100%;height:100%}
+.g-head{z-index:3}.g-empty{z-index:4}
+#garden .g-wash{transition:opacity 2s}
+#app[data-gtime=dawn] #garden .g-sky{background:linear-gradient(to bottom,rgba(244,186,168,.42),rgba(250,218,198,.22) 45%,transparent 72%)}
+#app[data-gtime=dawn] .g-tint{background:rgba(255,222,210,.14)}
+#app[data-gtime=day] #garden .g-sky{background:linear-gradient(to bottom,rgba(196,218,234,.28),transparent 55%)}
+#app[data-gtime=golden] #garden .g-sky{background:linear-gradient(to bottom,rgba(244,196,120,.36),rgba(240,188,110,.24) 60%,rgba(232,170,92,.2))}
+#app[data-gtime=golden] .g-tint{background:rgba(255,214,150,.22)}
+#app[data-gtime=dusk] #garden .g-sky{background:linear-gradient(to bottom,rgba(112,124,172,.62),rgba(176,150,172,.4) 55%,rgba(124,122,152,.36))}
+#app[data-gtime=dusk] .g-tint{background:rgba(158,156,196,.34)}
+#app[data-gtime=dusk] #garden .g-wash{opacity:.25}
+#app[data-gtime=night] #garden .g-sky{background:linear-gradient(to bottom,rgba(34,48,88,.86),rgba(54,66,108,.7) 50%,rgba(46,56,88,.66))}
+#app[data-gtime=night] .g-tint{background:rgba(96,108,160,.5)}
+#app[data-gtime=night] #garden .g-wash{opacity:0}
+#app[data-gtime=dusk] .g-head,#app[data-gtime=night] .g-head{color:#f3f1ea;text-shadow:0 1px 14px rgba(20,24,40,.5)}
+#app[data-gtime=dusk] .g-head .g-sub,#app[data-gtime=night] .g-head .g-sub{color:#f3f1ea}
+#app[data-gtime=dusk] .g-head .eyebrow,#app[data-gtime=night] .g-head .eyebrow{color:#e6e0d2}
