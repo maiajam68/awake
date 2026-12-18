@@ -22,15 +22,14 @@ button.brand{cursor:pointer;border:0;color:inherit}
 .g-empty .g-hint{font-family:inherit;font-size:14.5px;line-height:1.5;opacity:.8;margin-bottom:18px}
 
 /* a flower is a button: tap to revisit the moment */
-.fl{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%}
-.fl svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;animation:sway var(--sw,7s) ease-in-out var(--dl,0s) infinite alternate}
-@keyframes sway{from{transform:rotate(calc(var(--amp,2.2deg) * -1))}to{transform:rotate(var(--amp,2.2deg))}}
+.fl{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer;pointer-events:none;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%}
+.fl img{display:block;width:100%;height:100%;transform-origin:50% 100%;animation:sway var(--sw,7s) ease-in-out var(--dl,0s) infinite alternate;user-select:none;-webkit-user-drag:none;pointer-events:none}
+@keyframes sway{from{transform:scaleX(var(--fx,1)) rotate(calc(var(--amp,2.2deg) * -1))}to{transform:scaleX(var(--fx,1)) rotate(var(--amp,2.2deg))}}
 .fl:focus-visible{outline:2px solid var(--moss);outline-offset:4px;border-radius:12px}
-@media(hover:hover){.fl:hover svg .bloom{transform:scale(1.08)}}
-.fl svg .bloom{transition:transform .5s var(--ease);transform-box:fill-box;transform-origin:50% 50%}
-.fl.new svg{animation:grow 2.4s var(--ease) both,sway var(--sw,7s) ease-in-out 2.4s infinite alternate}
-@keyframes grow{0%{transform:scaleY(.05) scaleX(.4);opacity:0}40%{opacity:1}100%{transform:none}}
-@media (prefers-reduced-motion:reduce){.fl svg{animation:none!important}}
+@media(hover:hover){.fl:hover{filter:brightness(1.04) saturate(1.1)}}
+.fl.new img{animation:grow 2.4s var(--ease) both,sway var(--sw,7s) ease-in-out 2.4s infinite alternate}
+@keyframes grow{0%{transform:scaleX(calc(var(--fx,1)*.4)) scaleY(.05);opacity:0}40%{opacity:1}100%{transform:scaleX(var(--fx,1))}}
+@media (prefers-reduced-motion:reduce){.fl img{animation:none!important;transform:scaleX(var(--fx,1))}}
 
 /* spaces sheet */
 .sp-tag{margin:-6px 0 14px}
@@ -53,3 +52,7 @@ button.brand{cursor:pointer;border:0;color:inherit}
 .m-photo .ghost{margin-top:8px}
 .m-add{display:inline-flex;align-items:center;gap:8px;margin-top:12px;cursor:pointer}
 .m-open{display:block;margin-top:12px;background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer}
+
+/* only the bloom (top of the plant) takes taps, so plants in front don't block the ones behind */
+.fl::before{content:'';position:absolute;left:8%;right:8%;top:0;height:48%;pointer-events:auto;border-radius:40%}
+.fl.st::before{top:0;height:100%}

@@ -37,21 +37,9 @@ addEventListener('hashchange',()=>{if(location.hash==='#garden'&&space!=='garden
 
 /* ---------- drawing the garden ---------- */
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967295};
-const PAL=[['#f1c3cb','#e7a3b0'],['#ddb86f','#c99a45'],['#a7bccb','#8aa4b8'],['#f4ead2','#dccfae'],['#c9b6d8','#ad98c2'],['#f2c9a4','#e2a77c']];
-function flowerSVG(m){
-  const r=hash(m.id),r2=hash(m.id+'x'),stemH=58+r*30,lean=(r2-.5)*14;
-  const top=`${50+lean},${100-stemH}`;
-  const stem=`<path d="M50 100 Q ${50+lean*.3} ${100-stemH*.55} ${top.replace(',',' ')}" stroke="#8a9f6a" stroke-width="2.8" fill="none" stroke-linecap="round" opacity=".85"/>`+
-    `<path d="M${50+lean*.15} ${100-stemH*.35} q ${12+r*6} -6 ${20+r*6} -20 q -15 0 -20 20" fill="#a9bb9f" opacity=".8"/>`+`<path d="M${50+lean*.1} ${100-stemH*.18} q ${-12-r2*6} -4 ${-18-r2*6} -16 q 13 0 18 16" fill="#b7c6a6" opacity=".7"/>`;
-  const [x,y]=top.split(',').map(Number);
-  if(m.kind==='ripple'){ // a planted thought: a small ink ensō, the mark of Ripples
-    return stem+`<g class="bloom"><circle cx="${x}" cy="${y}" r="17" fill="#f7f1e3" opacity=".92"/><path d="M ${x-13} ${y+6} A 14 14 0 1 1 ${x+12} ${y+8}" stroke="#574437" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></g>`}
-  const [c1,c2]=PAL[Math.floor(r2*PAL.length)],n=5+Math.floor(r*3),rad=15+r2*6;let pet='';
-  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+r*3,px=x+Math.cos(a)*rad*.62,py=y+Math.sin(a)*rad*.62;
-    pet+=`<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${(rad*.62).toFixed(1)}" ry="${(rad*.36).toFixed(1)}" transform="rotate(${(a*180/Math.PI).toFixed(0)} ${px.toFixed(1)} ${py.toFixed(1)})" fill="${i%2?c1:c2}" opacity=".72"/>`}
-  const centre=m.photo?'#7d8f5e':'#d9a441';
-  return stem+`<g class="bloom">${pet}<circle cx="${x}" cy="${y}" r="${(rad*.3).toFixed(1)}" fill="${centre}" opacity=".9"/></g>`;
-}
+/* painted watercolor plants (img/garden): flowers for moments, a blossom branch for moments with a photo, an ensō stone for planted thoughts */
+const SP={"flowers": ["aster-1", "aster-2", "bluebell-1", "bluebell-2", "buttercups-1", "buttercups-2", "cosmos-pink-1", "cosmos-pink-2", "cosmos-white-1", "cosmos-white-2", "daisy-1", "daisy-2", "grass-1", "grass-2", "lavender-1", "lavender-2", "poppy-1", "poppy-2", "poppy-ochre-1", "poppy-ochre-2", "umbel-1", "umbel-2", "wildrose-1", "wildrose-2"], "blossom": ["blossom-1", "blossom-2"], "stone": ["stone-1", "stone-2"]}, DIM={"aster-1": [116, 322], "aster-2": [121, 320], "blossom-1": [126, 331], "blossom-2": [127, 327], "bluebell-1": [97, 319], "bluebell-2": [136, 318], "buttercups-1": [150, 318], "buttercups-2": [156, 318], "cosmos-pink-1": [142, 347], "cosmos-pink-2": [138, 352], "cosmos-white-1": [141, 332], "cosmos-white-2": [143, 345], "daisy-1": [117, 327], "daisy-2": [123, 324], "grass-1": [86, 313], "grass-2": [112, 324], "lavender-1": [50, 331], "lavender-2": [72, 331], "poppy-1": [125, 326], "poppy-2": [129, 329], "poppy-ochre-1": [122, 326], "poppy-ochre-2": [127, 326], "stone-1": [185, 120], "stone-2": [180, 117], "umbel-1": [121, 335], "umbel-2": [123, 335], "wildrose-1": [128, 333], "wildrose-2": [114, 334]};
+function spriteFor(m){const pool=m.kind==='ripple'?SP.stone:m.photo?SP.blossom:SP.flowers;return pool[Math.floor(hash(m.id+'k')*pool.length)]}
 function renderGarden(newId){
   const f=$('#gField'),sorted=G.slice().sort((a,b)=>b.at-a.at),n=sorted.length;
   $('#gEmpty').hidden=n>0;
@@ -62,7 +50,8 @@ function renderGarden(newId){
     const sz=(port?190:220)*(1-depth*.5),op=1-depth*.4;
     const when=new Date(m.at).toLocaleDateString([], {month:'long',day:'numeric'});
     const label=(m.kind==='ripple'?'A thought you planted, ':'A moment you noticed, ')+when;
-    return `<button class="fl${m.id===newId?' new':''}" data-id="${m.id}" aria-label="${esc(label)}" style="left:${x}%;top:${y}%;width:${sz*.6}px;height:${sz}px;opacity:${op};z-index:${100-Math.round(depth*99)};--sw:${(6+hash(m.id+'s')*4).toFixed(1)}s;--dl:-${(hash(m.id+'d')*6).toFixed(1)}s;--amp:${(1.6+hash(m.id+'a')*1.6).toFixed(1)}deg"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${flowerSVG(m)}</svg></button>`}).join('');
+    const sp=spriteFor(m),[dw,dh]=DIM[sp],stoneK=m.kind==='ripple'?.34:1,h=sz*stoneK*(.88+hash(m.id+'h')*.24),w=h*dw/dh,flip=hash(m.id+'f')<.5?-1:1;
+    return `<button class="fl${m.kind==='ripple'?' st':''}${m.id===newId?' new':''}" data-id="${m.id}" aria-label="${esc(label)}" style="left:${x}%;top:${y}%;width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;opacity:${op};z-index:${100-Math.round(depth*99)};--sw:${(6+hash(m.id+'s')*4).toFixed(1)}s;--dl:-${(hash(m.id+'d')*6).toFixed(1)}s;--amp:${m.kind==='ripple'?0:(1.4+hash(m.id+'a')*1.6).toFixed(1)}deg;--fx:${flip}"><img src="img/garden/${sp}.webp" alt="" draggable="false"></button>`}).join('');
 }
 $('#gField').onclick=e=>{const b=e.target.closest('.fl');if(b)openMoment(b.dataset.id)};
 addEventListener('resize',()=>{if(space==='garden')renderGarden()});
