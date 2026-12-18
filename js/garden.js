@@ -77,7 +77,7 @@ async function openMoment(id,preset){
   const m=editing||preset||{kind:'moment'};
   $('#mH').textContent=editing?(m.kind==='ripple'?'A thought you planted':'A moment you noticed'):(m.kind==='ripple'?'Plant this thought':'What did you notice?');
   $('#mWhen').textContent=whenText(editing?m.at:Date.now());
-  const r=m.rid&&AW.ripBy(m.rid);$('#mQuote').hidden=!r;$('#mQuote').textContent=r?r.memo:'';$('#mOpen').hidden=!(editing&&r);
+  const r=m.rid&&AW.ripBy(m.rid);$('#mQuote').hidden=!r;$('#mQuote').textContent=r?r.memo:'';
   $('#mText').value=m.text||'';$('#mText').placeholder=m.kind==='ripple'?'Anything you’d like to remember with it (optional)':'The light on the kitchen floor this morning…';
   $('#mDel').hidden=!editing;$('#mSave').textContent=editing?'Save':'Plant it';
   showPhoto(null);if(editing&&m.photo){try{showPhoto(await getPhoto(m.id))}catch(e){}}
@@ -98,7 +98,6 @@ $('#mSave').onclick=async()=>{
   AW.toast(wasNew?'Planted in your garden':'Saved');
 };
 $('#mDel').onclick=async()=>{if(!editing)return;const id=editing.id;G=G.filter(m=>m.id!==id);save();await delPhoto(id);AW.closeSheet();renderGarden();AW.toast('Removed from your garden')};
-$('#mOpen').onclick=()=>{const rid=editing&&editing.rid;AW.closeSheet();if(rid){setSpace('ripples');AW.setRipple(rid);AW.go('sToday')}};
 $('#bPlant').onclick=()=>openMoment(null);$('#gFirst').onclick=()=>openMoment(null);
 
 /* the bridge from Ripples: plant the closing thought */
