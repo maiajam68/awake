@@ -42,7 +42,7 @@
     <div id="fade"></div><div id="fadeT"></div><div class="night"></div>
     <div class="veil"></div><div class="veil2"></div>
   </div>
-  <div id="garden" aria-hidden="true"><img alt="" class="g-art" src="img/rip/r12.jpg"><div class="g-wash"></div></div>
+  <div id="garden" aria-hidden="true"><img alt="" class="g-art" src="img/rip/r12.jpg"></div>
 
   <header>
     <button class="brand" id="bBrand" aria-label="AWAKE spaces" aria-haspopup="dialog"><img src="img/enso.png" alt="" class="enso">AWAKE</button>
@@ -56,9 +56,13 @@
 
   <main id="ui">
     <section class="screen" id="sGarden" aria-label="Attention Garden">
-      <div class="g-head"><div class="eyebrow">Attention Garden</div><p class="g-sub">The moments you noticed, growing quietly.</p></div>
-      <div class="g-field" id="gField"></div>
-      <div class="g-empty" id="gEmpty" hidden><p>Your garden is quiet.</p><p class="g-hint">When something catches your attention, a sound, a light, a small kindness, note it here and it will take root.</p><button class="pri" id="gFirst">Note a moment</button></div>
+      <div class="gj">
+        <div class="gj-head"><div class="eyebrow">Attention Garden</div><h1 class="gj-title">The moments you noticed.</h1>
+          <button class="pri gj-note" id="gNote"><svg viewBox="0 0 24 24" class="i"><path d="M12 5v14M5 12h14"/></svg>Note a moment</button></div>
+        <div class="gj-back" id="gBack" hidden></div>
+        <div id="gList"></div>
+        <div class="gj-empty" id="gEmpty" hidden><p>Nothing here yet.</p><p class="g-hint">When something catches your attention, a sound, a light, a small kindness, note it here. Thoughts from Ripples can be added too, with Plant.</p></div>
+      </div>
     </section>
     <section class="screen" id="sToday" aria-label="Today's Ripple">
       <div class="col">
@@ -221,7 +225,6 @@
 
 <script src="js/ripples.js"></script>
 <script src="js/garden.js"></script>
-<script src="js/garden-life.js"></script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

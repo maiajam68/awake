@@ -35,26 +35,39 @@ $('#bBrand').onclick=()=>{markTiles();AW.sheet('shSpaces')};
 $$('.sp-tile').forEach(t=>t.onclick=()=>{AW.closeSheet();if(t.dataset.space!==space)setTimeout(()=>setSpace(t.dataset.space),250)});
 addEventListener('hashchange',()=>{if(location.hash==='#garden'&&space!=='garden')setSpace('garden');else if(AW.isRip(location.hash.slice(1))&&space==='garden'){space='ripples';app.classList.remove('sp-garden')}});
 
-/* ---------- drawing the garden ---------- */
-const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0)/4294967295};
-/* painted watercolor plants (img/garden): flowers for moments, a blossom branch for moments with a photo, an ensō stone for planted thoughts */
-const SP={"flowers": ["aster-1", "aster-2", "bluebell-1", "bluebell-2", "buttercups-1", "buttercups-2", "cosmos-pink-1", "cosmos-pink-2", "cosmos-white-1", "cosmos-white-2", "daisy-1", "daisy-2", "grass-1", "grass-2", "lavender-1", "lavender-2", "poppy-1", "poppy-2", "poppy-ochre-1", "poppy-ochre-2", "umbel-1", "umbel-2", "wildrose-1", "wildrose-2"], "blossom": ["blossom-1", "blossom-2"], "stone": ["stone-1", "stone-2"]}, DIM={"aster-1": [116, 322], "aster-2": [121, 320], "blossom-1": [126, 331], "blossom-2": [127, 327], "bluebell-1": [97, 319], "bluebell-2": [136, 318], "buttercups-1": [150, 318], "buttercups-2": [156, 318], "cosmos-pink-1": [142, 347], "cosmos-pink-2": [138, 352], "cosmos-white-1": [141, 332], "cosmos-white-2": [143, 345], "daisy-1": [117, 327], "daisy-2": [123, 324], "grass-1": [86, 313], "grass-2": [112, 324], "lavender-1": [50, 331], "lavender-2": [72, 331], "poppy-1": [125, 326], "poppy-2": [129, 329], "poppy-ochre-1": [122, 326], "poppy-ochre-2": [127, 326], "stone-1": [185, 120], "stone-2": [180, 117], "umbel-1": [121, 335], "umbel-2": [123, 335], "wildrose-1": [128, 333], "wildrose-2": [114, 334]};
-function spriteFor(m){const pool=m.kind==='ripple'?SP.stone:m.photo?SP.blossom:SP.flowers;return pool[Math.floor(hash(m.id+'k')*pool.length)]}
-function renderGarden(newId){
-  const f=$('#gField'),sorted=G.slice().sort((a,b)=>b.at-a.at),n=sorted.length;
-  $('#gEmpty').hidden=n>0;
-  const port=innerHeight>innerWidth;
-  f.innerHTML=sorted.map((m,i)=>{
-    const depth=n>1?i/Math.max(n-1,14):0;                       // newest in front, older ones drift back into the mist
-    const x=10+hash(m.id+'p')*80,y=(port?94:93)-depth*(port?34:30)-hash(m.id+'y')*4;
-    const sz=(port?190:220)*(1-depth*.5),op=1-depth*.4;
-    const when=new Date(m.at).toLocaleDateString([], {month:'long',day:'numeric'});
-    const label=(m.kind==='ripple'?'A thought you planted, ':'A moment you noticed, ')+when;
-    const sp=spriteFor(m),[dw,dh]=DIM[sp],stoneK=m.kind==='ripple'?.34:1,h=sz*stoneK*(.88+hash(m.id+'h')*.24),w=h*dw/dh,flip=hash(m.id+'f')<.5?-1:1;
-    return `<button class="fl${m.kind==='ripple'?' st':''}${m.id===newId?' new':''}" data-id="${m.id}" aria-label="${esc(label)}" style="left:${x}%;top:${y}%;width:${w.toFixed(0)}px;height:${h.toFixed(0)}px;opacity:${op};z-index:${100-Math.round(depth*99)};--sw:${(6+hash(m.id+'s')*4).toFixed(1)}s;--dl:-${(hash(m.id+'d')*6).toFixed(1)}s;--amp:${m.kind==='ripple'?0:(1.4+hash(m.id+'a')*1.6).toFixed(1)}deg;--fx:${flip}"><img src="img/garden/${sp}.webp" alt="" draggable="false"></button>`}).join('');
+/* ---------- the journal ---------- */
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const partOf=t=>{const h=new Date(t).getHours();return h<5?'night':h<12?'morning':h<17?'afternoon':h<21?'evening':'night'};
+function ago(t){const days=Math.round((new Date(new Date().toDateString())-new Date(new Date(t).toDateString()))/864e5);
+  if(days<=0)return 'Earlier today';if(days===1)return 'Yesterday';if(days<7)return days+' days ago';if(days<14)return 'Last week';
+  if(days<31)return Math.round(days/7)+' weeks ago';if(days<60)return 'Last month';if(days<365)return Math.round(days/30.4)+' months ago';
+  const y=Math.round(days/365);return y===1?'A year ago':y+' years ago'}
+const bodyOf=m=>{const r=m.kind==='ripple'&&m.rid&&AW.ripBy(m.rid);return r?r.memo+(m.text?' '+m.text:''):m.text||'A moment, in a photo'};
+function resurfaced(){                 // one earlier moment, chosen once per day
+  const old=G.filter(m=>dayKey(m.at)!==dayKey(Date.now()));if(!old.length)return null;
+  return old.slice().sort((a,b)=>a.at-b.at)[hash(String(dayKey(Date.now())))%old.length]}
+const thumbs=new Map();
+async function loadThumb(img,id){try{let u=thumbs.get(id);if(!u){const b=await getPhoto(id);if(!b)return;u=URL.createObjectURL(b);thumbs.set(id,u)}img.src=u}catch(e){}}
+function renderGarden(){
+  const list=$('#gList'),sorted=G.slice().sort((a,b)=>b.at-a.at);
+  $('#gEmpty').hidden=sorted.length>0;
+  const back=resurfaced(),bk=$('#gBack');
+  if(back){const r=back.kind==='ripple';bk.hidden=false;bk.dataset.id=back.id;bk.setAttribute('role','button');bk.tabIndex=0;
+    bk.innerHTML=`<div class="k">${esc(ago(back.at))}, you ${r?'kept this thought':'noticed'}</div><div class="t">${esc(r?bodyOf(back):back.text||'A moment, in a photo')}</div>`}
+  else bk.hidden=true;
+  let html='',month='';
+  for(const m of sorted){
+    const d=new Date(m.at),mk=d.toLocaleDateString([], {month:'long',year:'numeric'});
+    if(mk!==month){month=mk;html+=`<div class="gj-month">${esc(mk)}</div>`}
+    const r=m.kind==='ripple';
+    html+=`<button class="gj-item${r?' q':''}" data-id="${m.id}">${m.photo?`<img alt="" data-ph="${m.id}">`:''}<span class="b"><span class="w">${r?'<span class="ens" aria-hidden="true"></span>':''}${esc(d.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))} · ${partOf(m.at)}</span><span class="t">${esc(bodyOf(m))}</span></span></button>`}
+  list.innerHTML=html;
+  list.querySelectorAll('img[data-ph]').forEach(img=>loadThumb(img,img.dataset.ph));
 }
-$('#gField').onclick=e=>{const b=e.target.closest('.fl');if(b)openMoment(b.dataset.id)};
-addEventListener('resize',()=>{if(space==='garden')renderGarden()});
+$('#gList').onclick=e=>{const b=e.target.closest('.gj-item');if(b)openMoment(b.dataset.id)};
+$('#gBack').onclick=()=>{const id=$('#gBack').dataset.id;if(id)openMoment(id)};
+$('#gBack').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#gBack').click()}};
 
 /* ---------- noting and revisiting a moment ---------- */
 let editing=null,pendingPhoto=undefined,photoURL=null;
@@ -83,11 +96,12 @@ $('#mSave').onclick=async()=>{
   if(pendingPhoto){try{await putPhoto(m.id,pendingPhoto);m.photo=true}catch(e){AW.toast('Photo couldn’t be saved on this device')}}
   else if(pendingPhoto===null&&m.photo){await delPhoto(m.id);m.photo=false}
   save();openMoment.preset=null;const wasNew=!editing;AW.closeSheet();
-  if(space!=='garden')setSpace('garden');setTimeout(()=>renderGarden(wasNew?m.id:null),wasNew?350:0);
-  AW.toast(wasNew?'Planted in your garden':'Saved');
+  if(pendingPhoto||pendingPhoto===null)thumbs.delete(m.id);
+  if(space!=='garden')setSpace('garden');else renderGarden();
+  AW.toast(wasNew?'Added to your garden':'Saved');
 };
-$('#mDel').onclick=async()=>{if(!editing)return;const id=editing.id;G=G.filter(m=>m.id!==id);save();await delPhoto(id);AW.closeSheet();renderGarden();AW.toast('Removed from your garden')};
-$('#bPlant').onclick=()=>openMoment(null);$('#gFirst').onclick=()=>openMoment(null);
+$('#mDel').onclick=async()=>{if(!editing)return;const id=editing.id;G=G.filter(m=>m.id!==id);save();await delPhoto(id);thumbs.delete(id);AW.closeSheet();renderGarden();AW.toast('Removed from your garden')};
+$('#bPlant').onclick=()=>openMoment(null);$('#gNote').onclick=()=>openMoment(null);
 
 /* the bridge from Ripples: plant the closing thought */
 const plantBtn=$('#aPlant');

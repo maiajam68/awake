@@ -2,7 +2,7 @@
    - The app shell is cached on install, so the app opens offline.
    - Paintings, narration and music are cached the first time they are used.
    Bump VERSION whenever you deploy changed files. */
-const VERSION = 'awake-v32';
+const VERSION = 'awake-v33';
 const SHELL = [
   './',
   'index.html',
@@ -10,7 +10,6 @@ const SHELL = [
   'js/ripples.js',
   'css/garden.css',
   'js/garden.js',
-  'js/garden-life.js',
   'img/rip/r12.jpg',
   'img/rip/r2-t.jpg',
   'img/rip/r9-t.jpg',
