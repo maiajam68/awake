@@ -38,7 +38,10 @@ button.brand{cursor:pointer;border:0;color:inherit}
 .sp-tile img{width:84px;height:62px;object-fit:cover;border-radius:12px;flex:none}
 .sp-tile b{display:block;font-family:var(--serif);font-weight:500;font-size:19px;margin-bottom:2px}
 .sp-tile small{font-size:13.5px;opacity:.75;line-height:1.35}
-.sp-tile[aria-current=true]{outline:2px solid var(--moss);outline-offset:-2px}
+.sp-tile[aria-current=page]{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);cursor:default;opacity:1}
+.sp-tile[aria-current=page] img{opacity:.75}
+.sp-here{display:block;font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--moss);margin-bottom:3px}
+.sp-here[hidden]{display:none}
 .sp-later{font-size:13px;opacity:.6;margin:16px 4px 4px;line-height:1.5}
 
 /* moment sheet */

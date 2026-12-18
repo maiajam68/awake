@@ -25,11 +25,13 @@ async function shrink(file){
 let space='ripples';
 function setSpace(sp,quiet){
   space=sp;app.classList.toggle('sp-garden',sp==='garden');
-  $$('.sp-tile').forEach(t=>t.setAttribute('aria-current',t.dataset.space===sp));
+  markTiles();
   if(sp==='garden'){renderGarden();AW.go('sGarden');if(location.hash!=='#garden')history.replaceState(null,'','#garden')}
   else{AW.go('sToday');if(location.hash==='#garden')history.replaceState(null,'',location.pathname+location.search)}
 }
-$('#bBrand').onclick=()=>{$$('.sp-tile').forEach(t=>t.setAttribute('aria-current',t.dataset.space===space));AW.sheet('shSpaces')};
+function markTiles(){$$('.sp-tile').forEach(t=>{const here=t.dataset.space===space;t.setAttribute('aria-current',here?'page':'false');t.disabled=here;
+  let tag=t.querySelector('.sp-here');if(!tag){tag=document.createElement('em');tag.className='sp-here';tag.textContent='You’re here';t.querySelector('span').prepend(tag)}tag.hidden=!here})}
+$('#bBrand').onclick=()=>{markTiles();AW.sheet('shSpaces')};
 $$('.sp-tile').forEach(t=>t.onclick=()=>{AW.closeSheet();if(t.dataset.space!==space)setTimeout(()=>setSpace(t.dataset.space),250)});
 addEventListener('hashchange',()=>{if(location.hash==='#garden'&&space!=='garden')setSpace('garden');else if(AW.isRip(location.hash.slice(1))&&space==='garden'){space='ripples';app.classList.remove('sp-garden')}});
 
