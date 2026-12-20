@@ -26,7 +26,7 @@ let space='ripples';
 function setSpace(sp,quiet){
   space=sp;app.classList.toggle('sp-garden',sp==='garden');
   markTiles();
-  if(sp==='garden'){renderGarden();AW.go('sGarden');if(location.hash!=='#garden')history.replaceState(null,'','#garden')}
+  if(sp==='garden'){try{renderGarden()}catch(e){console.error(e)}AW.go('sGarden');if(location.hash!=='#garden')history.replaceState(null,'','#garden')}
   else{AW.go('sToday');if(location.hash==='#garden')history.replaceState(null,'',location.pathname+location.search)}
 }
 function markTiles(){$$('.sp-tile').forEach(t=>{const here=t.dataset.space===space;t.setAttribute('aria-current',here?'page':'false');t.disabled=here;
