@@ -94,8 +94,8 @@ RM.addEventListener?.('change',()=>{RM.matches?(stopFx(),drawStatic()):startFx()
 /* iPadOS resizes backgrounded apps for its app-switcher snapshots: ignore those sizes, re-fit once on return */
 let lastWH='';const fit=()=>{if(document.hidden)return;const k=app.clientWidth+'x'+app.clientHeight;if(k===lastWH)return;lastWH=k;layout()};
 const ro=new ResizeObserver(()=>fit()); ro.observe(app);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastWH='';fit()}});
-addEventListener('pageshow',()=>{lastWH='';fit()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(()=>requestAnimationFrame(fit))});
+addEventListener('pageshow',()=>requestAnimationFrame(()=>requestAnimationFrame(fit)));
 
 /* ---------- ambient sound (pond & breeze) ---------- */
 let AC=null, amb=null;
@@ -172,10 +172,12 @@ r49:{img:'img/art/12-tea-and-flowers.jpg',thumb:'img/art/12-tea-and-flowers-t.jp
 r50:{img:'img/art/02-light-through-clouds.jpg',thumb:'img/art/02-light-through-clouds-t.jpg',tx:[0.52, 0.98],focus:0.45,pt:'9vh',pb:'52vh',glow:[45, 58, 16],m1:[30, 80],m2:[70, 82]}}})());/*/ART50*/
 let artKey='';
 function setArt(se){const k=CUR.id==='r1'?(se==='autumn'?'autumn':'spring'):CUR.id;if(k===artKey)return;artKey=k;const A=ART[k];
-  $('#art').src=A.img;const l=$('.lant');if(A.lant){l.hidden=false;l.src=A.lant;Object.assign(l.style,{left:A.box[0]+'%',top:A.box[1]+'%',width:A.box[2]+'%',height:A.box[3]+'%',transformOrigin:A.piv+'% 0'})}else l.hidden=true;
+  $('#art').src=A.img;tintFor(A.img);const l=$('.lant');if(A.lant){l.hidden=false;l.src=A.lant;Object.assign(l.style,{left:A.box[0]+'%',top:A.box[1]+'%',width:A.box[2]+'%',height:A.box[3]+'%',transformOrigin:A.piv+'% 0'})}else l.hidden=true;
   const g=$('.glow');g.hidden=!A.glow;if(A.glow)Object.assign(g.style,{left:A.glow[0]+'%',top:A.glow[1]+'%',width:A.glow[2]+'%'});
   Object.assign($('.m1').style,{left:A.m1[0]+'%',top:A.m1[1]+'%'});Object.assign($('.m2').style,{left:A.m2[0]+'%',top:A.m2[1]+'%'});
   STEAM=!!A.steam;FOCUS=A.focus;TX=A.tx;IW=A.w||1536;IH=A.h||1024;document.documentElement.style.setProperty('--pt',A.pt);document.documentElement.style.setProperty('--pb',A.pb);if(A.wid)document.documentElement.style.setProperty('--widbg',A.wid);if(typeof layout==='function'){layout();setTimeout(()=>{try{fitPhrases()}catch(e){}},50)}}
+const TINT={};function tintFor(src){const set=c=>{scene.style.backgroundColor=c};if(TINT[src])return set(TINT[src]);
+  const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=1;const x=c.getContext('2d');x.drawImage(im,0,0,1,1);const d=x.getImageData(0,0,1,1).data;TINT[src]=`rgb(${d[0]},${d[1]},${d[2]})`;if($('#art').getAttribute('src')===src)set(TINT[src])}catch(e){}};im.src=src}
 function applySeason(){const se=P.season==='auto'?curSeason():P.season;document.documentElement.dataset.season=se;setArt(se);
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=META[se];
   $$('#seasonSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===P.season));
@@ -252,29 +254,28 @@ $('#remPush').onclick=async()=>{const b=$('#remPush'),time=$('#remTime').value||
   catch(e){pushErr(e)}finally{b.disabled=false}};
 $('#remOk').onclick=()=>closeSheet();
 $('#remOff').onclick=async()=>{try{await dropReminder(remId);closeSheet();toast('Reminder turned off')}catch(e){pushErr(e)}};
-const dailyMode=()=>PUSH.rems.memo?'memo':PUSH.rems.today?'today':'off';
+const dailyMode=()=>PUSH.rems.memo?'memo':PUSH.rems.today?'today':'off'; /* kept for syncPool */
 function poolItems(){return window.AWG?AWG.poolItems():[]}
 let poolSig='';
 async function syncPool(force){if(!PUSH.ok||dailyMode()!=='memo')return;const items=poolItems(),sig=JSON.stringify(items);if(!force&&sig===poolSig)return;
   try{const s=await pushSub(false);if(!s)return;await papi('pool',{endpoint:s.endpoint,items});poolSig=sig}catch(e){}}
 let poolT=0;const _save=saveState;saveState=function(){_save.apply(this,arguments);clearTimeout(poolT);poolT=setTimeout(()=>syncPool(false),1200)};
 function dailyUI(){
-  const seg=$('#dailySeg'),tm=$('#dailyTime'),hint=$('#dailyHint');if(!seg)return;const mode=dailyMode(),d=PUSH.rems[mode];
-  if(!PUSH.ok){seg.hidden=true;tm.hidden=true;hint.textContent=(isIOS&&!isStandalone)?'Add AWAKE to your Home Screen (Share, then Add to Home Screen) and open it from there to get one gentle notification a day.':'This browser can’t show notifications. Open AWAKE in Safari, Chrome or the installed app.';return}
-  seg.hidden=false;$$('#dailySeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===mode));tm.hidden=mode==='off';if(d)tm.value=d.time;
-  const n=poolItems().length;
-  const what=mode==='today'?'Each day’s Ripple':(n?'Something from your garden':'Today’s Ripple (until your garden has something in it)');
-  hint.innerHTML=mode==='off'?'One quiet notification a day: today’s Ripple, or something from your garden.':
-    esc(what)+' arrives at '+esc(fmtClock(d.time))+'. <button class="lnk" id="dailyTest">Send a test</button>';
+  const rows=$('#nRows'),hint=$('#dailyHint');if(!rows)return;
+  if(!PUSH.ok){rows.hidden=true;hint.textContent=(isIOS&&!isStandalone)?'Add AWAKE to your Home Screen (Share, then Add to Home Screen) and open it from there to get gentle notifications.':'This browser can’t show notifications. Open AWAKE in Safari, Chrome or the installed app.';return}
+  rows.hidden=false;
+  for(const [rid,sw,tm] of [['today','#nToday','#nTodayT'],['memo','#nMemo','#nMemoT']]){const d=PUSH.rems[rid];$(sw).checked=!!d;if(d)$(tm).value=d.time;$(tm).classList.toggle("off",!d)}
+  const n=poolItems().length,on=PUSH.rems.today||PUSH.rems.memo;
+  hint.innerHTML=(on?'Each one arrives once a day, at its own time. ':'Two quiet notifications you can turn on separately: today’s Ripple, and something from your garden. ')+
+    (PUSH.rems.memo&&!n?'Until your garden has something in it, the garden one sends today’s Ripple. ':'')+(on?'<button class="lnk" id="dailyTest">Send a test</button>':'');
   const t=$('#dailyTest');if(t)t.onclick=async()=>{try{const s=await pushSub(false);const j=await papi('test',{endpoint:s.endpoint});toast(j.ok?'Test sent. It should arrive in a few seconds.':'The test didn’t go through ('+j.status+').')}catch(e){pushErr(e)}}}
-async function setDaily(mode,time){
-  if(mode==='off'){await dropReminder('today');await dropReminder('memo');return}
-  const other=mode==='today'?'memo':'today';
-  if(mode==='memo'){await setReminder('memo',time,'daily');await syncPool(true)}else await setReminder('today',time,'daily');
-  if(PUSH.rems[other])await dropReminder(other)}
-if($('#dailySeg'))$('#dailySeg').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.d;if(m===dailyMode())return;
-  try{const t=$('#dailyTime').value||'08:30';await setDaily(m,t);toast(m==='off'?'Daily notification off':m==='today'?'Each day’s Ripple will arrive at '+fmtClock(t):'Something from your garden will arrive at '+fmtClock(t))}catch(err){pushErr(err);dailyUI()}};
-if($('#dailyTime'))$('#dailyTime').onchange=async()=>{const m=dailyMode();if(m==='off')return;const t=$('#dailyTime').value||'08:30';try{await setReminder(m,t,'daily');toast('Daily notification moved to '+fmtClock(t))}catch(e){pushErr(e)}};
+async function toggleN(rid,on,time){
+  if(on){await setReminder(rid,time,'daily');if(rid==='memo')await syncPool(true)}else await dropReminder(rid)}
+for(const [rid,sw,tm,name] of [['today','#nToday','#nTodayT','Today’s Ripple'],['memo','#nMemo','#nMemoT','Something from your garden']]){
+  if(!$(sw))continue;
+  $(sw).onchange=async e=>{const on=e.target.checked,t=$(tm).value||(rid==='today'?'08:30':'19:30');
+    try{await toggleN(rid,on,t);toast(on?name+' will arrive at '+fmtClock(t):name+': off')}catch(err){pushErr(err);dailyUI()}};
+  $(tm).onchange=async()=>{if(!PUSH.rems[rid])return;const t=$(tm).value||'08:30';try{await setReminder(rid,t,'daily');toast(name+' moved to '+fmtClock(t))}catch(e){pushErr(e)}}}
 if(PUSH.ok){
   navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.type!=='open')return;try{closeSheet()}catch(x){}const h=new URL(d.url).hash.slice(1);setRipple(isRip(h)?h:todayRip().id);go('sToday')});
   if(Notification.permission==='granted')pushSub(false).then(async s=>{if(!s)return syncRems([]);let j=await papi('list',{endpoint:s.endpoint});
@@ -390,7 +391,12 @@ async function setMusic(id){
 
 /* ---------- screens ---------- */
 let cur='sToday';
-function go(id){app.dataset.scr=id;if(id===cur)return;$('#'+cur).classList.remove('on');cur=id;requestAnimationFrame(()=>$('#'+id).classList.add('on'));app.classList.toggle('dim',id==='sToday'||id==='sLib');app.classList.toggle('reading',id==='sRead');if(id!=='sPlay')pauseNar();if(id==='sSettle')renderSettle();if(id==='sToday')renderChip()}
+function fitRead(){const sr=$('#sRead'),col=sr&&sr.querySelector('.col');if(!col||cur!=='sRead')return;
+  const cs=getComputedStyle(sr),avail=sr.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  let f=Math.min(26,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--linef'))||24);col.style.setProperty('--fitf',f+'px');
+  while(f>13&&col.scrollHeight>avail){f-=1;col.style.setProperty('--fitf',f+'px')}}
+addEventListener('resize',()=>requestAnimationFrame(fitRead));
+function go(id){app.dataset.scr=id;if(id===cur)return;if(id==='sRead')setTimeout(()=>requestAnimationFrame(fitRead),30);$('#'+cur).classList.remove('on');cur=id;requestAnimationFrame(()=>$('#'+id).classList.add('on'));app.classList.toggle('dim',id==='sToday'||id==='sLib');app.classList.toggle('reading',id==='sRead');if(id!=='sPlay')pauseNar();if(id==='sSettle')renderSettle();if(id==='sToday')renderChip()}
 
 /* narration */
 let settleT=0, capIdx=-2, capFlip=false;

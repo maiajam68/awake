@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F1E9">
 <title>AWAKE</title>
-<link rel="stylesheet" href="css/app.css?v=41">
-<link rel="stylesheet" href="css/garden.css?v=41">
+<link rel="stylesheet" href="css/app.css?v=42">
+<link rel="stylesheet" href="css/garden.css?v=42">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -207,9 +207,11 @@
       <label class="chk"><input type="checkbox" class="sw" id="sOn"> Sound</label>
       <div class="lbl">Levels</div>
       <div class="vol"><span>Voice</span><input type="range" id="vVol" min="0" max="100" aria-label="Voice volume"><span>Music</span><input type="range" id="mVol" min="0" max="100" aria-label="Music volume"></div>
-      <div class="lbl">Daily notification</div>
-      <div class="seg mus3" id="dailySeg"><button data-d="off" aria-pressed="true">Off</button><button data-d="today" aria-pressed="false">Today’s Ripple</button><button data-d="memo" aria-pressed="false">From my garden</button></div>
-      <input type="time" id="dailyTime" value="08:30" class="tin" aria-label="Daily notification time" hidden>
+      <div class="lbl">Notifications</div>
+      <div class="nrows" id="nRows">
+        <div class="nrow"><label class="chk"><input type="checkbox" class="sw" id="nToday"> Today’s Ripple</label><input type="time" id="nTodayT" value="08:30" class="tin" aria-label="Time for today’s Ripple"></div>
+        <div class="nrow"><label class="chk"><input type="checkbox" class="sw" id="nMemo"> From my garden</label><input type="time" id="nMemoT" value="19:30" class="tin" aria-label="Time for something from your garden"></div>
+      </div>
       <p class="hint" id="dailyHint"></p>
       <details class="more"><summary>More: season colors</summary>
       <div class="lbl">Season colors</div>
@@ -229,8 +231,8 @@
   <audio id="nar" preload="auto"></audio>
 </div>
 
-<script src="js/ripples.js?v=41"></script>
-<script src="js/garden.js?v=41"></script>
+<script src="js/ripples.js?v=42"></script>
+<script src="js/garden.js?v=42"></script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
