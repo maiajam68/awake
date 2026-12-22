@@ -17,7 +17,7 @@ const LS='awake-ripples-v1', LP='awake-prefs-v1';
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const S=Object.assign({kept:{},notes:{},pool:[],pin:null,cycle:{order:[],i:0,day:''},sent:[]},rd(LS)||{});if(!Array.isArray(S.sent))S.sent=[];
-const P=Object.assign({vv:90,sound:true,music:'pad',mv:50,season:'auto',font:'literata'},rd(LP)||{});if(!{off:1,pad:1,morning:1,evening:1}[P.music])P.music='pad';if((P.pv||0)<2){P.music='pad';P.pv=2;try{localStorage.setItem(LP,JSON.stringify(P))}catch(e){}}P.voice='bella';P.font='literata';if((P.pv||0)<3){P.font='literata';P.pv=3;try{localStorage.setItem(LP,JSON.stringify(P))}catch(e){}}
+const P=Object.assign({vv:90,sound:true,music:'pad',mv:50,season:'auto',font:'literata'},rd(LP)||{});if(!{off:1,pad:1,morning:1,evening:1}[P.music])P.music='pad';if((P.pv||0)<2){P.music='pad';P.pv=2;try{localStorage.setItem(LP,JSON.stringify(P))}catch(e){}}P.voice='bella';P.font='literata';P.music='pad';if((P.pv||0)<3){P.font='literata';P.pv=3;try{localStorage.setItem(LP,JSON.stringify(P))}catch(e){}}
 let DB=null, base='', stTimer=0;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let dirty=false;
@@ -386,7 +386,7 @@ async function setMusic(id){
   if(P.music!==id||mSrc)return;
   const src=AC.createBufferSource(),g=AC.createGain();src.buffer=mBuf[id];src.loop=true;g.gain.value=0;src.connect(g).connect(mGain);src._g=g;src.start();g.gain.setTargetAtTime(1,AC.currentTime,.9);mSrc=src;applyLevels();
 }
-$('#musicSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;initAudio();setMusic(b.dataset.m)};
+
 
 /* ---------- screens ---------- */
 let cur='sToday';
