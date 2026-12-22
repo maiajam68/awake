@@ -73,7 +73,7 @@ button.brand{cursor:pointer;border:0;color:inherit}
 @media (max-width:430px){.brand{font-size:0;letter-spacing:0;gap:0;padding:6px}.tabs button{padding:9px 15px}}
 
 /* ---------- closing screen: Keep · Note · Pass it on ---------- */
-#sSettle .acts{grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px}
+#sSettle .acts{grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px}
 
 /* ---------- the Garden as a notebook ---------- */
 .gj-head{margin-bottom:18px}
