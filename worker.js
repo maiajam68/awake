@@ -139,8 +139,8 @@ export class Hub extends DurableObject {
   payload(rid, tz, now, sub) {
     if (rid === "memo") {
       const it = sub && this.pickMemo(sub);
-      if (it && it.kind === "note") return { title: "From your notes", body: it.text, url: "./#" + (RIPS[it.rid] ? it.rid : "r1"), tag: "awake-memo" };
-      if (it && RIPS[it.id]) return { title: "A thought to carry", body: RIPS[it.id].m, url: "./#" + it.id, tag: "awake-memo" };
+      if (it && it.kind === "note") return { title: "From your garden", body: it.text, url: RIPS[it.rid] ? "./#" + it.rid : "./#garden", tag: "awake-memo" };
+      if (it && RIPS[it.id]) return { title: "From your garden", body: RIPS[it.id].m, url: "./#" + it.id, tag: "awake-memo" };
       rid = "today";                                      // nothing chosen yet: fall back to today's Ripple
     }
     if (rid === "today") {
@@ -194,7 +194,7 @@ export class Hub extends DurableObject {
       for (const x of raw) {
         if (!x || typeof x.id !== "string" || x.id.length > 40) continue;
         if (RIPS[x.id]) items.push({ id: x.id, kind: "ripple" });
-        else if (x.kind === "note" && typeof x.text === "string" && x.text.trim()) items.push({ id: x.id, kind: "note", text: x.text.trim().slice(0, 300), rid: String(x.rid || "r1") });
+        else if (x.kind === "note" && typeof x.text === "string" && x.text.trim()) items.push({ id: x.id, kind: "note", text: x.text.trim().slice(0, 300), rid: String(x.rid || "garden").slice(0, 12) });
       }
       const old = this.sql.exec("SELECT ord, idx FROM pools WHERE sub = ?", id).toArray()[0];
       this.sql.exec("INSERT INTO pools(sub, items, ord, idx) VALUES(?,?,?,?) ON CONFLICT(sub) DO UPDATE SET items=excluded.items",

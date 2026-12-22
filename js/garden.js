@@ -1,41 +1,51 @@
-/* AWAKE · the doorway between spaces, and the Attention Garden.
-   Moments live on this device: text in localStorage, photos in IndexedDB. No counts, no streaks. */
+/* AWAKE · Today / Garden, and the Garden itself: one place for what you noticed and what you kept.
+   Entries live on this device: text in localStorage, photos in IndexedDB. No counts, no streaks. */
 (()=>{
 const {$,$$,esc}=AW, app=$('#app');
 const KEY='awake-garden-v1';
 let G=[];try{G=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){G=[]}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){AW.toast('Couldn’t save on this device')}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){AW.toast('Couldn’t save on this device')}try{AW.syncPool(false)}catch(e){}};
 const uid=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- one-time move: Collection, notes and My thoughts all become Garden entries ---------- */
+(function merge(){
+  if(localStorage.getItem('awake-merged-v1'))return;
+  let S={};try{S=JSON.parse(localStorage.getItem(AW.LS)||'{}')||{}}catch(e){}
+  const has=rid=>G.find(m=>m.kind==='ripple'&&m.rid===rid);
+  Object.entries(S.kept||{}).forEach(([rid,at])=>{if(AW.isRip(rid)&&!has(rid))G.push({id:'k_'+rid,at:+at||Date.now(),kind:'ripple',rid,text:''})});
+  (S.pool||[]).forEach(rid=>{if(AW.isRip(rid)&&!has(rid))G.push({id:'k_'+rid,at:Date.now()-1000,kind:'ripple',rid,text:''})});
+  Object.entries(S.notes||{}).forEach(([nid,n])=>{if(!n||!n.text)return;const rid=AW.isRip(n.rid)?n.rid:'r1',e=has(rid);
+    if(e&&!e.text)e.text=n.text;else G.push({id:'n_'+nid,at:n.at||Date.now(),kind:'ripple',rid,text:n.text})});
+  try{localStorage.setItem(KEY,JSON.stringify(G));localStorage.setItem('awake-merged-v1','1')}catch(e){}
+})();
 
 /* ---------- photos (IndexedDB) ---------- */
 let dbp=null;
 const db=()=>dbp||(dbp=new Promise((ok,no)=>{const r=indexedDB.open('awake-garden',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
-const tx=async(mode,fn)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('photos',mode);const st=t.objectStore('photos');const req=fn(st);t.oncomplete=()=>ok(req&&req.result);t.onerror=()=>no(t.error)})};
+const tx=async(mode,fn)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('photos',mode);const req=fn(t.objectStore('photos'));t.oncomplete=()=>ok(req&&req.result);t.onerror=()=>no(t.error)})};
 const putPhoto=(id,blob)=>tx('readwrite',s=>s.put(blob,id));
 const getPhoto=id=>tx('readonly',s=>s.get(id));
 const delPhoto=id=>tx('readwrite',s=>s.delete(id)).catch(()=>{});
-async function shrink(file){
-  const url=URL.createObjectURL(file);
+async function shrink(file){const url=URL.createObjectURL(file);
   try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
-    const k=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');
+    const k=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');
     c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
     return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.82))}finally{URL.revokeObjectURL(url)}}
 
-/* ---------- spaces ---------- */
+/* ---------- Today | Garden ---------- */
 let space='ripples';
-function setSpace(sp,quiet){
+function setSpace(sp){
   space=sp;app.classList.toggle('sp-garden',sp==='garden');
-  markTiles();
-  if(sp==='garden'){try{renderGarden()}catch(e){console.error(e)}AW.go('sGarden');if(location.hash!=='#garden')history.replaceState(null,'','#garden')}
-  else{AW.go('sToday');if(location.hash==='#garden')history.replaceState(null,'',location.pathname+location.search)}
+  $('#tabToday').setAttribute('aria-current',sp==='garden'?'false':'page');$('#tabGarden').setAttribute('aria-current',sp==='garden'?'page':'false');
+  if(sp==='garden'){try{render()}catch(e){console.error(e)}AW.go('sGarden');if(location.hash!=='#garden')history.replaceState(null,'','#garden')}
+  else{const c=AW.cur();if(c==='sGarden'||c==='sLib')AW.go('sToday');if(location.hash==='#garden')history.replaceState(null,'',location.pathname+location.search)}
 }
-function markTiles(){$$('.sp-tile').forEach(t=>{const here=t.dataset.space===space;t.setAttribute('aria-current',here?'page':'false');t.disabled=here;
-  let tag=t.querySelector('.sp-here');if(!tag){tag=document.createElement('em');tag.className='sp-here';tag.textContent='You’re here';t.querySelector('span').prepend(tag)}tag.hidden=!here})}
-$('#bBrand').onclick=()=>{markTiles();AW.sheet('shSpaces')};
-$$('.sp-tile').forEach(t=>t.onclick=()=>{AW.closeSheet();if(t.dataset.space!==space)setTimeout(()=>setSpace(t.dataset.space),250)});
-addEventListener('hashchange',()=>{if(location.hash==='#garden'&&space!=='garden')setSpace('garden');else if(AW.isRip(location.hash.slice(1))&&space==='garden'){space='ripples';app.classList.remove('sp-garden')}});
+$('#tabToday').onclick=()=>{if(space==='garden')setSpace('ripples');else{AW.setRipple(AW.todayRip().id);AW.go('sToday')}};
+$('#tabGarden').onclick=()=>setSpace('garden');
+$('#bBrand').onclick=()=>{setSpace('ripples');AW.setRipple(AW.todayRip().id);AW.go('sToday')};
+addEventListener('hashchange',()=>{if(location.hash==='#garden'&&space!=='garden')setSpace('garden');else if(AW.isRip(location.hash.slice(1))&&space==='garden')setSpace('ripples')});
 
-/* ---------- the journal ---------- */
+/* ---------- helpers ---------- */
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 const partOf=t=>{const h=new Date(t).getHours();return h<5?'night':h<12?'morning':h<17?'afternoon':h<21?'evening':'night'};
@@ -43,70 +53,122 @@ function ago(t){const days=Math.round((new Date(new Date().toDateString())-new D
   if(days<=0)return 'Earlier today';if(days===1)return 'Yesterday';if(days<7)return days+' days ago';if(days<14)return 'Last week';
   if(days<31)return Math.round(days/7)+' weeks ago';if(days<60)return 'Last month';if(days<365)return Math.round(days/30.4)+' months ago';
   const y=Math.round(days/365);return y===1?'A year ago':y+' years ago'}
-const bodyOf=m=>{const r=m.kind==='ripple'&&m.rid&&AW.ripBy(m.rid);return r?r.memo+(m.text?' '+m.text:''):m.text||'A moment, in a photo'};
-function resurfaced(){                 // one earlier moment, chosen once per day
-  const old=G.filter(m=>dayKey(m.at)!==dayKey(Date.now()));if(!old.length)return null;
+const ripOf=m=>m.kind==='ripple'&&m.rid&&AW.ripBy(m.rid);
+const mainText=m=>{const r=ripOf(m);return r?r.memo:(m.text||'A moment, in a photo')};
+function resurfaced(){const old=G.filter(m=>dayKey(m.at)!==dayKey(Date.now()));if(!old.length)return null;
   return old.slice().sort((a,b)=>a.at-b.at)[hash(String(dayKey(Date.now())))%old.length]}
+
+/* ---------- the journal ---------- */
+let filter='all',editingId=null;
 const thumbs=new Map();
 async function loadThumb(img,id){try{let u=thumbs.get(id);if(!u){const b=await getPhoto(id);if(!b)return;u=URL.createObjectURL(b);thumbs.set(id,u)}img.src=u}catch(e){}}
-function renderGarden(){
-  const list=$('#gList'),sorted=G.slice().sort((a,b)=>b.at-a.at);
-  $('#gEmpty').hidden=sorted.length>0;
-  const back=resurfaced(),bk=$('#gBack');
-  if(back){const r=back.kind==='ripple';bk.hidden=false;bk.dataset.id=back.id;bk.setAttribute('role','button');bk.tabIndex=0;
-    bk.innerHTML=`<div class="k">${esc(ago(back.at))}, you ${r?'kept this thought':'noticed'}</div><div class="t">${esc(r?bodyOf(back):back.text||'A moment, in a photo')}</div>`}
-  else bk.hidden=true;
+function itemHTML(m){
+  const r=ripOf(m),d=new Date(m.at),when=esc(d.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))+' · '+partOf(m.at);
+  if(m.id===editingId){
+    return `<div class="gj-item edit" data-id="${m.id}">${r?`<span class="t q">${esc(r.memo)}</span>`:''}<textarea class="gj-ed" rows="3" maxlength="600" placeholder="${r?'A note on this thought (optional)':'What did you notice?'}">${esc(m.text||'')}</textarea><span class="gj-edb"><button class="ghost" data-act="del">Remove</button><button class="pri" data-act="done">Done</button></span></div>`}
+  return `<div class="gj-item${r?' q':''}" data-id="${m.id}" role="button" tabindex="0">${m.photo?`<img alt="" data-ph="${m.id}">`:''}<span class="b"><span class="w">${r?`<span class="ens" aria-hidden="true"></span>${esc(r.title)} · `:''}${when}</span><span class="t">${esc(mainText(m))}</span>${r&&m.text?`<span class="n">${esc(m.text)}</span>`:''}</span></div>`}
+function render(){
+  const list=$('#gList');const sorted=G.slice().sort((a,b)=>b.at-a.at).filter(m=>filter==='all'||m.kind===filter);
+  $('#gEmpty').hidden=G.length>0;$('#gFilt').hidden=G.length<3;
+  $$('#gFilt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
+  const back=filter==='all'&&resurfaced(),bk=$('#gBack');
+  if(back){const r=ripOf(back);bk.hidden=false;bk.dataset.id=back.id;bk.setAttribute('role','button');bk.tabIndex=0;
+    bk.innerHTML=`<div class="k">${esc(ago(back.at))}, you ${r?'kept this':'noticed'}</div><div class="t">${esc(mainText(back))}</div>`}else bk.hidden=true;
   let html='',month='';
-  for(const m of sorted){
-    const d=new Date(m.at),mk=d.toLocaleDateString([], {month:'long',year:'numeric'});
-    if(mk!==month){month=mk;html+=`<div class="gj-month">${esc(mk)}</div>`}
-    const r=m.kind==='ripple';
-    html+=`<button class="gj-item${r?' q':''}" data-id="${m.id}">${m.photo?`<img alt="" data-ph="${m.id}">`:''}<span class="b"><span class="w">${r?'<span class="ens" aria-hidden="true"></span>':''}${esc(d.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))} · ${partOf(m.at)}</span><span class="t">${esc(bodyOf(m))}</span></span></button>`}
+  for(const m of sorted){const mk=new Date(m.at).toLocaleDateString([], {month:'long',year:'numeric'});
+    if(mk!==month){month=mk;html+=`<div class="gj-month">${esc(mk)}</div>`}html+=itemHTML(m)}
+  if(!sorted.length&&G.length)html=`<p class="gj-none">Nothing here yet.</p>`;
   list.innerHTML=html;
   list.querySelectorAll('img[data-ph]').forEach(img=>loadThumb(img,img.dataset.ph));
+  const ed=list.querySelector('.gj-ed');if(ed){ed.focus();ed.setSelectionRange(ed.value.length,ed.value.length)}
+  try{AW.renderChip()}catch(e){}
 }
-$('#gList').onclick=e=>{const b=e.target.closest('.gj-item');if(b)openMoment(b.dataset.id)};
-$('#gBack').onclick=()=>{const id=$('#gBack').dataset.id;if(id)openMoment(id)};
-$('#gBack').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#gBack').click()}};
+$('#gFilt').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;editingId=null;render()};
 
-/* ---------- noting and revisiting a moment ---------- */
-let editing=null,pendingPhoto=undefined,photoURL=null;
-const whenText=t=>{const d=new Date(t),h=d.getHours(),part=h<5?'night':h<12?'morning':h<17?'afternoon':h<21?'evening':'night';
-  return d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})+' · '+part};
+/* writing line: type, press return (or the arrow), done */
+const inp=$('#gIn');let pend=null;
+const grow=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,180)+'px';$('#gGo').disabled=!inp.value.trim()&&!pend};
+inp.addEventListener('input',grow);
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#gForm').requestSubmit()}});
+$('#gFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{pend=await shrink(f);const ph=$('#gInPh');ph.src=URL.createObjectURL(pend);ph.hidden=false;grow()}catch(err){AW.toast('Couldn’t use that photo')}};
+$('#gInPh').onclick=()=>{pend=null;$('#gInPh').hidden=true;grow()};
+$('#gForm').onsubmit=async e=>{e.preventDefault();const t=inp.value.trim();if(!t&&!pend)return;
+  const m={id:uid(),at:Date.now(),kind:'moment',text:t};
+  if(pend){try{await putPhoto(m.id,pend);m.photo=true}catch(err){AW.toast('Photo couldn’t be saved on this device')}}
+  G.push(m);save();inp.value='';pend=null;$('#gInPh').hidden=true;grow();if(filter==='ripple')filter='all';render();inp.blur();AW.toast('Added to your garden')};
+
+/* tap to edit in place (photos open the larger view) */
+function openItem(id){const m=G.find(x=>x.id===id);if(!m)return;if(m.photo){openSheet(m);return}editingId=id;render()}
+function finishEdit(){const el=$('#gList .gj-item.edit');if(!el)return;const m=G.find(x=>x.id===el.dataset.id);
+  if(m){const v=el.querySelector('.gj-ed').value.trim();if(m.kind==='moment'&&!v&&!m.photo){remove(m.id);editingId=null;return}if(v!==(m.text||'')){m.text=v;save()}}editingId=null;render()}
+$('#gList').addEventListener('click',e=>{
+  const a=e.target.closest('[data-act]');if(a){if(a.dataset.act==='done')finishEdit();else{const id=a.closest('.gj-item').dataset.id;editingId=null;remove(id)}return}
+  const it=e.target.closest('.gj-item');if(!it||it.classList.contains('edit')||it.dataset.swiped)return;if(editingId)finishEdit();openItem(it.dataset.id)});
+$('#gList').addEventListener('keydown',e=>{if(e.target.classList.contains('gj-ed')&&e.key==='Escape'){editingId=null;render();return}
+  const it=e.target.closest('.gj-item');if(it&&!it.classList.contains('edit')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openItem(it.dataset.id)}});
+$('#gBack').onclick=()=>{const id=$('#gBack').dataset.id;if(id)openItem(id)};
+
+/* swipe an entry away, with undo */
+let sw=null;
+$('#gList').addEventListener('pointerdown',e=>{const it=e.target.closest('.gj-item');if(!it||it.classList.contains('edit')||e.button>0)return;sw={it,x:e.clientX,y:e.clientY,dx:0,on:false}});
+addEventListener('pointermove',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+  if(!sw.on){if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.4){sw.on=true;sw.it.style.transition='none'}else if(Math.abs(dy)>12){sw=null;return}else return}
+  sw.dx=dx;sw.it.style.transform=`translateX(${dx}px)`;sw.it.style.opacity=String(1-Math.min(1,Math.abs(dx)/320))},{passive:true});
+addEventListener('pointerup',()=>{if(!sw)return;const {it,dx,on}=sw;sw=null;if(!on)return;it.dataset.swiped='1';setTimeout(()=>delete it.dataset.swiped,50);
+  it.style.transition='transform .25s,opacity .25s';
+  if(Math.abs(dx)>Math.min(140,it.offsetWidth*.35)){it.style.transform=`translateX(${dx>0?'110%':'-110%'})`;it.style.opacity='0';setTimeout(()=>remove(it.dataset.id),220)}
+  else{it.style.transform='';it.style.opacity=''}});
+addEventListener('pointercancel',()=>{if(sw){sw.it.style.transform='';sw.it.style.opacity='';sw=null}});
+
+let undoT=0,lastRemoved=null;
+function remove(id){const i=G.findIndex(x=>x.id===id);if(i<0)return;lastRemoved=G[i];G.splice(i,1);save();render();try{AW.renderSettle()}catch(e){}
+  const u=$('#gUndo');$('#gUndoTx').textContent=lastRemoved.kind==='ripple'?'Thought removed':'Moment removed';u.hidden=false;
+  clearTimeout(undoT);undoT=setTimeout(()=>{u.hidden=true;if(lastRemoved&&lastRemoved.photo)delPhoto(lastRemoved.id);lastRemoved=null},6000)}
+$('#gUndoB').onclick=()=>{if(!lastRemoved)return;G.push(lastRemoved);lastRemoved=null;save();clearTimeout(undoT);$('#gUndo').hidden=true;render();try{AW.renderSettle()}catch(e){}};
+
+/* ---------- the larger view (photos) and the note on a Ripple ---------- */
+let sheetFor=null,pendingPhoto=undefined,photoURL=null;
+const whenText=t=>new Date(t).toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})+' · '+partOf(t);
 function showPhoto(blob){if(photoURL)URL.revokeObjectURL(photoURL);photoURL=blob?URL.createObjectURL(blob):null;$('#mPhoto').src=photoURL||'';$('#mPhotoWrap').hidden=!blob;$('#mAdd').hidden=!!blob}
-async function openMoment(id,preset){
-  editing=id?G.find(m=>m.id===id):null;pendingPhoto=undefined;openMoment.preset=preset||null;
-  const m=editing||preset||{kind:'moment'};
-  $('#mH').textContent=editing?(m.kind==='ripple'?'A thought you planted':'A moment you noticed'):(m.kind==='ripple'?'Plant this thought':'What did you notice?');
-  $('#mWhen').textContent=whenText(editing?m.at:Date.now());
-  const r=m.rid&&AW.ripBy(m.rid);$('#mQuote').hidden=!r;$('#mQuote').textContent=r?r.memo:'';
-  $('#mText').value=m.text||'';$('#mText').placeholder=m.kind==='ripple'?'Anything you’d like to remember with it (optional)':'The light on the kitchen floor this morning…';
-  $('#mDel').hidden=!editing;$('#mSave').textContent=editing?'Save':'Plant it';
-  showPhoto(null);if(editing&&m.photo){try{showPhoto(await getPhoto(m.id))}catch(e){}}
-  AW.sheet('shMoment');
+async function openSheet(m,preset){
+  sheetFor=m||null;pendingPhoto=undefined;const base=m||preset;const r=ripOf(base);
+  $('#mH').textContent=r?(m&&m.text?'Your note':'A note on this thought'):'A moment you noticed';
+  $('#mWhen').textContent=whenText(m?m.at:Date.now());
+  $('#mQuote').hidden=!r;$('#mQuote').textContent=r?r.memo:'';
+  $('#mText').value=(m&&m.text)||'';$('#mText').placeholder=r?'What does this thought bring up for you?':'What did you notice?';
+  $('#mDel').hidden=!(m&&(m.text||!r));$('#mDel').textContent=r?'Delete note':'Remove';$('#mSave').textContent='Save';
+  $('#mAdd').hidden=!!r;showPhoto(null);if(m&&m.photo){try{showPhoto(await getPhoto(m.id))}catch(e){}}
+  openSheet.preset=preset||null;AW.sheet('shMoment');
 }
 $('#mFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{pendingPhoto=await shrink(f);showPhoto(pendingPhoto)}catch(err){AW.toast('Couldn’t use that photo')}};
 $('#mPhotoX').onclick=()=>{pendingPhoto=null;showPhoto(null)};
 $('#mSave').onclick=async()=>{
-  const text=$('#mText').value.trim(),preset=openMoment.preset;
-  if(!editing&&!text&&pendingPhoto==null&&!(preset&&preset.kind==='ripple')){$('#mText').focus();return}
-  let m=editing;
-  if(!m){m={id:uid(),at:Date.now(),kind:preset?preset.kind:'moment'};if(preset&&preset.rid)m.rid=preset.rid;G.push(m)}
+  const text=$('#mText').value.trim(),preset=openSheet.preset;let m=sheetFor,isNew=false;
+  if(!m){if(!preset)return;m={id:uid(),at:Date.now(),kind:preset.kind,rid:preset.rid,text:''};G.push(m);isNew=true}
   m.text=text;
-  if(pendingPhoto){try{await putPhoto(m.id,pendingPhoto);m.photo=true}catch(e){AW.toast('Photo couldn’t be saved on this device')}}
-  else if(pendingPhoto===null&&m.photo){await delPhoto(m.id);m.photo=false}
-  save();openMoment.preset=null;const wasNew=!editing;AW.closeSheet();
-  if(pendingPhoto||pendingPhoto===null)thumbs.delete(m.id);
-  if(space!=='garden')setSpace('garden');else renderGarden();
-  AW.toast(wasNew?'Added to your garden':'Saved');
-};
-$('#mDel').onclick=async()=>{if(!editing)return;const id=editing.id;G=G.filter(m=>m.id!==id);save();await delPhoto(id);thumbs.delete(id);AW.closeSheet();renderGarden();AW.toast('Removed from your garden')};
-$('#bPlant').onclick=()=>openMoment(null);$('#gNote').onclick=()=>openMoment(null);
+  if(pendingPhoto){try{await putPhoto(m.id,pendingPhoto);m.photo=true;thumbs.delete(m.id)}catch(e){AW.toast('Photo couldn’t be saved on this device')}}
+  else if(pendingPhoto===null&&m.photo){await delPhoto(m.id);m.photo=false;thumbs.delete(m.id)}
+  if(m.kind==='moment'&&!m.text&&!m.photo){remove(m.id);AW.closeSheet();return}
+  save();AW.closeSheet();if(space==='garden')render();try{AW.renderSettle()}catch(e){}
+  AW.toast(m.kind==='ripple'?(isNew?'Kept, with your note':'Note saved'):'Saved')};
+$('#mDel').onclick=()=>{const m=sheetFor;if(!m)return;AW.closeSheet();
+  if(m.kind==='ripple'){m.text='';save();try{AW.renderSettle()}catch(e){}AW.toast('Note deleted');if(space==='garden')render()}else remove(m.id)};
 
-/* the bridge from Ripples: plant the closing thought */
-const plantBtn=$('#aPlant');
-if(plantBtn)plantBtn.onclick=()=>{const r=AW.CUR();if(!r)return;openMoment(null,{kind:'ripple',rid:r.id})};
+/* ---------- what Ripples asks of the Garden ---------- */
+const entryFor=rid=>G.filter(m=>m.kind==='ripple'&&m.rid===rid).sort((a,b)=>b.at-a.at)[0]||null;
+window.AWG={
+  isKept:rid=>!!entryFor(rid),
+  entryFor,
+  toggleKeep(rid){const e=entryFor(rid);
+    if(e){const had=G.filter(m=>m.kind==='ripple'&&m.rid===rid);G=G.filter(m=>!(m.kind==='ripple'&&m.rid===rid));save();
+      AW.toast(had.some(x=>x.text)?'Removed from your garden, with your note':'Removed from your garden')}
+    else{G.push({id:uid(),at:Date.now(),kind:'ripple',rid,text:''});save();AW.toast('Kept in your garden')}},
+  noteOn(rid){const e=entryFor(rid);openSheet(e,e?null:{kind:'ripple',rid})},
+  poolItems(){return G.map(m=>m.kind==='ripple'?{id:m.rid}:(m.text?{id:m.id,kind:'note',text:m.text,rid:'garden'}:null)).filter(Boolean)},
+  daily(){const m=resurfaced()||(G.length?G.slice().sort((a,b)=>b.at-a.at)[0]:null);return m?{text:mainText(m)}:null}
+};
+window.AWGS={setSpace,space:()=>space};
 
 if(location.hash==='#garden')setSpace('garden');
-window.AWG={setSpace,space:()=>space};
+try{AW.renderChip();AW.renderSettle()}catch(e){}
 })();

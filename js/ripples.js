@@ -197,9 +197,9 @@ function renderToday(){const tr=todayRip(),isT=CUR.id===tr.id,d=new Date();
   $('#bToday').hidden=isT;}
 function renderNext(){if(GIFT){$('#nextBox').innerHTML=`<p>This Ripple was sent to you with care. AWAKE offers a new one each day.</p><div class="row nextrow"><button class="sendb" data-send="1"><svg viewBox="0 0 24 24" class="i"><path d="M4 11.5 20 4l-6.5 16-2.5-6.5z"/><path d="M11 13.5 20 4"/></svg><span>Pass it on</span></button></div><div class="links"><button class="back" data-lib="1">Explore AWAKE</button><button class="back" data-today="1">Today’s Ripple</button></div>`;return}const tr=todayRip(),isT=CUR.id===tr.id,i=RIP.indexOf(CUR),nx=RIP[(i+1)%RIP.length]===tr?RIP[(i+2)%RIP.length]:RIP[(i+1)%RIP.length];
   $('#nextBox').innerHTML=(isT?'':`<p>Up next</p>`)+
-   `<div class="row nextrow"><button class="upnext" data-go="${nx.id}"><img src="${thumbOf(nx)}" alt=""><span><small>${isT?'Explore another':esc(nx.theme.split(' · ')[0])}</small><b>${esc(nx.title)}</b></span></button><button class="sendb" data-send="1"><svg viewBox=\"0 0 24 24\" class=\"i\"><path d=\"M4 11.5 20 4l-6.5 16-2.5-6.5z\"/><path d=\"M11 13.5 20 4\"/></svg><span>Pass it on</span></button></div>`+
-   (isT?'':'<div class="links"><button class="back" data-today="1">Back to today’s Ripple</button></div>')}
-$('#nextBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.send){passOn(b);return}GIFT=false;if(b.dataset.go){setRipple(b.dataset.go);go('sToday')}else if(b.dataset.lib){openLib()}else if(b.dataset.today){setRipple(todayRip().id);go('sToday')}});
+   `<div class="row nextrow"><button class="upnext" data-go="${nx.id}"><img src="${thumbOf(nx)}" alt=""><span><small>${isT?'Explore another':esc(nx.theme.split(' · ')[0])}</small><b>${esc(nx.title)}</b></span></button></div>`+
+   `<div class="links"><button class="back" data-replay="1">Replay</button>${isT?'':'<button class="back" data-today="1">Back to today’s Ripple</button>'}</div>`}
+$('#nextBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.send){passOn(b);return}if(b.dataset.replay){playNar(0);return}GIFT=false;if(b.dataset.go){setRipple(b.dataset.go);go('sToday')}else if(b.dataset.lib){openLib()}else if(b.dataset.today){setRipple(todayRip().id);go('sToday')}});
 function renderLib(){const tr=todayRip();$('#libGrid').innerHTML=RIP.map((r,i)=>(i===0||RIP[i-1].sec!==r.sec?`<h3 class="libsec">${esc(SECS[r.sec])}</h3>`:'')+`<button class="card${r===CUR?' on':''}" data-rip="${r.id}"><img src="${thumbOf(r)}" alt="" loading="lazy"><span class="cb2"><b>${esc(r.title)}</b><span class="th">${esc(r.theme)}</span><span class="mt">${r===tr?'<span class="td">Today</span>':''}<span>about ${durOf(r)} sec</span>${S.kept[r.id]?'<span>Kept</span>':''}</span></span></button>`).join('')}
 function openLib(){renderLib();go('sLib');$('#sLib').scrollTop=0}
 $('#libGrid').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;setRipple(b.dataset.rip);go('sToday')});
@@ -253,7 +253,7 @@ $('#remPush').onclick=async()=>{const b=$('#remPush'),time=$('#remTime').value||
 $('#remOk').onclick=()=>closeSheet();
 $('#remOff').onclick=async()=>{try{await dropReminder(remId);closeSheet();toast('Reminder turned off')}catch(e){pushErr(e)}};
 const dailyMode=()=>PUSH.rems.memo?'memo':PUSH.rems.today?'today':'off';
-function poolItems(){return S.pool.map(id=>isRip(id)?{id}:(S.notes[id]&&S.notes[id].text?{id,kind:'note',text:S.notes[id].text,rid:S.notes[id].rid||'r1'}:null)).filter(Boolean)}
+function poolItems(){return window.AWG?AWG.poolItems():[]}
 let poolSig='';
 async function syncPool(force){if(!PUSH.ok||dailyMode()!=='memo')return;const items=poolItems(),sig=JSON.stringify(items);if(!force&&sig===poolSig)return;
   try{const s=await pushSub(false);if(!s)return;await papi('pool',{endpoint:s.endpoint,items});poolSig=sig}catch(e){}}
@@ -263,8 +263,8 @@ function dailyUI(){
   if(!PUSH.ok){seg.hidden=true;tm.hidden=true;hint.textContent=(isIOS&&!isStandalone)?'Add AWAKE to your Home Screen (Share, then Add to Home Screen) and open it from there to get one gentle notification a day.':'This browser can’t show notifications. Open AWAKE in Safari, Chrome or the installed app.';return}
   seg.hidden=false;$$('#dailySeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===mode));tm.hidden=mode==='off';if(d)tm.value=d.time;
   const n=poolItems().length;
-  const what=mode==='today'?'Each day’s Ripple':(n===1?'Your thought':n?'One of your '+n+' thoughts, shuffled,':'Today’s Ripple (until you add thoughts)');
-  hint.innerHTML=mode==='off'?'One quiet notification a day: today’s Ripple, or one of the thoughts you’ve added with “Add to my thoughts”.':
+  const what=mode==='today'?'Each day’s Ripple':(n?'Something from your garden':'Today’s Ripple (until your garden has something in it)');
+  hint.innerHTML=mode==='off'?'One quiet notification a day: today’s Ripple, or something from your garden.':
     esc(what)+' arrives at '+esc(fmtClock(d.time))+'. <button class="lnk" id="dailyTest">Send a test</button>';
   const t=$('#dailyTest');if(t)t.onclick=async()=>{try{const s=await pushSub(false);const j=await papi('test',{endpoint:s.endpoint});toast(j.ok?'Test sent. It should arrive in a few seconds.':'The test didn’t go through ('+j.status+').')}catch(e){pushErr(e)}}}
 async function setDaily(mode,time){
@@ -273,7 +273,7 @@ async function setDaily(mode,time){
   if(mode==='memo'){await setReminder('memo',time,'daily');await syncPool(true)}else await setReminder('today',time,'daily');
   if(PUSH.rems[other])await dropReminder(other)}
 if($('#dailySeg'))$('#dailySeg').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.d;if(m===dailyMode())return;
-  try{const t=$('#dailyTime').value||'08:30';await setDaily(m,t);toast(m==='off'?'Daily notification off':m==='today'?'Each day’s Ripple will arrive at '+fmtClock(t):'Your thoughts will arrive one a day at '+fmtClock(t))}catch(err){pushErr(err);dailyUI()}};
+  try{const t=$('#dailyTime').value||'08:30';await setDaily(m,t);toast(m==='off'?'Daily notification off':m==='today'?'Each day’s Ripple will arrive at '+fmtClock(t):'Something from your garden will arrive at '+fmtClock(t))}catch(err){pushErr(err);dailyUI()}};
 if($('#dailyTime'))$('#dailyTime').onchange=async()=>{const m=dailyMode();if(m==='off')return;const t=$('#dailyTime').value||'08:30';try{await setReminder(m,t,'daily');toast('Daily notification moved to '+fmtClock(t))}catch(e){pushErr(e)}};
 if(PUSH.ok){
   navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.type!=='open')return;try{closeSheet()}catch(x){}const h=new URL(d.url).hash.slice(1);setRipple(isRip(h)?h:todayRip().id);go('sToday')});
@@ -338,9 +338,9 @@ function spread(){initAudio();chime();
   [[.62,.5],[.5,.62],[.72,.66],[.4,.55]].forEach(([x,y],i)=>setTimeout(()=>{ring(x,y,true);if(i<2)plip(.5)},300+i*420));
   app.classList.add('sentglow');setTimeout(()=>app.classList.remove('sentglow'),2600);
   setTimeout(()=>{const fr=document.createElementNS('http://www.w3.org/2000/svg','svg');fr.setAttribute('viewBox','0 0 34 22');fr.setAttribute('class','flyring');fr.innerHTML='<ellipse cx="17" cy="11" rx="15" ry="9" fill="none" stroke="var(--acc)" stroke-width="2"/><ellipse cx="17" cy="11" rx="8" ry="4.6" fill="none" stroke="var(--acc)" stroke-width="1.5"/>';
-    const ar=app.getBoundingClientRect(),bc=$('#bColl').getBoundingClientRect(),sx=ar.width/2-17,sy=ar.height/2+70;fr.style.left=sx+'px';fr.style.top=sy+'px';app.appendChild(fr);
+    const ar=app.getBoundingClientRect(),bc=$('#tabGarden').getBoundingClientRect(),sx=ar.width/2-17,sy=ar.height/2+70;fr.style.left=sx+'px';fr.style.top=sy+'px';app.appendChild(fr);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{fr.style.transform=`translate(${bc.left+bc.width/2-17-sx}px,${bc.top+bc.height/2-11-sy}px) scale(.6)`;fr.style.opacity='.2'}));
-    setTimeout(()=>{fr.remove();const b=$('#bColl');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')},1150)},2400);
+    setTimeout(()=>{fr.remove();const b=$('#tabGarden');b.classList.remove('pulse');void b.offsetWidth;b.classList.add('pulse')},1150)},2400);
   setTimeout(()=>m.remove(),4400)}
 function markSent(){S.sent.push({rid:sendRid,at:Date.now()});if(S.sent.length>200)S.sent.shift();saveState();try{localStorage.setItem('awake-from',$('#sendFrom').value.trim())}catch(e){}}
 function passOn(btn){initAudio();plip(.7);
@@ -390,7 +390,7 @@ $('#musicSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;initA
 
 /* ---------- screens ---------- */
 let cur='sToday';
-function go(id){if(id===cur)return;$('#'+cur).classList.remove('on');cur=id;requestAnimationFrame(()=>$('#'+id).classList.add('on'));app.classList.toggle('dim',id==='sToday'||id==='sLib');app.classList.toggle('reading',id==='sRead');if(id!=='sPlay')pauseNar();if(id==='sSettle')renderSettle();if(id==='sToday')renderChip()}
+function go(id){app.dataset.scr=id;if(id===cur)return;$('#'+cur).classList.remove('on');cur=id;requestAnimationFrame(()=>$('#'+id).classList.add('on'));app.classList.toggle('dim',id==='sToday'||id==='sLib');app.classList.toggle('reading',id==='sRead');if(id!=='sPlay')pauseNar();if(id==='sSettle')renderSettle();if(id==='sToday')renderChip()}
 
 /* narration */
 let settleT=0, capIdx=-2, capFlip=false;
@@ -459,28 +459,20 @@ function fitPhrases(){
 }
 addEventListener('resize',fitPhrases);document.fonts?.ready?.then(fitPhrases);setTimeout(fitPhrases,300);
 function renderSettle(){requestAnimationFrame(fitThought);remBtn();
-  const k=!!S.kept[CUR.id], m=S.pool.includes(CUR.id);
+  const g=window.AWG,k=!!(g&&g.isKept(CUR.id)),e=g&&g.entryFor(CUR.id);
   $('#aKeep').classList.toggle('yes',k);$('#aKeep span').textContent=k?'Kept':'Keep';$('#aKeep').setAttribute('aria-pressed',k);
-  $('#aMemo').classList.toggle('yes',m);$('#aMemo span').textContent=m?'In my thoughts':'Add to my thoughts';$('#aMemo').setAttribute('aria-pressed',m);
-  const n=Object.values(S.notes).filter(x=>(x.rid||'r1')===CUR.id).sort((a,b)=>b.at-a.at)[0];
-  $('#myNote').classList.toggle('has',!!n);$('#myNoteTx').textContent=n?(n.text||'Empty note'):'';$('#myNoteTx').classList.toggle('emp',!!n&&!n.text);
-  $('#aNote span').textContent=n?'Add another note':'Add a note';
-  renderNext();renderBadge();
+  const tx=e&&e.text;$('#myNote').classList.toggle('has',!!tx);$('#myNoteTx').textContent=tx||'';$('#myNoteTx').classList.remove('emp');
+  $('#aNote span').textContent=tx?'Edit note':'Note';
+  renderNext();
 }
-$('#aKeep').onclick=()=>{const id=CUR.id;if(S.kept[id]){delete S.kept[id];toast('Removed from your collection')}else{S.kept[id]=Date.now();toast('Kept in your collection')}saveState();renderSettle()};
-$('#aMemo').onclick=()=>{const id=CUR.id,i=S.pool.indexOf(id);if(i>=0){S.pool.splice(i,1);if(S.pin===id)S.pin=null;toast('Removed from your thoughts')}else{S.pool.push(id);toast('Added to your thoughts')}saveState();renderSettle()};
-$('#aReplay').onclick=()=>playNar(0);
-$('#aNote').onclick=()=>openNote(null);
+$('#aKeep').onclick=()=>{window.AWG&&AWG.toggleKeep(CUR.id);renderSettle()};
+$('#aNote').onclick=()=>{window.AWG&&AWG.noteOn(CUR.id)};
+$('#aSend').onclick=e=>passOn(e.currentTarget);
 
 /* today chip */
-function renderChip(){
-  const m=todayMemo(); const d=new Date();
-  if(m){$('#chipLb').textContent=S.pin===m.id?'Pinned memo':"Today's memo";$('#chipTx').textContent=m.text}
-  else{$('#chipLb').textContent='Your thoughts';$('#chipTx').textContent='Choose a thought to carry, and it will meet you here.'}
-  renderBadge();
-}
-$('#chip').onclick=()=>{const m=todayMemo();if(!m){playNar(0);return}setRipple(m.kind==='note'?m.rid:m.id);go('sSettle')};
-function renderBadge(){const n=Object.keys(S.kept).filter(isRip).length+Object.keys(S.notes).length;$('#collN').textContent=n||''}
+function renderChip(){const c=$('#chip'),it=window.AWG&&AWG.daily();c.hidden=!it;if(!it)return;$('#chipLb').textContent='From your garden';$('#chipTx').textContent=it.text}
+$('#chip').onclick=()=>{window.AWGS&&AWGS.setSpace('garden')};
+function renderBadge(){}
 
 /* sheets */
 let openSh=null; const stack=[];
@@ -493,7 +485,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.ke
 let editId=null;
 function openNote(id){editId=id;const n=id&&S.notes[id];$('#noteOn').textContent=ripBy(n?n.rid:CUR.id).memo;$('#noteTx').value=n?n.text:'';$('#noteMemo').checked=id?S.pool.includes(id):false;$('#noteH').textContent=id?'Edit your note':'A note to yourself';const d=$('#noteDel');d.hidden=!id;d.textContent='Delete';d.dataset.arm='';sheet('shNote')}
 $('#noteDel').onclick=e=>{const b=e.currentTarget;if(!editId)return;  const id=editId;delete S.notes[id];saveNote(id);const i=S.pool.indexOf(id);if(i>=0)S.pool.splice(i,1);if(S.pin===id)S.pin=null;saveState();closeSheet();toast('Note deleted');renderSettle();renderChip();if(openColl)renderColl()};
-$('#myNote').onclick=()=>{const n=Object.entries(S.notes).filter(([k,x])=>(x.rid||'r1')===CUR.id).sort((a,b)=>b[1].at-a[1].at)[0];if(n)openNote(n[0])};
+$('#myNote').onclick=()=>{window.AWG&&AWG.noteOn(CUR.id)};
 $('#noteSave').onclick=()=>{
   const tx=$('#noteTx').value.trim();
   const id=editId||('n_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
@@ -559,7 +551,8 @@ let tt=0; function toast(m){const t=$('#toast');t.textContent=m;t.classList.add(
 applyLevels(); setRipple(isRip(location.hash.slice(1))?location.hash.slice(1):todayRip().id); layout(); renderChip();
 
 const art=$('#art'); let booted=false; const boot=()=>{if(booted)return;booted=true;$('#splash').classList.add('go');app.classList.add('ready','dim');const gi=openGift();if(gi&&app.classList.contains('sp-garden')){app.classList.remove('sp-garden')}cur=gi?'sGift':app.classList.contains('sp-garden')?'sGarden':'sToday';$$('.screen.on').forEach(x=>{if(x.id!==cur)x.classList.remove('on')});$('#'+cur).classList.add('on');startFx()};
-const splashMin=RM.matches?400:2600, t0=performance.now();
+const firstToday=(()=>{try{const d=new Date().toDateString(),k='awake-lastopen',was=localStorage.getItem(k);localStorage.setItem(k,d);return was!==d}catch(e){return true}})();
+const splashMin=RM.matches||!firstToday?450:2600, t0=performance.now();
 const whenArt=()=>setTimeout(boot,Math.max(0,splashMin-(performance.now()-t0)));
 art.complete?whenArt():(art.onload=whenArt,art.onerror=whenArt);
 setTimeout(boot,5000);
@@ -567,5 +560,5 @@ setTimeout(boot,5000);
 /* saved thoughts live on this device (localStorage) */
 
 /* small API for the other spaces (js/shell.js, js/garden.js) */
-window.AW={$,$$,esc,go,sheet,closeSheet,toast,ripBy,isRip,setRipple,todayRip,openFromHash,cur:()=>cur,CUR:()=>CUR};
+window.AW={$,$$,esc,go,sheet,closeSheet,toast,ripBy,isRip,setRipple,todayRip,openFromHash,cur:()=>cur,CUR:()=>CUR,syncPool:f=>syncPool(f),renderChip:()=>renderChip(),renderSettle:()=>{try{renderSettle()}catch(e){}},LS};
 }

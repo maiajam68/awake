@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F1E9">
 <title>AWAKE</title>
-<link rel="stylesheet" href="css/app.css?v=34">
-<link rel="stylesheet" href="css/garden.css?v=34">
+<link rel="stylesheet" href="css/app.css?v=36">
+<link rel="stylesheet" href="css/garden.css?v=36">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -45,23 +45,30 @@
   <div id="garden" aria-hidden="true"><img alt="" class="g-art" src="img/rip/r12.jpg"></div>
 
   <header>
-    <button class="brand" id="bBrand" aria-label="AWAKE spaces" aria-haspopup="dialog"><img src="img/enso.png" alt="" class="enso">AWAKE</button>
+    <button class="brand" id="bBrand" aria-label="AWAKE, today’s Ripple"><img src="img/enso.png" alt="" class="enso">AWAKE</button>
+    <nav class="tabs" aria-label="AWAKE"><button id="tabToday" aria-current="page">Today</button><button id="tabGarden">Garden</button></nav>
     <div class="hbtns">
       <button class="hb" id="bSound" aria-label="Settings"><svg viewBox="0 0 24 24" class="i"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg><span class="lb" id="soundLb">Settings</span></button>
-      <button class="hb sp-g" id="bPlant" aria-label="Note a moment" hidden><svg viewBox="0 0 24 24" class="i"><path d="M12 20v-7"/><path d="M12 13c0-3.5 2.6-6 6-6 0 3.4-2.6 6-6 6z"/><path d="M12 15.5c0-2.8-2.1-4.8-4.8-4.8 0 2.7 2.1 4.8 4.8 4.8z"/></svg><span class="lb">Note a moment</span></button>
       <button class="hb sp-r" id="bLib" aria-label="All Ripples"><svg viewBox="0 0 24 24" class="i"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lb">Ripples</span></button>
-      <button class="hb sp-r" id="bColl" aria-label="Your collection"><svg viewBox="0 0 24 24" class="i"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span class="lb">Collection</span><span class="badge" id="collN"></span></button>
+      <button class="hb" id="bColl" aria-label="Your collection" hidden><svg viewBox="0 0 24 24" class="i"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span class="lb">Collection</span><span class="badge" id="collN"></span></button>
     </div>
   </header>
 
   <main id="ui">
     <section class="screen" id="sGarden" aria-label="Attention Garden">
       <div class="gj">
-        <div class="gj-head"><div class="eyebrow">Attention Garden</div><h1 class="gj-title">The moments you noticed.</h1>
-          <button class="pri gj-note" id="gNote"><svg viewBox="0 0 24 24" class="i"><path d="M12 5v14M5 12h14"/></svg>Note a moment</button></div>
+        <div class="gj-head"><div class="eyebrow">Your garden</div><h1 class="gj-title">What you noticed, and what you kept.</h1></div>
+        <form class="gj-in" id="gForm" autocomplete="off">
+          <textarea id="gIn" rows="1" maxlength="600" placeholder="What did you notice?" aria-label="What did you notice?"></textarea>
+          <img id="gInPh" alt="" hidden>
+          <label class="gj-cam" aria-label="Add a photo"><input type="file" id="gFile" accept="image/*" hidden><svg viewBox="0 0 24 24" class="i"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><circle cx="12" cy="12.5" r="3.3"/><path d="M9 6l1.3-2h3.4L15 6"/></svg></label>
+          <button class="gj-go" id="gGo" type="submit" aria-label="Save" disabled><svg viewBox="0 0 24 24" class="i"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+        </form>
+        <div class="gj-filt" id="gFilt" role="tablist"><button data-f="all" aria-pressed="true">All</button><button data-f="moment" aria-pressed="false">Moments</button><button data-f="ripple" aria-pressed="false">Thoughts</button></div>
         <div class="gj-back" id="gBack" hidden></div>
+        <div class="gj-undo" id="gUndo" hidden><span id="gUndoTx">Removed</span><button id="gUndoB">Undo</button></div>
         <div id="gList"></div>
-        <div class="gj-empty" id="gEmpty" hidden><p>Nothing here yet.</p><p class="g-hint">When something catches your attention, a sound, a light, a small kindness, note it here. Thoughts from Ripples can be added too, with Plant.</p></div>
+        <div class="gj-empty" id="gEmpty" hidden><p>Nothing here yet.</p><p class="g-hint">When something catches your attention, a sound, a light, a small kindness, write it above. Thoughts you Keep from a Ripple gather here too.</p></div>
       </div>
     </section>
     <section class="screen" id="sToday" aria-label="Today's Ripple">
@@ -106,10 +113,8 @@
         <svg class="brush rise" viewBox="0 0 340 22" preserveAspectRatio="none"><path d="M4 14c40-6 90-9 150-8 60 1 120 4 182-2" stroke-width="2.4"/><path d="M60 18c50-3 110-4 170-2" stroke-width="1.1" opacity=".55"/></svg>
         <div class="acts rise">
           <button class="act" id="aKeep"><svg viewBox="0 0 24 24" class="i"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg><span>Keep</span></button>
-          <button class="act" id="aNote"><svg viewBox="0 0 24 24" class="i"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13 7l4 4"/></svg><span>Add a note</span></button>
-          <button class="act" id="aMemo"><svg viewBox="0 0 24 24" class="i"><path d="M4 17h16M7 17a5 5 0 0 1 10 0M12 6.5V8.5M5.6 9.6l1.4 1.4M18.4 9.6 17 11"/></svg><span>Add to my thoughts</span></button>
-          <button class="act" id="aPlant"><svg viewBox="0 0 24 24" class="i"><path d="M12 20v-7"/><path d="M12 13c0-3.5 2.6-6 6-6 0 3.4-2.6 6-6 6z"/><path d="M12 15.5c0-2.8-2.1-4.8-4.8-4.8 0 2.7 2.1 4.8 4.8 4.8z"/></svg><span>Plant</span></button>
-          <button class="act" id="aReplay"><svg viewBox="0 0 24 24" class="i"><path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M5 4.5v3.8h3.8"/></svg><span>Replay</span></button>
+          <button class="act" id="aNote"><svg viewBox="0 0 24 24" class="i"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13 7l4 4"/></svg><span>Note</span></button>
+          <button class="act" id="aSend"><svg viewBox="0 0 24 24" class="i"><path d="M4 11.5 20 4l-6.5 16-2.5-6.5z"/><path d="M11 13.5 20 4"/></svg><span>Pass it on</span></button>
         </div>
         <button class="mynote rise" id="myNote" aria-label="Edit your note"><small>Your note <span class="ed"><svg viewBox="0 0 24 24" class="i" style="width:14px;height:14px"><path d="M15.5 4.5l4 4L9 19H5v-4z"/></svg>Edit</span></small><span id="myNoteTx"></span></button>
         <div class="rise next" id="nextBox"></div>
@@ -202,7 +207,7 @@
       <div class="lbl">Levels</div>
       <div class="vol"><span>Voice</span><input type="range" id="vVol" min="0" max="100" aria-label="Voice volume"><span>Music</span><input type="range" id="mVol" min="0" max="100" aria-label="Music volume"></div>
       <div class="lbl">Daily notification</div>
-      <div class="seg mus3" id="dailySeg"><button data-d="off" aria-pressed="true">Off</button><button data-d="today" aria-pressed="false">Today’s Ripple</button><button data-d="memo" aria-pressed="false">My thoughts</button></div>
+      <div class="seg mus3" id="dailySeg"><button data-d="off" aria-pressed="true">Off</button><button data-d="today" aria-pressed="false">Today’s Ripple</button><button data-d="memo" aria-pressed="false">From my garden</button></div>
       <input type="time" id="dailyTime" value="08:30" class="tin" aria-label="Daily notification time" hidden>
       <p class="hint" id="dailyHint"></p>
       <details class="more"><summary>More: season colors</summary>
@@ -223,8 +228,8 @@
   <audio id="nar" preload="auto"></audio>
 </div>
 
-<script src="js/ripples.js?v=34"></script>
-<script src="js/garden.js?v=34"></script>
+<script src="js/ripples.js?v=36"></script>
+<script src="js/garden.js?v=36"></script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
