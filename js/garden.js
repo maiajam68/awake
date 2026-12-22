@@ -54,9 +54,24 @@ function ago(t){const days=Math.round((new Date(new Date().toDateString())-new D
   if(days<31)return Math.round(days/7)+' weeks ago';if(days<60)return 'Last month';if(days<365)return Math.round(days/30.4)+' months ago';
   const y=Math.round(days/365);return y===1?'A year ago':y+' years ago'}
 const ripOf=m=>m.kind==='ripple'&&m.rid&&AW.ripBy(m.rid);
+const afterOf=m=>m.kind==='moment'&&m.rid&&AW.isRip(m.rid)&&AW.ripBy(m.rid);
 const mainText=m=>{const r=ripOf(m);return r?r.memo:(m.text||'A moment, in a photo')};
+function onThisDay(){const d=new Date(),same=(t,mo,yr)=>{const x=new Date(t);return x.getDate()===d.getDate()&&x.getMonth()===mo&&x.getFullYear()===yr};
+  const pm=d.getMonth()===0?11:d.getMonth()-1,py=d.getMonth()===0?d.getFullYear()-1:d.getFullYear();
+  const y=G.filter(m=>same(m.at,d.getMonth(),d.getFullYear()-1));if(y.length)return{m:y[0],label:'A year ago today'};
+  const mo=G.filter(m=>same(m.at,pm,py));if(mo.length)return{m:mo[0],label:'A month ago today'};return null}
+function yourWeek(){if(new Date().getDay()!==0)return null;const since=new Date(new Date().toDateString()).getTime()-6*864e5;
+  const w=G.filter(m=>m.at>=since).sort((a,b)=>a.at-b.at);return w.length>=2?w.slice(-7):null}
 function resurfaced(){const old=G.filter(m=>dayKey(m.at)!==dayKey(Date.now()));if(!old.length)return null;
   return old.slice().sort((a,b)=>a.at-b.at)[hash(String(dayKey(Date.now())))%old.length]}
+
+/* ---------- a gentle prompt each day ---------- */
+const PROMPTS=['What did you notice?','What sound did you hear today?','Who made you smile?','How was the light this morning?','What did you taste today?',
+ 'What small kindness did you see?','What was the sky doing today?','What made you slow down?','What surprised you today?','What did you see on the way?',
+ 'What smell stayed with you?','What did someone say today?','What was quiet today?','What did your hands do today?','What made you laugh?',
+ 'What changed since yesterday?','What was easy to miss today?','Who did you think of today?','What felt warm today?','What were the trees doing?',
+ 'What did you hear in a pause?','What did you enjoy today?','What did an animal show you?','How was your inner weather?','What do you want to remember?'];
+const promptToday=()=>PROMPTS[Math.floor(Date.now()/864e5-new Date().getTimezoneOffset()/1440)%PROMPTS.length];
 
 /* ---------- the journal ---------- */
 let filter='all',editingId=null;
@@ -66,14 +81,18 @@ function itemHTML(m){
   const r=ripOf(m),d=new Date(m.at),when=esc(d.toLocaleDateString([], {weekday:'long',month:'short',day:'numeric'}))+' · '+partOf(m.at);
   if(m.id===editingId){
     return `<div class="gj-item edit" data-id="${m.id}">${r?`<span class="t q">${esc(r.memo)}</span>`:''}<textarea class="gj-ed" rows="3" maxlength="600" placeholder="${r?'A note on this thought (optional)':'What did you notice?'}">${esc(m.text||'')}</textarea><span class="gj-edb"><button class="ghost" data-act="del">Remove</button><button class="pri" data-act="done">Done</button></span></div>`}
-  return `<div class="gj-item${r?' q':''}" data-id="${m.id}" role="button" tabindex="0">${m.photo?`<img alt="" data-ph="${m.id}">`:''}<span class="b"><span class="w">${r?`<span class="ens" aria-hidden="true"></span>${esc(r.title)} · `:''}${when}</span><span class="t">${esc(mainText(m))}</span>${r&&m.text?`<span class="n">${esc(m.text)}</span>`:''}</span></div>`}
+  return `<div class="gj-item${r?' q':''}" data-id="${m.id}" role="button" tabindex="0">${m.photo?`<img alt="" data-ph="${m.id}">`:''}<span class="b"><span class="w">${r?`<span class="ens" aria-hidden="true"></span>${esc(r.title)} · `:''}${when}${afterOf(m)?` · after <i>${esc(afterOf(m).title)}</i>`:''}</span><span class="t">${esc(mainText(m))}</span>${r&&m.text?`<span class="n">${esc(m.text)}</span>`:''}</span></div>`}
 function render(){
   const list=$('#gList');const sorted=G.slice().sort((a,b)=>b.at-a.at).filter(m=>filter==='all'||m.kind===filter);
   $('#gEmpty').hidden=G.length>0;$('#gFilt').hidden=G.length<3;
   $$('#gFilt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
-  const back=filter==='all'&&resurfaced(),bk=$('#gBack');
+  const od=filter==='all'&&onThisDay(),back=filter==='all'&&(od&&od.m||resurfaced()),bk=$('#gBack');
   if(back){const r=ripOf(back);bk.hidden=false;bk.dataset.id=back.id;bk.setAttribute('role','button');bk.tabIndex=0;
-    bk.innerHTML=`<div class="k">${esc(ago(back.at))}, you ${r?'kept this':'noticed'}</div><div class="t">${esc(mainText(back))}</div>`}else bk.hidden=true;
+    const lead=od&&od.m===back?od.label:esc(ago(back.at))+', you '+(r?'kept this':'noticed');
+    bk.innerHTML=`<div class="k">${lead}</div><div class="t">${esc(mainText(back))}</div>`}else bk.hidden=true;
+  const wk=$('#gWeek'),week=filter==='all'&&yourWeek();
+  if(week){wk.hidden=false;wk.innerHTML=`<div class="k">Your week</div>`+week.map(m=>`<button class="wl" data-id="${m.id}"><span class="d">${esc(new Date(m.at).toLocaleDateString([], {weekday:'short'}))}</span><span>${esc(mainText(m))}</span></button>`).join('')}else wk.hidden=true;
+  if($('#gIn').placeholder!==promptToday()){$('#gIn').placeholder=promptToday()}requestAnimationFrame(grow);
   let html='',month='';
   for(const m of sorted){const mk=new Date(m.at).toLocaleDateString([], {month:'long',year:'numeric'});
     if(mk!==month){month=mk;html+=`<div class="gj-month">${esc(mk)}</div>`}html+=itemHTML(m)}
@@ -87,7 +106,7 @@ $('#gFilt').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b
 
 /* writing line: type, press return (or the arrow), done */
 const inp=$('#gIn');let pend=null;
-const grow=()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,180)+'px';$('#gGo').disabled=!inp.value.trim()&&!pend};
+const grow=()=>{inp.style.height='auto';let h;if(!inp.value){inp.value=inp.placeholder;h=inp.scrollHeight;inp.value=''}else h=inp.scrollHeight;inp.style.height=Math.min(h,180)+'px';$('#gGo').disabled=!inp.value.trim()&&!pend};
 inp.addEventListener('input',grow);
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#gForm').requestSubmit()}});
 $('#gFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{pend=await shrink(f);const ph=$('#gInPh');ph.src=URL.createObjectURL(pend);ph.hidden=false;grow()}catch(err){AW.toast('Couldn’t use that photo')}};
@@ -98,7 +117,7 @@ $('#gForm').onsubmit=async e=>{e.preventDefault();const t=inp.value.trim();if(!t
   G.push(m);save();inp.value='';pend=null;$('#gInPh').hidden=true;grow();if(filter==='ripple')filter='all';render();inp.blur();AW.toast('Added to your garden')};
 
 /* tap to edit in place (photos open the larger view) */
-function openItem(id){const m=G.find(x=>x.id===id);if(!m)return;if(m.photo){openSheet(m);return}editingId=id;render()}
+function openItem(id){const m=G.find(x=>x.id===id);if(!m)return;if(m.photo||afterOf(m)){openSheet(m);return}editingId=id;render()}
 function finishEdit(){const el=$('#gList .gj-item.edit');if(!el)return;const m=G.find(x=>x.id===el.dataset.id);
   if(m){const v=el.querySelector('.gj-ed').value.trim();if(m.kind==='moment'&&!v&&!m.photo){remove(m.id);editingId=null;return}if(v!==(m.text||'')){m.text=v;save()}}editingId=null;render()}
 $('#gList').addEventListener('click',e=>{
@@ -107,6 +126,7 @@ $('#gList').addEventListener('click',e=>{
 $('#gList').addEventListener('keydown',e=>{if(e.target.classList.contains('gj-ed')&&e.key==='Escape'){editingId=null;render();return}
   const it=e.target.closest('.gj-item');if(it&&!it.classList.contains('edit')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openItem(it.dataset.id)}});
 $('#gBack').onclick=()=>{const id=$('#gBack').dataset.id;if(id)openItem(id)};
+$('#gWeek').onclick=e=>{const b=e.target.closest('.wl');if(b)openItem(b.dataset.id)};
 
 /* swipe an entry away, with undo */
 let sw=null;
@@ -131,13 +151,13 @@ let sheetFor=null,pendingPhoto=undefined,photoURL=null;
 const whenText=t=>new Date(t).toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'})+' · '+partOf(t);
 function showPhoto(blob){if(photoURL)URL.revokeObjectURL(photoURL);photoURL=blob?URL.createObjectURL(blob):null;$('#mPhoto').src=photoURL||'';$('#mPhotoWrap').hidden=!blob;$('#mAdd').hidden=!!blob}
 async function openSheet(m,preset){
-  sheetFor=m||null;pendingPhoto=undefined;const base=m||preset;const r=ripOf(base);
-  $('#mH').textContent=r?(m&&m.text?'Your note':'A note on this thought'):'A moment you noticed';
+  sheetFor=m||null;pendingPhoto=undefined;const base=m||preset;const r=ripOf(base)||afterOf(base),after=!!afterOf(base);
+  $('#mH').textContent=after?(m?'A moment you noticed':'Where did you notice this today?'):r?(m&&m.text?'Your note':'A note on this thought'):'A moment you noticed';
   $('#mWhen').textContent=whenText(m?m.at:Date.now());
   $('#mQuote').hidden=!r;$('#mQuote').textContent=r?r.memo:'';
-  $('#mText').value=(m&&m.text)||'';$('#mText').placeholder=r?'What does this thought bring up for you?':'What did you notice?';
-  $('#mDel').hidden=!(m&&(m.text||!r));$('#mDel').textContent=r?'Delete note':'Remove';$('#mSave').textContent='Save';
-  $('#mAdd').hidden=!!r;showPhoto(null);if(m&&m.photo){try{showPhoto(await getPhoto(m.id))}catch(e){}}
+  $('#mText').value=(m&&m.text)||'';$('#mText').placeholder=after?'A moment today where this was true…':r?'What does this thought bring up for you?':'What did you notice?';
+  $('#mDel').hidden=!(m&&(m.text||!r||after));$('#mDel').textContent=r&&!after?'Delete note':'Remove';$('#mSave').textContent=m?'Save':after?'Add to garden':'Save';
+  $('#mAdd').hidden=!!r&&!after;showPhoto(null);if(m&&m.photo){try{showPhoto(await getPhoto(m.id))}catch(e){}}
   openSheet.preset=preset||null;AW.sheet('shMoment');
 }
 $('#mFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{pendingPhoto=await shrink(f);showPhoto(pendingPhoto)}catch(err){AW.toast('Couldn’t use that photo')}};
@@ -150,9 +170,9 @@ $('#mSave').onclick=async()=>{
   else if(pendingPhoto===null&&m.photo){await delPhoto(m.id);m.photo=false;thumbs.delete(m.id)}
   if(m.kind==='moment'&&!m.text&&!m.photo){remove(m.id);AW.closeSheet();return}
   save();AW.closeSheet();if(space==='garden')render();try{AW.renderSettle()}catch(e){}
-  AW.toast(m.kind==='ripple'?(isNew?'Kept, with your note':'Note saved'):'Saved')};
+  AW.toast(m.kind==='ripple'?(isNew?'Kept, with your note':'Note saved'):isNew?'Added to your garden':'Saved')};
 $('#mDel').onclick=()=>{const m=sheetFor;if(!m)return;AW.closeSheet();
-  if(m.kind==='ripple'){m.text='';save();try{AW.renderSettle()}catch(e){}AW.toast('Note deleted');if(space==='garden')render()}else remove(m.id)};
+  if(m.kind==='ripple'&&!afterOf(m)){m.text='';save();try{AW.renderSettle()}catch(e){}AW.toast('Note deleted');if(space==='garden')render()}else remove(m.id)};
 
 /* ---------- what Ripples asks of the Garden ---------- */
 const entryFor=rid=>G.filter(m=>m.kind==='ripple'&&m.rid===rid).sort((a,b)=>b.at-a.at)[0]||null;
@@ -164,6 +184,7 @@ window.AWG={
       AW.toast(had.some(x=>x.text)?'Removed from your garden, with your note':'Removed from your garden')}
     else{G.push({id:uid(),at:Date.now(),kind:'ripple',rid,text:''});save();AW.toast('Kept in your garden')}},
   noteOn(rid){const e=entryFor(rid);openSheet(e,e?null:{kind:'ripple',rid})},
+  noticeAfter(rid){openSheet(null,{kind:'moment',rid})},
   poolItems(){return G.map(m=>m.kind==='ripple'?{id:m.rid}:(m.text?{id:m.id,kind:'note',text:m.text,rid:'garden'}:null)).filter(Boolean)},
   daily(){const m=resurfaced()||(G.length?G.slice().sort((a,b)=>b.at-a.at)[0]:null);return m?{text:mainText(m)}:null}
 };

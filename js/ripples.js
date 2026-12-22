@@ -469,6 +469,7 @@ $('#aKeep').onclick=()=>{window.AWG&&AWG.toggleKeep(CUR.id);renderSettle()};
 $('#aNote').onclick=()=>{window.AWG&&AWG.noteOn(CUR.id)};
 $('#aSend').onclick=e=>passOn(e.currentTarget);
 $('#aReplay').onclick=()=>playNar(0);
+$('#aNotice').onclick=()=>{window.AWG&&AWG.noticeAfter(CUR.id)};
 
 /* today chip */
 function renderChip(){const c=$('#chip'),it=window.AWG&&AWG.daily();c.hidden=!it;if(!it)return;$('#chipLb').textContent='From your garden';$('#chipTx').textContent=it.text}

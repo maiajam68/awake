@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F1E9">
 <title>AWAKE</title>
-<link rel="stylesheet" href="css/app.css?v=38">
-<link rel="stylesheet" href="css/garden.css?v=38">
+<link rel="stylesheet" href="css/app.css?v=41">
+<link rel="stylesheet" href="css/garden.css?v=41">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -66,6 +66,7 @@
         </form>
         <div class="gj-filt" id="gFilt" role="tablist"><button data-f="all" aria-pressed="true">All</button><button data-f="moment" aria-pressed="false">Moments</button><button data-f="ripple" aria-pressed="false">Thoughts</button></div>
         <div class="gj-back" id="gBack" hidden></div>
+        <div class="gj-week" id="gWeek" hidden></div>
         <div class="gj-undo" id="gUndo" hidden><span id="gUndoTx">Removed</span><button id="gUndoB">Undo</button></div>
         <div id="gList"></div>
         <div class="gj-empty" id="gEmpty" hidden><p>Nothing here yet.</p><p class="g-hint">When something catches your attention, a sound, a light, a small kindness, write it above. Thoughts you Keep from a Ripple gather here too.</p></div>
@@ -117,6 +118,7 @@
           <button class="act" id="aReplay"><svg viewBox="0 0 24 24" class="i"><path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M5 4.5v3.8h3.8"/></svg><span>Replay</span></button>
           <button class="act" id="aSend"><svg viewBox="0 0 24 24" class="i"><path d="M4 11.5 20 4l-6.5 16-2.5-6.5z"/><path d="M11 13.5 20 4"/></svg><span>Pass it on</span></button>
         </div>
+        <button class="noticeln rise" id="aNotice">Where did you notice this today?<svg viewBox="0 0 24 24" class="i"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
         <button class="mynote rise" id="myNote" aria-label="Edit your note"><small>Your note <span class="ed"><svg viewBox="0 0 24 24" class="i" style="width:14px;height:14px"><path d="M15.5 4.5l4 4L9 19H5v-4z"/></svg>Edit</span></small><span id="myNoteTx"></span></button>
         <div class="rise next" id="nextBox"></div>
       </div>
@@ -227,8 +229,8 @@
   <audio id="nar" preload="auto"></audio>
 </div>
 
-<script src="js/ripples.js?v=38"></script>
-<script src="js/garden.js?v=38"></script>
+<script src="js/ripples.js?v=41"></script>
+<script src="js/garden.js?v=41"></script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
