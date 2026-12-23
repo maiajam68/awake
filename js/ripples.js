@@ -192,7 +192,7 @@ const durOf=r=>Math.round(((TIM[r.id]||{})[P.voice]||(TIM[r.id]||{}).bella||{d:3
 function setRipple(id){const r=ripBy(id);
   if(r!==CUR){pauseNar();CUR=r;PH=r.lines;LINES=PH.map(x=>x.replace(/\|/g,' '));MEMO=r.memo;TITLE=r.title;capIdx=-2;artKey='';try{nar.removeAttribute('src');nar.load()}catch(e){}}
   $('#thought').textContent=MEMO;$('#lines').innerHTML=PH.map(l=>`<p>${phr(l)}</p>`).join('');
-  setSrc();applySeason();renderToday();renderSettle();setTimeout(()=>{try{fitPhrases()}catch(e){}},60)}
+  setSrc();applySeason();renderToday();renderSettle();setTimeout(()=>{try{refitText()}catch(e){}},60)}
 function renderToday(){const tr=todayRip(),isT=CUR.id===tr.id,d=new Date();
   $('#todayLb').textContent=isT?"Today's Ripple · "+d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}):'From the collection';
   $('#rTitle').textContent=CUR.title;$('#rMeta').textContent=CUR.theme+' · about '+durOf(CUR)+' seconds';
@@ -395,7 +395,6 @@ function fitRead(){const sr=$('#sRead'),col=sr&&sr.querySelector('.col');if(!col
   const cs=getComputedStyle(sr),avail=sr.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
   let f=Math.min(26,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--linef'))||24);col.style.setProperty('--fitf',f+'px');
   while(f>13&&col.scrollHeight>avail){f-=1;col.style.setProperty('--fitf',f+'px')}}
-addEventListener('resize',()=>requestAnimationFrame(fitRead));
 function go(id){app.dataset.scr=id;if(id===cur)return;if(id==='sRead')setTimeout(()=>requestAnimationFrame(fitRead),30);$('#'+cur).classList.remove('on');cur=id;requestAnimationFrame(()=>$('#'+id).classList.add('on'));app.classList.toggle('dim',id==='sToday'||id==='sLib');app.classList.toggle('reading',id==='sRead');if(id!=='sPlay')pauseNar();if(id==='sSettle')renderSettle();if(id==='sToday')renderChip()}
 
 /* narration */
@@ -454,18 +453,24 @@ $('#bReadListen').onclick=()=>playNar(0);
 
 /* settle */
 function fitThought(){const t=$('#thought');t.classList.remove('wrap');t.style.removeProperty('font-size');const w=t.parentElement.clientWidth;let f=parseFloat(getComputedStyle(t).fontSize),n=0;while(t.scrollWidth>w&&f>16&&n++<40){f-=1;t.style.setProperty('font-size',f+'px','important')}if(f<(innerWidth<600?20:30)){t.classList.add('wrap');t.style.removeProperty('font-size')}}
-addEventListener('resize',()=>{if(cur==='sSettle')fitThought()});
 function fitPhrases(){
   const land=innerWidth>innerHeight&&innerWidth>=760; const root=document.documentElement;
   if(!land){root.style.removeProperty('--capf');root.style.removeProperty('--linef');return}
   const longest=PH.flatMap(x=>x.split('|')).sort((a,b)=>b.length-a.length).slice(0,4);
   const m=document.createElement('span');m.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;font-family:var(--voice);font-style:italic;font-weight:500;font-size:100px';document.body.appendChild(m);
   let wmax=0;for(const t of longest){m.textContent=t;wmax=Math.max(wmax,m.getBoundingClientRect().width)}m.remove();
-  const avail=(document.querySelector('#sPlay .col').clientWidth||600)*.985;
+  const vw=app.clientWidth||innerWidth,avail=(document.querySelector('#sPlay .col').clientWidth||Math.min(600,vw*.86))*.985;
   root.style.setProperty('--capf',Math.min(38,100*avail/wmax)+'px');
-  const ra=(document.querySelector('#sRead .col').clientWidth||700)*.97;root.style.setProperty('--linef',Math.min(28,100*ra/wmax*.9)+'px');
+  const ra=(document.querySelector('#sRead .col').clientWidth||Math.min(700,vw*.86))*.97;root.style.setProperty('--linef',Math.min(28,100*ra/wmax*.9)+'px');
 }
-addEventListener('resize',fitPhrases);document.fonts?.ready?.then(fitPhrases);setTimeout(fitPhrases,300);
+/* All text sizing in one place. iOS resizes the app while it is in the background (app-switcher snapshots),
+   so sizes are only measured while the app is on screen, and measured again from scratch on return. */
+function refitText(){if(document.hidden)return;try{fitPhrases()}catch(e){}try{fitRead()}catch(e){}try{if(cur==='sSettle')fitThought()}catch(e){}}
+let refitT=0;const refitSoon=()=>{cancelAnimationFrame(refitT);refitT=requestAnimationFrame(()=>requestAnimationFrame(refitText))};
+addEventListener('resize',()=>{if(!document.hidden)refitSoon()});
+const onBack=()=>{if(document.hidden)return;refitSoon();setTimeout(refitText,350);setTimeout(refitText,900)};
+document.addEventListener('visibilitychange',onBack);addEventListener('pageshow',onBack);addEventListener('focus',onBack);
+document.fonts?.ready?.then(refitText);setTimeout(refitText,300);
 function renderSettle(){requestAnimationFrame(fitThought);remBtn();
   const g=window.AWG,k=!!(g&&g.isKept(CUR.id)),e=g&&g.entryFor(CUR.id);
   $('#aKeep').classList.toggle('yes',k);$('#aKeep span').textContent=k?'Kept':'Keep';$('#aKeep').setAttribute('aria-pressed',k);
