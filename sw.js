@@ -2,7 +2,7 @@
    - The app shell is cached on install, so the app opens offline.
    - Paintings, narration and music are cached the first time they are used.
    Bump VERSION whenever you deploy changed files. */
-const VERSION = 'awake-v42';
+const VERSION = 'awake-v43';
 const SHELL = [
   './',
   'index.html',
@@ -92,14 +92,21 @@ self.addEventListener('fetch', e => {
     if (!range) return hit;
     // Build a 206 partial response from the cached file.
     const buf = await hit.clone().arrayBuffer();
-    const m = /bytes=(\d*)-(\d*)/.exec(range) || [];
-    const start = m[1] ? parseInt(m[1], 10) : 0;
-    const end = m[2] ? Math.min(parseInt(m[2], 10), buf.byteLength - 1) : buf.byteLength - 1;
+    const size = buf.byteLength, m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+    let start, end;
+    if (m[1] === '' || m[1] === undefined) {          // "bytes=-N": the LAST N bytes (Safari asks for these near the end)
+      const n = parseInt(m[2] || '0', 10); start = Math.max(0, size - n); end = size - 1;
+    } else {
+      start = parseInt(m[1], 10); end = m[2] ? Math.min(parseInt(m[2], 10), size - 1) : size - 1;
+    }
+    if (!(start <= end) || start >= size) {
+      return new Response('', { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+    }
     return new Response(buf.slice(start, end + 1), {
       status: 206,
       headers: {
         'Content-Type': hit.headers.get('Content-Type') || 'audio/mpeg',
-        'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`,
+        'Content-Range': `bytes ${start}-${end}/${size}`,
         'Content-Length': String(end - start + 1),
         'Accept-Ranges': 'bytes'
       }

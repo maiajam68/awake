@@ -413,22 +413,23 @@ function showCap(i){
 }
 function lineAt(t){const T=V().t;for(let i=T.length-1;i>=0;i--){const nxt=T[i+1]?T[i+1][0]:V().d;if(t>=T[i][0]-.25&&t<Math.min(T[i][1]+1.3,nxt-.45))return i;if(t>=T[i][0])return -1}return -1}
 let tick=false;
-function loop(){if(!tick)return;const t=nar.currentTime||0,d=nar.duration||V().d;if(!seeking)showCap(lineAt(t));const p=Math.min(1000,t/d*1000);const sk=$('#seek');if(!seeking){sk.value=p;sk.style.setProperty('--p',p/10+'%');$('#tCur').textContent=fmt(t)}requestAnimationFrame(loop)}
+let done=false;
+function loop(){if(!tick)return;if(done||nar.ended){showCap(-1);tick=false;return}const t=nar.currentTime||0,d=nar.duration||V().d;if(!seeking)showCap(lineAt(t));const p=Math.min(1000,t/d*1000);const sk=$('#seek');if(!seeking){sk.value=p;sk.style.setProperty('--p',p/10+'%');$('#tCur').textContent=fmt(t)}requestAnimationFrame(loop)}
 let seeking=false;
 function playIcon(playing){$('#playIco').innerHTML=playing?'<path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z"/>':'<path d="M8 5.5v13l10.5-6.5z"/>';$('#bPlay').setAttribute('aria-label',playing?'Pause':'Play')}
 async function playNar(from){
-  initAudio(); setSrc(); clearTimeout(settleT);
+  initAudio(); setSrc(); clearTimeout(settleT); done=false;
   if(from!=null){try{nar.currentTime=from}catch(e){}}
   go('sPlay'); capIdx=-2;
   try{await nar.play()}catch(e){toast('Tap play to begin');playIcon(false);return}
   playIcon(true); if(!tick){tick=true;loop()}
 }
 function pauseNar(){nar.pause();playIcon(false)}
-nar.addEventListener('ended',()=>{playIcon(false);showCap(-1);settleT=setTimeout(()=>go('sSettle'),1300)});
+nar.addEventListener('ended',()=>{done=true;tick=false;playIcon(false);showCap(-1);settleT=setTimeout(()=>go('sSettle'),1300)});
 nar.addEventListener('pause',()=>{playIcon(false);applyLevels()});
 nar.addEventListener('play',()=>{playIcon(true);applyLevels()});
 $('#bListen').onclick=()=>playNar(0);
-$('#bPlay').onclick=()=>{nar.paused?(initAudio(),nar.play().catch(()=>{}),tick||(tick=true,loop())):pauseNar()};
+$('#bPlay').onclick=()=>{nar.paused?(done=false,clearTimeout(settleT),initAudio(),nar.play().catch(()=>{}),tick||(tick=true,loop())):pauseNar()};
 $('#bRestart').onclick=()=>playNar(0);
 $('#bSkip').onclick=()=>go('sSettle');
 const seek=$('#seek');
