@@ -291,9 +291,9 @@ function setMedia(){if(!('mediaSession' in navigator))return;try{
   navigator.mediaSession.metadata=new MediaMetadata({title:CUR.title,artist:'AWAKE',album:'Ripples · '+CUR.theme.split(' · ')[0],artwork:[{src:art,sizes:'480x320',type:'image/jpeg'}]});}catch(e){}}
 if('mediaSession' in navigator){const ms=navigator.mediaSession,H=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
   H('play',()=>{nar.play().catch(()=>{})});H('pause',()=>pauseNar());
-  H('seekbackward',d=>{nar.currentTime=Math.max(0,nar.currentTime-((d&&d.seekOffset)||10))});
+  H('seekbackward',d=>{nar.currentTime=Math.max(0,nar.currentTime-((d&&d.seekOffset)||10));maxT=nar.currentTime;capIdx=-2});
   H('seekforward',d=>{nar.currentTime=Math.min(nar.duration||0,nar.currentTime+((d&&d.seekOffset)||10))});
-  H('previoustrack',()=>{nar.currentTime=0});
+  H('previoustrack',()=>{nar.currentTime=0;maxT=0;capIdx=-2});
   nar.addEventListener('play',()=>{setMedia();ms.playbackState='playing'});
   nar.addEventListener('pause',()=>{ms.playbackState='paused'});}
 
@@ -413,35 +413,36 @@ function showCap(i){
 }
 function lineAt(t){const T=V().t;for(let i=T.length-1;i>=0;i--){const nxt=T[i+1]?T[i+1][0]:V().d;if(t>=T[i][0]-.25&&t<Math.min(T[i][1]+1.3,nxt-.45))return i;if(t>=T[i][0])return -1}return -1}
 let tick=false;
-let done=false;
-function loop(){if(!tick)return;if(done||nar.ended){showCap(-1);tick=false;return}const t=nar.currentTime||0,d=nar.duration||V().d;if(!seeking)showCap(lineAt(t));const p=Math.min(1000,t/d*1000);const sk=$('#seek');if(!seeking){sk.value=p;sk.style.setProperty('--p',p/10+'%');$('#tCur').textContent=fmt(t)}requestAnimationFrame(loop)}
+let done=false,maxT=0;
+function loop(){if(!tick)return;const t=nar.currentTime||0,d=nar.duration||V().d;if(!seeking){if(done||t>=d-.15)showCap(-1);else if(t<maxT-1);else{maxT=Math.max(maxT,t);showCap(lineAt(t))}}const p=Math.min(1000,t/d*1000);const sk=$('#seek');if(!seeking){sk.value=p;sk.style.setProperty('--p',p/10+'%');$('#tCur').textContent=fmt(t)}requestAnimationFrame(loop)}
 let seeking=false;
 function playIcon(playing){$('#playIco').innerHTML=playing?'<path d="M7.5 5h3v14h-3zM13.5 5h3v14h-3z"/>':'<path d="M8 5.5v13l10.5-6.5z"/>';$('#bPlay').setAttribute('aria-label',playing?'Pause':'Play')}
 async function playNar(from){
-  initAudio(); setSrc(); clearTimeout(settleT); done=false;
+  initAudio(); setSrc(); clearTimeout(settleT); done=false; maxT=from||0;
   if(from!=null){try{nar.currentTime=from}catch(e){}}
   go('sPlay'); capIdx=-2;
   try{await nar.play()}catch(e){toast('Tap play to begin');playIcon(false);return}
   playIcon(true); if(!tick){tick=true;loop()}
 }
 function pauseNar(){nar.pause();playIcon(false)}
-nar.addEventListener('ended',()=>{done=true;tick=false;playIcon(false);showCap(-1);settleT=setTimeout(()=>go('sSettle'),1300)});
+nar.addEventListener('ended',()=>{done=true;playIcon(false);showCap(-1);settleT=setTimeout(()=>go('sSettle'),1300)});
 nar.addEventListener('pause',()=>{playIcon(false);applyLevels()});
 nar.addEventListener('play',()=>{playIcon(true);applyLevels()});
+nar.addEventListener('playing',()=>{if(done&&!nar.ended){done=false;maxT=nar.currentTime||0;capIdx=-2}});
 $('#bListen').onclick=()=>playNar(0);
-$('#bPlay').onclick=()=>{nar.paused?(done=false,clearTimeout(settleT),initAudio(),nar.play().catch(()=>{}),tick||(tick=true,loop())):pauseNar()};
+$('#bPlay').onclick=()=>{nar.paused?(clearTimeout(settleT),done&&(done=false,maxT=0),initAudio(),nar.play().catch(()=>{}),tick||(tick=true,loop())):pauseNar()};
 $('#bRestart').onclick=()=>playNar(0);
 $('#bSkip').onclick=()=>go('sSettle');
 const seek=$('#seek');
 seek.addEventListener('input',()=>{seeking=true;seek.style.setProperty('--p',seek.value/10+'%');const d=nar.duration||V().d;$('#tCur').textContent=fmt(seek.value/1000*d)});
-seek.addEventListener('change',()=>{const d=nar.duration||V().d;try{nar.currentTime=seek.value/1000*d}catch(e){}seeking=false;capIdx=-2});
+seek.addEventListener('change',()=>{const d=nar.duration||V().d;try{nar.currentTime=seek.value/1000*d}catch(e){}maxT=seek.value/1000*d;done=false;seeking=false;capIdx=-2});
 /* touch/mouse scrubbing: grab anywhere on the bar, follows the finger, captions update live */
 {const tr=seek.parentElement;let pid=null;
  const at=e=>{const r=seek.getBoundingClientRect(),tw=16,f=Math.min(1,Math.max(0,(e.clientX-r.left-tw/2)/(r.width-tw)));const v=Math.round(f*1000),d=nar.duration||V().d,t=f*d;
    seek.value=v;seek.style.setProperty('--p',v/10+'%');$('#tCur').textContent=fmt(t);showCap(lineAt(t));return t};
  tr.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('span'))return;e.preventDefault();pid=e.pointerId;try{tr.setPointerCapture(pid)}catch(_){}seeking=true;tr.classList.add('drag');at(e)});
  tr.addEventListener('pointermove',e=>{if(e.pointerId===pid)at(e)});
- const end=e=>{if(e.pointerId!==pid)return;pid=null;tr.classList.remove('drag');const t=at(e);try{nar.currentTime=t}catch(_){}seeking=false;capIdx=-2;showCap(lineAt(t))};
+ const end=e=>{if(e.pointerId!==pid)return;pid=null;tr.classList.remove('drag');const t=at(e);try{nar.currentTime=t}catch(_){}maxT=t;done=false;seeking=false;capIdx=-2;showCap(lineAt(t))};
  tr.addEventListener('pointerup',end);tr.addEventListener('pointercancel',e=>{if(e.pointerId!==pid)return;pid=null;tr.classList.remove('drag');seeking=false;capIdx=-2});}
 
 /* reading */
