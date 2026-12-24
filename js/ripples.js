@@ -395,7 +395,7 @@ function fitRead(){const sr=$('#sRead'),col=sr&&sr.querySelector('.col');if(!col
   const cs=getComputedStyle(sr),avail=sr.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
   let f=Math.min(26,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--linef'))||24);col.style.setProperty('--fitf',f+'px');
   while(f>13&&col.scrollHeight>avail){f-=1;col.style.setProperty('--fitf',f+'px')}}
-function go(id){app.dataset.scr=id;if(id===cur)return;if(id==='sRead')setTimeout(()=>requestAnimationFrame(fitRead),30);$('#'+cur).classList.remove('on');cur=id;requestAnimationFrame(()=>$('#'+id).classList.add('on'));app.classList.toggle('dim',id==='sToday'||id==='sLib');app.classList.toggle('reading',id==='sRead');if(id!=='sPlay')pauseNar();if(id==='sSettle')renderSettle();if(id==='sToday')renderChip()}
+function go(id){app.dataset.scr=id;if(id===cur)return;if(id==='sRead')setTimeout(()=>requestAnimationFrame(fitRead),30);$('#'+cur).classList.remove('on');cur=id;requestAnimationFrame(()=>{if(cur!==id)return;document.querySelectorAll('.screen.on').forEach(e=>{if(e.id!==id)e.classList.remove('on')});$('#'+id).classList.add('on')});app.classList.toggle('dim',id==='sToday'||id==='sLib');app.classList.toggle('reading',id==='sRead');if(id!=='sPlay')pauseNar();if(id==='sSettle')renderSettle();if(id==='sToday')renderChip()}
 
 /* narration */
 let settleT=0, capIdx=-2, capFlip=false;
@@ -468,7 +468,12 @@ function fitPhrases(){
 function refitText(){if(document.hidden)return;try{fitPhrases()}catch(e){}try{fitRead()}catch(e){}try{if(cur==='sSettle')fitThought()}catch(e){}}
 let refitT=0;const refitSoon=()=>{cancelAnimationFrame(refitT);refitT=requestAnimationFrame(()=>requestAnimationFrame(refitText))};
 addEventListener('resize',()=>{if(!document.hidden)refitSoon()});
-const onBack=()=>{if(document.hidden)return;refitSoon();setTimeout(refitText,350);setTimeout(refitText,900)};
+/* iPadOS can bring the app back with a stale window size and leave a strip on the right that is never repainted
+   (old snapshots show through it). Nudge the page to re-read the window size and redraw everything. */
+function repaintAll(){if(document.hidden)return;const d=document.documentElement;d.style.height='calc(100% + 1px)';void d.offsetHeight;
+  requestAnimationFrame(()=>{d.style.height='';void d.offsetHeight;try{scrollTo(0,0)}catch(e){}app.style.transform='translateZ(0)';
+    requestAnimationFrame(()=>{app.style.transform='';lastWH='';fit()})})}
+const onBack=()=>{if(document.hidden)return;repaintAll();refitSoon();setTimeout(()=>{repaintAll();refitText()},350);setTimeout(()=>{repaintAll();refitText()},900)};
 document.addEventListener('visibilitychange',onBack);addEventListener('pageshow',onBack);addEventListener('focus',onBack);
 document.fonts?.ready?.then(refitText);setTimeout(refitText,300);
 function renderSettle(){requestAnimationFrame(fitThought);remBtn();
