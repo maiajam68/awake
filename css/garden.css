@@ -85,10 +85,6 @@ button.brand{cursor:pointer;border:0;color:inherit}
 .gj-go{background:var(--btn);color:var(--btntx);transition:opacity .3s}
 .gj-go:disabled{opacity:.35;cursor:default}
 .gj-cam .i,.gj-go .i{width:20px;height:20px}
-.gj-filt{display:flex;gap:6px;justify-content:center;margin:4px 0 22px}
-.gj-filt button{border:0;background:none;color:inherit;font:inherit;font-size:13.5px;padding:6px 12px;border-radius:99px;opacity:.65;cursor:pointer}
-.gj-filt button[aria-pressed=true]{background:var(--chip);opacity:1;font-weight:600}
-.gj-filt[hidden]{display:none}
 .gj-item{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .gj-item .n{display:block;margin-top:6px;font-size:15px;line-height:1.5;opacity:.8}
 .gj-item.q .t{font-style:normal}

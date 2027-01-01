@@ -74,7 +74,7 @@ const PROMPTS=['What did you notice?','What sound did you hear today?','Who made
 const promptToday=()=>PROMPTS[Math.floor(Date.now()/864e5-new Date().getTimezoneOffset()/1440)%PROMPTS.length];
 
 /* ---------- the journal ---------- */
-let filter='all',editingId=null;
+let editingId=null;
 const thumbs=new Map();
 async function loadThumb(img,id){try{let u=thumbs.get(id);if(!u){const b=await getPhoto(id);if(!b)return;u=URL.createObjectURL(b);thumbs.set(id,u)}img.src=u}catch(e){}}
 function itemHTML(m){
@@ -83,14 +83,13 @@ function itemHTML(m){
     return `<div class="gj-item edit" data-id="${m.id}">${r?`<span class="t q">${esc(r.memo)}</span>`:''}<textarea class="gj-ed" rows="3" maxlength="600" placeholder="${r?'A note on this thought (optional)':'What did you notice?'}">${esc(m.text||'')}</textarea><span class="gj-edb"><button class="ghost" data-act="del">Remove</button><button class="pri" data-act="done">Done</button></span></div>`}
   return `<div class="gj-item${r?' q':''}" data-id="${m.id}" role="button" tabindex="0">${m.photo?`<img alt="" data-ph="${m.id}">`:''}<span class="b"><span class="w">${r?`<span class="ens" aria-hidden="true"></span>${esc(r.title)} · `:''}${when}${afterOf(m)?` · after <i>${esc(afterOf(m).title)}</i>`:''}</span><span class="t">${esc(mainText(m))}</span>${r&&m.text?`<span class="n">${esc(m.text)}</span>`:''}</span></div>`}
 function render(){
-  const list=$('#gList');const sorted=G.slice().sort((a,b)=>b.at-a.at).filter(m=>filter==='all'||m.kind===filter);
-  $('#gEmpty').hidden=G.length>0;$('#gFilt').hidden=G.length<3;
-  $$('#gFilt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
-  const od=filter==='all'&&onThisDay(),back=filter==='all'&&(od&&od.m||resurfaced()),bk=$('#gBack');
+  const list=$('#gList');const sorted=G.slice().sort((a,b)=>b.at-a.at);
+  $('#gEmpty').hidden=G.length>0;
+  const od=onThisDay(),back=od&&od.m||resurfaced(),bk=$('#gBack');
   if(back){const r=ripOf(back);bk.hidden=false;bk.dataset.id=back.id;bk.setAttribute('role','button');bk.tabIndex=0;
     const lead=od&&od.m===back?od.label:esc(ago(back.at))+', you '+(r?'kept this':'noticed');
     bk.innerHTML=`<div class="k">${lead}</div><div class="t">${esc(mainText(back))}</div>`}else bk.hidden=true;
-  const wk=$('#gWeek'),week=filter==='all'&&yourWeek();
+  const wk=$('#gWeek'),week=yourWeek();
   if(week){wk.hidden=false;wk.innerHTML=`<div class="k">Your week</div>`+week.map(m=>`<button class="wl" data-id="${m.id}"><span class="d">${esc(new Date(m.at).toLocaleDateString([], {weekday:'short'}))}</span><span>${esc(mainText(m))}</span></button>`).join('')}else wk.hidden=true;
   if($('#gIn').placeholder!==promptToday()){$('#gIn').placeholder=promptToday()}requestAnimationFrame(grow);
   let html='',month='';
@@ -102,7 +101,6 @@ function render(){
   const ed=list.querySelector('.gj-ed');if(ed){ed.focus();ed.setSelectionRange(ed.value.length,ed.value.length)}
   try{AW.renderChip()}catch(e){}
 }
-$('#gFilt').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;editingId=null;render()};
 
 /* writing line: type, press return (or the arrow), done */
 const inp=$('#gIn');let pend=null;
@@ -114,7 +112,7 @@ $('#gInPh').onclick=()=>{pend=null;$('#gInPh').hidden=true;grow()};
 $('#gForm').onsubmit=async e=>{e.preventDefault();const t=inp.value.trim();if(!t&&!pend)return;
   const m={id:uid(),at:Date.now(),kind:'moment',text:t};
   if(pend){try{await putPhoto(m.id,pend);m.photo=true}catch(err){AW.toast('Photo couldn’t be saved on this device')}}
-  G.push(m);save();inp.value='';pend=null;$('#gInPh').hidden=true;grow();if(filter==='ripple')filter='all';render();inp.blur();AW.toast('Added to your garden')};
+  G.push(m);save();inp.value='';pend=null;$('#gInPh').hidden=true;grow();render();inp.blur();AW.toast('Added to your garden')};
 
 /* tap to edit in place (photos open the larger view) */
 function openItem(id){const m=G.find(x=>x.id===id);if(!m)return;if(m.photo||afterOf(m)){openSheet(m);return}editingId=id;render()}
