@@ -49,7 +49,7 @@ jobs:
           ls -lh "$APK"
           unzip -l "$APK" | grep -cE 'assets/public/audio/.*\.mp3' | sed 's/^/audio files: /'
           unzip -l "$APK" | grep -E 'assets/public/(index.html|js/native.js|js/ripples.js)$'
-          unzip -p "$APK" AndroidManifest.xml | strings | grep -qi PlaybackService && echo "playback service: declared" || (echo "playback service missing"; exit 1)
+          unzip -p "$APK" AndroidManifest.xml | strings -e l | grep -qi PlaybackService && echo "playback service: declared" || (echo "playback service missing"; exit 1)
 
       - uses: actions/upload-artifact@v4
         with:
