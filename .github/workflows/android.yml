@@ -24,7 +24,7 @@ jobs:
           cache: npm
           cache-dependency-path: native/package-lock.json
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -42,6 +42,14 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Check the app's contents
+        run: |
+          APK=native/android/app/build/outputs/apk/debug/app-debug.apk
+          ls -lh "$APK"
+          unzip -l "$APK" | grep -cE 'assets/public/audio/.*\.mp3' | sed 's/^/audio files: /'
+          unzip -l "$APK" | grep -E 'assets/public/(index.html|js/native.js|js/ripples.js)$'
+          unzip -p "$APK" AndroidManifest.xml | strings | grep -qi PlaybackService && echo "playback service: declared" || (echo "playback service missing"; exit 1)
 
       - uses: actions/upload-artifact@v4
         with:
