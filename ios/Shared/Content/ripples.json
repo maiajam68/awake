@@ -1,0 +1,2548 @@
+{
+ "sections": [
+  {
+   "id": "I",
+   "title": "Our original Ripples"
+  },
+  {
+   "id": "II",
+   "title": "Understanding the mind"
+  },
+  {
+   "id": "III",
+   "title": "The art of letting life unfold"
+  },
+  {
+   "id": "IV",
+   "title": "Being human, together"
+  },
+  {
+   "id": "V",
+   "title": "The wonder of being alive"
+  }
+ ],
+ "ripples": [
+  {
+   "id": "r1",
+   "number": 1,
+   "title": "And Life Was Happening",
+   "theme": "Presence",
+   "section": "I",
+   "lines": [
+    "We spend so much of our time|thinking about what's next.",
+    "Even when we're doing something we enjoy,|our minds are often somewhere else.",
+    "What's interesting is|that the future we're always looking forward to,|eventually becomes another ordinary day.",
+    "And perhaps these ordinary moments|aren't the spaces between the important ones.",
+    "They are life itself."
+   ],
+   "memo": "Ordinary moments are life itself.",
+   "timings": [
+    [
+     1.8,
+     5.41
+    ],
+    [
+     7.31,
+     12.54
+    ],
+    [
+     14.64,
+     23.35
+    ],
+    [
+     25.75,
+     31.21
+    ],
+    [
+     33.31,
+     34.76
+    ]
+   ],
+   "duration": 37,
+   "art": {
+    "image": "scene.jpg",
+    "thumb": "rip/r1-t.jpg",
+    "focus": 0.3,
+    "text": [
+     0.44,
+     0.99
+    ],
+    "glow": [
+     37.3,
+     39.5,
+     20
+    ],
+    "lantern": {
+     "image": "lantern.png",
+     "box": [
+      32.23,
+      25.2,
+      10.42,
+      25.78
+     ],
+     "pivot": 50.6
+    },
+    "steam": false
+   },
+   "autumnArt": {
+    "image": "autumn/scene.jpg",
+    "thumb": "rip/r1a-t.jpg",
+    "focus": 0.27,
+    "text": [
+     0.4,
+     0.99
+    ],
+    "glow": [
+     26.9,
+     56.2,
+     17
+    ],
+    "lantern": {
+     "image": "autumn/lantern.png",
+     "box": [
+      22.46,
+      41.5,
+      8.79,
+      22.46
+     ],
+     "pivot": 51.1
+    },
+    "steam": true
+   }
+  },
+  {
+   "id": "r2",
+   "number": 2,
+   "title": "The Sky Behind the Clouds",
+   "theme": "Awareness beyond thought",
+   "section": "I",
+   "lines": [
+    "It's interesting how a single thought|can change the way the whole world feels.",
+    "The same room, the same people,|the same day,|yet everything seems different.",
+    "And then another thought comes along,|and the world changes again.",
+    "Perhaps we don't need|to take every thought quite so seriously."
+   ],
+   "memo": "Not everything the mind says needs to be believed.",
+   "timings": [
+    [
+     1.8,
+     7.08
+    ],
+    [
+     9.18,
+     14.86
+    ],
+    [
+     16.96,
+     21.12
+    ],
+    [
+     23.22,
+     27.12
+    ]
+   ],
+   "duration": 29.3,
+   "art": {
+    "image": "rip/r2.jpg",
+    "thumb": "rip/r2-t.jpg",
+    "focus": 0.3,
+    "text": [
+     0.48,
+     0.98
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r3",
+   "number": 3,
+   "title": "For the Joy of It",
+   "theme": "Non-striving · Life as play",
+   "section": "I",
+   "lines": [
+    "When we listen to music,|we're not waiting for it to finish.",
+    "When we dance,|we're not trying to arrive at a particular place.",
+    "Yet somehow, we approach life|as though its meaning lies somewhere at the end.",
+    "What if the point of some things|is simply the experience of doing them?"
+   ],
+   "memo": "Not everything needs to lead somewhere.",
+   "timings": [
+    [
+     1.8,
+     5.49
+    ],
+    [
+     7.59,
+     11.77
+    ],
+    [
+     13.87,
+     19.1
+    ],
+    [
+     21.2,
+     25.98
+    ]
+   ],
+   "duration": 28.2,
+   "art": {
+    "image": "rip/r3.jpg",
+    "thumb": "rip/r3-t.jpg",
+    "focus": 0.66,
+    "text": [
+     0.18,
+     0.64
+    ],
+    "glow": [
+     58.6,
+     49,
+     6
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r4",
+   "number": 4,
+   "title": "A Little Less Certain",
+   "theme": "Living with uncertainty",
+   "section": "I",
+   "lines": [
+    "Think of the people|who became important in your life.",
+    "The unexpected conversations,|the places you didn't plan to visit,|the decisions|that took you somewhere entirely different.",
+    "So much of what makes life meaningful|wasn't part of the original plan.",
+    "Perhaps uncertainty has given us more|than we realize."
+   ],
+   "memo": "Leave a little room for the unexpected.",
+   "timings": [
+    [
+     1.8,
+     5.45
+    ],
+    [
+     7.55,
+     16.67
+    ],
+    [
+     18.77,
+     24.02
+    ],
+    [
+     26.12,
+     30.24
+    ]
+   ],
+   "duration": 32.4,
+   "art": {
+    "image": "rip/r4.jpg",
+    "thumb": "rip/r4-t.jpg",
+    "focus": 0.3,
+    "text": [
+     0.55,
+     0.985
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r5",
+   "number": 5,
+   "title": "Already Part of It",
+   "theme": "Interconnectedness · Non-duality",
+   "section": "I",
+   "lines": [
+    "We talk about going out into nature,|as though nature is somewhere outside of us.",
+    "Yet the air in our lungs was moving|through the trees.",
+    "The warmth we feel comes from a star.",
+    "The water we drink has travelled|through rivers,|clouds and oceans.",
+    "We've always been part of the very thing|we go looking for."
+   ],
+   "memo": "You belong to the world you admire.",
+   "timings": [
+    [
+     1.8,
+     7.35
+    ],
+    [
+     9.45,
+     12.87
+    ],
+    [
+     14.97,
+     17.34
+    ],
+    [
+     19.44,
+     24.06
+    ],
+    [
+     26.16,
+     30.09
+    ]
+   ],
+   "duration": 32.3,
+   "art": {
+    "image": "rip/r5.jpg",
+    "thumb": "rip/r5-t.jpg",
+    "focus": 0.7,
+    "text": [
+     0.03,
+     0.48
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r6",
+   "number": 6,
+   "title": "As Things Change",
+   "theme": "Impermanence · Letting go",
+   "section": "I",
+   "lines": [
+    "Part of what we love|about a sunset is the way it changes.",
+    "One color becomes another,|and before long, the sky is dark.",
+    "We don't expect a sunset to stay.",
+    "Yet when something beautiful happens|in our own lives,|it's so natural to wish it would last.",
+    "Perhaps we can love something|without asking it to remain the same."
+   ],
+   "memo": "Something doesn't have to last forever to be beautiful.",
+   "timings": [
+    [
+     1.8,
+     5.85
+    ],
+    [
+     7.95,
+     12.46
+    ],
+    [
+     14.56,
+     16.74
+    ],
+    [
+     18.84,
+     25.14
+    ],
+    [
+     27.24,
+     31.77
+    ]
+   ],
+   "duration": 34,
+   "art": {
+    "image": "rip/r6.jpg",
+    "thumb": "rip/r6-t.jpg",
+    "focus": 0.35,
+    "text": [
+     0.52,
+     0.98
+    ],
+    "glow": [
+     19,
+     27,
+     16
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r7",
+   "number": 7,
+   "title": "In the Meantime",
+   "theme": "Self-acceptance · The endless pursuit of becoming",
+   "section": "I",
+   "lines": [
+    "There's always another version of ourselves|we're trying to become.",
+    "A little wiser, more successful,|more confident, more at peace.",
+    "And there's nothing wrong with growing.",
+    "But while we're becoming someone else,|there's a person here, right now, experiencing this life.",
+    "That person is worth getting to know, too."
+   ],
+   "memo": "You don't have to become someone else to begin living.",
+   "timings": [
+    [
+     1.8,
+     6.23
+    ],
+    [
+     8.33,
+     12.98
+    ],
+    [
+     15.08,
+     17
+    ],
+    [
+     19.1,
+     25.94
+    ],
+    [
+     28.04,
+     30.56
+    ]
+   ],
+   "duration": 32.8,
+   "art": {
+    "image": "rip/r7.jpg",
+    "thumb": "rip/r7-t.jpg",
+    "focus": 0.74,
+    "text": [
+     0.02,
+     0.345
+    ],
+    "glow": [
+     83.3,
+     47.5,
+     9
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r8",
+   "number": 8,
+   "title": "Seeing Again",
+   "theme": "Seeing freshly · Inspired by Krishnamurti",
+   "section": "I",
+   "lines": [
+    "Sometimes we know a person for so long|that we begin|to assume we know everything about them.",
+    "We do the same with familiar places,|familiar routines, even ourselves.",
+    "But the tree outside the window|is not quite the same tree it was yesterday.",
+    "And neither are we."
+   ],
+   "memo": "Even the familiar is new today.",
+   "timings": [
+    [
+     1.8,
+     8.82
+    ],
+    [
+     10.92,
+     16.61
+    ],
+    [
+     18.71,
+     23.88
+    ],
+    [
+     25.98,
+     27.22
+    ]
+   ],
+   "duration": 29.4,
+   "art": {
+    "image": "rip/r8.jpg",
+    "thumb": "rip/r8-t.jpg",
+    "focus": 0.5,
+    "text": [
+     0.3,
+     0.74
+    ],
+    "glow": [
+     74.1,
+     57.6,
+     7
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r9",
+   "number": 9,
+   "title": "In Its Own Time",
+   "theme": "Patience · Inspired by Lao Tzu",
+   "section": "I",
+   "lines": [
+    "When we plant something,|we understand that it needs time.",
+    "We give it water, light and space.",
+    "We rarely expect|to see a flower the following morning.",
+    "Yet with ourselves,|we often become impatient|when change isn't immediately visible.",
+    "Perhaps some kinds of growth are happening|long before we can see them."
+   ],
+   "memo": "Growth has its own rhythm.",
+   "timings": [
+    [
+     1.8,
+     5.57
+    ],
+    [
+     7.67,
+     10.19
+    ],
+    [
+     12.29,
+     15.73
+    ],
+    [
+     17.83,
+     23.94
+    ],
+    [
+     26.04,
+     30.53
+    ]
+   ],
+   "duration": 32.7,
+   "art": {
+    "image": "rip/r9.jpg",
+    "thumb": "rip/r9-t.jpg",
+    "focus": 0.3,
+    "text": [
+     0.42,
+     0.98
+    ],
+    "glow": [
+     73.5,
+     34,
+     12
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r10",
+   "number": 10,
+   "title": "So Much to Notice",
+   "theme": "Noticing · Inspired by Mary Oliver",
+   "section": "I",
+   "lines": [
+    "A bird singing somewhere outside.",
+    "The way the afternoon light|falls across the floor.",
+    "The smell of the earth after rain.",
+    "None of these things need to happen for our benefit,|and yet we get to experience them.",
+    "There is something wonderful about that."
+   ],
+   "memo": "There is so much here already.",
+   "timings": [
+    [
+     1.8,
+     3.83
+    ],
+    [
+     5.93,
+     9.3
+    ],
+    [
+     11.4,
+     13.44
+    ],
+    [
+     15.54,
+     21.26
+    ],
+    [
+     23.36,
+     25.65
+    ]
+   ],
+   "duration": 27.8,
+   "art": {
+    "image": "rip/r10.jpg",
+    "thumb": "rip/r10-t.jpg",
+    "focus": 0.45,
+    "text": [
+     0.52,
+     0.98
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r11",
+   "number": 11,
+   "title": "Having and Being",
+   "theme": "Having and being · Inspired by Erich Fromm",
+   "section": "I",
+   "lines": [
+    "We can own a beautiful book|without ever getting lost in its pages.",
+    "We can visit a wonderful place|without really noticing it.",
+    "We can fill our homes with things|we once thought would make us happy.",
+    "Having something|and experiencing it are quite different.",
+    "Perhaps the richness of life|is not always something we can count."
+   ],
+   "memo": "A rich life is a deeply experienced life.",
+   "timings": [
+    [
+     1.8,
+     6.71
+    ],
+    [
+     8.81,
+     12.92
+    ],
+    [
+     15.02,
+     19.46
+    ],
+    [
+     21.56,
+     25.24
+    ],
+    [
+     27.34,
+     32
+    ]
+   ],
+   "duration": 34.2,
+   "art": {
+    "image": "rip/r11.jpg",
+    "thumb": "rip/r11-t.jpg",
+    "focus": 0.62,
+    "text": [
+     0.03,
+     0.42
+    ],
+    "glow": [
+     38,
+     22,
+     26
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r12",
+   "number": 12,
+   "title": "Whose Dream Is It?",
+   "theme": "Questioning · Inspired by Anthony de Mello",
+   "section": "I",
+   "lines": [
+    "From an early age,|we learn what a successful life is supposed|to look like.",
+    "What to achieve, what to own,|what kind of person to become.",
+    "And sometimes we follow that picture for|so long that we forget where it came from.",
+    "It's worth wondering which parts of|that dream are truly ours."
+   ],
+   "memo": "What does a good life mean to you?",
+   "timings": [
+    [
+     1.8,
+     6.95
+    ],
+    [
+     9.05,
+     13.33
+    ],
+    [
+     15.43,
+     21.04
+    ],
+    [
+     23.14,
+     27.15
+    ]
+   ],
+   "duration": 29.3,
+   "art": {
+    "image": "rip/r12.jpg",
+    "thumb": "rip/r12-t.jpg",
+    "focus": 0.4,
+    "text": [
+     0.36,
+     0.96
+    ],
+    "glow": [
+     79.5,
+     26,
+     12
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r13",
+   "number": 13,
+   "title": "A Story About Tomorrow",
+   "theme": "Understanding the mind",
+   "section": "II",
+   "lines": [
+    "Sometimes we have an entire conversation|in our heads|before we've even met the other person.",
+    "We imagine what they'll say,|how we'll respond and what might go wrong.",
+    "By the time the actual conversation happens,|we've already lived|through several versions of it.",
+    "None of which were real."
+   ],
+   "memo": "Tomorrow is not happening yet.",
+   "timings": [
+    [
+     1.8,
+     8.34
+    ],
+    [
+     10.44,
+     15.09
+    ],
+    [
+     17.19,
+     23.49
+    ],
+    [
+     25.59,
+     27.01
+    ]
+   ],
+   "duration": 29.2,
+   "art": {
+    "image": "art/04-misty-lake.jpg",
+    "thumb": "art/04-misty-lake-t.jpg",
+    "focus": 0.55,
+    "text": [
+     0.04,
+     0.5
+    ],
+    "glow": [
+     53,
+     38,
+     10
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r14",
+   "number": 14,
+   "title": "The Space Before the Reply",
+   "theme": "Understanding the mind",
+   "section": "II",
+   "lines": [
+    "Someone says something that bothers us.",
+    "Almost immediately,|there's an answer forming in our minds.",
+    "But sometimes,|when we give ourselves another moment,|something unexpected happens.",
+    "We hear what they actually said,|rather than what we thought they meant.",
+    "And the conversation becomes a different one."
+   ],
+   "memo": "There is room between hearing and responding.",
+   "timings": [
+    [
+     1.8,
+     4.12
+    ],
+    [
+     6.22,
+     10.33
+    ],
+    [
+     12.43,
+     18.46
+    ],
+    [
+     20.56,
+     24.88
+    ],
+    [
+     26.98,
+     29.79
+    ]
+   ],
+   "duration": 32,
+   "art": {
+    "image": "art/10-quiet-rowboat.jpg",
+    "thumb": "art/10-quiet-rowboat-t.jpg",
+    "focus": 0.45,
+    "text": [
+     0.32,
+     0.78
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r15",
+   "number": 15,
+   "title": "More Than a Name",
+   "theme": "Understanding the mind",
+   "section": "II",
+   "lines": [
+    "We describe ourselves in so many ways.",
+    "Quiet. Ambitious. Sensitive.|Creative. Impatient.",
+    "These words help us explain who we are,|but sometimes they become limits on|who we allow ourselves to be.",
+    "A person is always a little more complicated,|and a little more interesting,|than their description."
+   ],
+   "memo": "You are more than your description of yourself.",
+   "timings": [
+    [
+     1.8,
+     4.37
+    ],
+    [
+     6.47,
+     10.79
+    ],
+    [
+     12.89,
+     20.59
+    ],
+    [
+     22.69,
+     29.34
+    ]
+   ],
+   "duration": 31.5,
+   "art": {
+    "image": "art/06-dandelion-seeds.jpg",
+    "thumb": "art/06-dandelion-seeds-t.jpg",
+    "focus": 0.3,
+    "text": [
+     0.52,
+     0.98
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r16",
+   "number": 16,
+   "title": "The Things We Assume",
+   "theme": "Understanding the mind",
+   "section": "II",
+   "lines": [
+    "Two people can walk away from the same conversation|with entirely different impressions|of what happened.",
+    "Each carries their own memories,|expectations and fears into the encounter.",
+    "It's humbling|to realize how much of what seems obvious|to us might look completely different|to someone else."
+   ],
+   "memo": "There is more than one way to see this.",
+   "timings": [
+    [
+     1.8,
+     9.06
+    ],
+    [
+     11.16,
+     16.55
+    ],
+    [
+     18.65,
+     26.19
+    ]
+   ],
+   "duration": 28.4,
+   "art": {
+    "image": "art/11-rays-of-light.jpg",
+    "thumb": "art/11-rays-of-light-t.jpg",
+    "focus": 0.5,
+    "text": [
+     0.03,
+     0.5
+    ],
+    "glow": [
+     40,
+     45,
+     16
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r17",
+   "number": 17,
+   "title": "The Sound of Silence",
+   "theme": "Understanding the mind",
+   "section": "II",
+   "lines": [
+    "It's surprising how quickly we reach|for something when nothing is happening.",
+    "A phone, a song, another conversation.",
+    "Even a few moments of waiting|can feel uncomfortable.",
+    "But when we leave a little space unfilled,|we sometimes discover|that silence isn't quite|as empty as we imagined."
+   ],
+   "memo": "Not every quiet moment needs to be filled.",
+   "timings": [
+    [
+     1.8,
+     6.81
+    ],
+    [
+     8.91,
+     11.97
+    ],
+    [
+     14.07,
+     17.8
+    ],
+    [
+     19.9,
+     27.84
+    ]
+   ],
+   "duration": 30,
+   "art": {
+    "image": "art/13-misty-forest.jpg",
+    "thumb": "art/13-misty-forest-t.jpg",
+    "focus": 0.4,
+    "text": [
+     0.52,
+     0.98
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r18",
+   "number": 18,
+   "title": "Without a Verdict",
+   "theme": "Understanding the mind",
+   "section": "II",
+   "lines": [
+    "Some days we feel energetic and connected.",
+    "Other days,|everything seems a little more difficult.",
+    "And then we begin to judge ourselves|for having the kind of day we're having.",
+    "Perhaps the feeling itself is enough|to experience,|without turning it|into an opinion about who we are."
+   ],
+   "memo": "A difficult day is not a verdict on your life.",
+   "timings": [
+    [
+     1.8,
+     4.99
+    ],
+    [
+     7.09,
+     10.55
+    ],
+    [
+     12.65,
+     17.54
+    ],
+    [
+     19.64,
+     26.68
+    ]
+   ],
+   "duration": 28.9,
+   "art": {
+    "image": "art/02-light-through-clouds.jpg",
+    "thumb": "art/02-light-through-clouds-t.jpg",
+    "focus": 0.45,
+    "text": [
+     0.52,
+     0.98
+    ],
+    "glow": [
+     45,
+     58,
+     16
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r19",
+   "number": 19,
+   "title": "The Mind's Window",
+   "theme": "Understanding the mind",
+   "section": "II",
+   "lines": [
+    "We look through a window every day.",
+    "After a while, we barely notice|that we're looking through glass.",
+    "Our beliefs can be a little like that.",
+    "We become so accustomed to seeing the world|through them that we forget they're there."
+   ],
+   "memo": "Notice the window you are looking through.",
+   "timings": [
+    [
+     1.8,
+     3.82
+    ],
+    [
+     5.92,
+     10.06
+    ],
+    [
+     12.16,
+     14.21
+    ],
+    [
+     16.31,
+     22.05
+    ]
+   ],
+   "duration": 24.3,
+   "art": {
+    "image": "art/01-morning-window.jpg",
+    "thumb": "art/01-morning-window-t.jpg",
+    "focus": 0.62,
+    "text": [
+     0.2,
+     0.62
+    ],
+    "glow": [
+     55,
+     35,
+     16
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r20",
+   "number": 20,
+   "title": "The Freedom to Wonder",
+   "theme": "Understanding the mind",
+   "section": "II",
+   "lines": [
+    "There was a time|when almost everything was new.",
+    "Rain, shadows,|the moon following us|through the car window.",
+    "As we grew older, we learned the names|and explanations for these things.",
+    "But knowing how something works|doesn't make it any less wonderful."
+   ],
+   "memo": "Knowing something doesn't have to end the wonder.",
+   "timings": [
+    [
+     1.8,
+     4.99
+    ],
+    [
+     7.09,
+     11.57
+    ],
+    [
+     13.67,
+     18.66
+    ],
+    [
+     20.76,
+     24.84
+    ]
+   ],
+   "duration": 27,
+   "art": {
+    "image": "art/18-crescent-moon.jpg",
+    "thumb": "art/18-crescent-moon-t.jpg",
+    "focus": 0.5,
+    "text": [
+     0.03,
+     0.48
+    ],
+    "glow": [
+     49,
+     20,
+     7
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r21",
+   "number": 21,
+   "title": "An Unfinished Thought",
+   "theme": "Understanding the mind",
+   "section": "II",
+   "lines": [
+    "We like to arrive at conclusions.",
+    "To decide what something means,|whether a person is right,|or what we should believe.",
+    "But there are questions that become more interesting|the longer we live with them.",
+    "Sometimes understanding grows|because we haven't rushed|to settle everything."
+   ],
+   "memo": "Some questions deserve to remain open.",
+   "timings": [
+    [
+     1.8,
+     4.03
+    ],
+    [
+     6.13,
+     11.94
+    ],
+    [
+     14.04,
+     19.31
+    ],
+    [
+     21.41,
+     26.54
+    ]
+   ],
+   "duration": 28.7,
+   "art": {
+    "image": "art/17-country-path.jpg",
+    "thumb": "art/17-country-path-t.jpg",
+    "focus": 0.55,
+    "text": [
+     0.03,
+     0.5
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r22",
+   "number": 22,
+   "title": "The Quiet Observer",
+   "theme": "Understanding the mind",
+   "section": "II",
+   "lines": [
+    "A thought appears.",
+    "Perhaps a memory,|a worry or a completely unexpected idea.",
+    "For a moment, it occupies our attention.|Then another one arrives.",
+    "Isn't it curious how much happens in the mind|without our consciously deciding|what comes next?",
+    "There is an entire world|to discover within this simple observation."
+   ],
+   "memo": "Thoughts can be noticed as well as followed.",
+   "timings": [
+    [
+     1.8,
+     3
+    ],
+    [
+     5.1,
+     9.82
+    ],
+    [
+     11.92,
+     16.79
+    ],
+    [
+     18.89,
+     25.73
+    ],
+    [
+     27.83,
+     32.24
+    ]
+   ],
+   "duration": 34.4,
+   "art": {
+    "image": "art/04-misty-lake.jpg",
+    "thumb": "art/04-misty-lake-t.jpg",
+    "focus": 0.55,
+    "text": [
+     0.04,
+     0.5
+    ],
+    "glow": [
+     53,
+     38,
+     10
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r23",
+   "number": 23,
+   "title": "Muddy Water",
+   "theme": "The art of letting life unfold",
+   "section": "III",
+   "lines": [
+    "When the water in a pond becomes muddy,|stirring it doesn't make it clearer.",
+    "Sometimes the best thing we can do|is leave it alone for a while.",
+    "Our minds can be a little like that.",
+    "Not every moment of confusion|needs another hour of thinking.",
+    "Sometimes clarity arrives|when we give it space."
+   ],
+   "memo": "Clarity sometimes needs space, not effort.",
+   "timings": [
+    [
+     1.8,
+     6.43
+    ],
+    [
+     8.53,
+     13.1
+    ],
+    [
+     15.2,
+     17.24
+    ],
+    [
+     19.34,
+     24.09
+    ],
+    [
+     26.19,
+     29.4
+    ]
+   ],
+   "duration": 31.6,
+   "art": {
+    "image": "art/16-water-lily.jpg",
+    "thumb": "art/16-water-lily-t.jpg",
+    "focus": 0.45,
+    "text": [
+     0.52,
+     0.98
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r24",
+   "number": 24,
+   "title": "Moving With the Wind",
+   "theme": "The art of letting life unfold",
+   "section": "III",
+   "lines": [
+    "A rigid branch may break in a strong wind.",
+    "A softer one bends and returns.",
+    "We often associate strength|with standing firm,|but there are moments|when flexibility requires just|as much courage.",
+    "Changing direction doesn't necessarily mean|we've lost our way."
+   ],
+   "memo": "There is strength in being flexible.",
+   "timings": [
+    [
+     1.8,
+     4.55
+    ],
+    [
+     6.65,
+     8.93
+    ],
+    [
+     11.03,
+     19.77
+    ],
+    [
+     21.87,
+     26.73
+    ]
+   ],
+   "duration": 28.9,
+   "art": {
+    "image": "rip/r11.jpg",
+    "thumb": "rip/r11-t.jpg",
+    "focus": 0.62,
+    "text": [
+     0.03,
+     0.42
+    ],
+    "glow": [
+     38,
+     22,
+     26
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r25",
+   "number": 25,
+   "title": "The Beautifully Useless",
+   "theme": "The art of letting life unfold",
+   "section": "III",
+   "lines": [
+    "A tree doesn't need to provide shade|to deserve to exist.",
+    "A bird doesn't need an audience to sing.",
+    "And perhaps we don't always need|to justify our own existence|through what we accomplish.",
+    "There is something wonderfully freeing|about enjoying a day|without having anything to show for it."
+   ],
+   "memo": "Not everything beautiful needs to be useful.",
+   "timings": [
+    [
+     1.8,
+     5.96
+    ],
+    [
+     8.06,
+     10.45
+    ],
+    [
+     12.55,
+     18.78
+    ],
+    [
+     20.88,
+     27.43
+    ]
+   ],
+   "duration": 29.6,
+   "art": {
+    "image": "art/14-little-bird.jpg",
+    "thumb": "art/14-little-bird-t.jpg",
+    "focus": 0.45,
+    "text": [
+     0.55,
+     0.98
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r26",
+   "number": 26,
+   "title": "Enough for Now",
+   "theme": "The art of letting life unfold",
+   "section": "III",
+   "lines": [
+    "Have you noticed how quickly|something we once wanted|becomes something we take for granted?",
+    "The home, the job,|the little comforts we used|to imagine having.",
+    "Our attention moves|so easily toward the next thing.",
+    "And sometimes we forget|to enjoy what has already arrived."
+   ],
+   "memo": "Some of what you wished for is already here.",
+   "timings": [
+    [
+     1.8,
+     7.54
+    ],
+    [
+     9.64,
+     14.62
+    ],
+    [
+     16.72,
+     20.38
+    ],
+    [
+     22.48,
+     26.72
+    ]
+   ],
+   "duration": 28.9,
+   "art": {
+    "image": "art/12-tea-and-flowers.jpg",
+    "thumb": "art/12-tea-and-flowers-t.jpg",
+    "focus": 0.6,
+    "text": [
+     0.52,
+     0.98
+    ],
+    "glow": [
+     80,
+     30,
+     16
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r27",
+   "number": 27,
+   "title": "The Way Around",
+   "theme": "The art of letting life unfold",
+   "section": "III",
+   "lines": [
+    "A stream meets a stone and flows around it.",
+    "It doesn't stop being a stream|because its path has changed.",
+    "We sometimes become so attached|to one particular way of reaching somewhere|that we overlook other possibilities.",
+    "There may be more than one way forward."
+   ],
+   "memo": "A different path is still a path.",
+   "timings": [
+    [
+     1.8,
+     4.82
+    ],
+    [
+     6.92,
+     10.82
+    ],
+    [
+     12.92,
+     21.51
+    ],
+    [
+     23.61,
+     25.69
+    ]
+   ],
+   "duration": 27.9,
+   "art": {
+    "image": "art/09-river-stones.jpg",
+    "thumb": "art/09-river-stones-t.jpg",
+    "focus": 0.3,
+    "text": [
+     0.5,
+     0.98
+    ],
+    "glow": [
+     80,
+     15,
+     14
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r28",
+   "number": 28,
+   "title": "An Unfinished Life",
+   "theme": "The art of letting life unfold",
+   "section": "III",
+   "lines": [
+    "We sometimes imagine a day|when everything will finally be in order.",
+    "The work will be done.|The decisions will be made.|All the loose ends will be tied.",
+    "But life seems to keep opening new chapters.",
+    "Perhaps being unfinished|is not something we need to overcome.",
+    "Perhaps it's simply part of being alive."
+   ],
+   "memo": "Life can be meaningful while it is still unfinished.",
+   "timings": [
+    [
+     1.8,
+     6.84
+    ],
+    [
+     8.94,
+     14.8
+    ],
+    [
+     16.9,
+     20.11
+    ],
+    [
+     22.21,
+     26.52
+    ],
+    [
+     28.62,
+     31.07
+    ]
+   ],
+   "duration": 33.3,
+   "art": {
+    "image": "art/torii-gate-lake.jpg",
+    "thumb": "art/torii-gate-lake-t.jpg",
+    "focus": 0.25,
+    "text": [
+     0.48,
+     0.97
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r29",
+   "number": 29,
+   "title": "A Different Kind of Rest",
+   "theme": "The art of letting life unfold",
+   "section": "III",
+   "lines": [
+    "Sometimes we sit down to rest,|but spend the entire time thinking|about what we should be doing.",
+    "Our bodies have stopped,|but the demand to be useful continues.",
+    "It's interesting how difficult doing nothing|can become when we've learned|to measure our days by what we achieve."
+   ],
+   "memo": "Rest doesn't need to earn its place.",
+   "timings": [
+    [
+     1.8,
+     8.43
+    ],
+    [
+     10.53,
+     15.1
+    ],
+    [
+     17.2,
+     25.04
+    ]
+   ],
+   "duration": 27.2,
+   "art": {
+    "image": "art/05-hillside-bench.jpg",
+    "thumb": "art/05-hillside-bench-t.jpg",
+    "focus": 0.7,
+    "text": [
+     0.03,
+     0.45
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r30",
+   "number": 30,
+   "title": "What Is in Your Hands",
+   "theme": "The art of letting life unfold",
+   "section": "III",
+   "lines": [
+    "Some things are ours to influence.",
+    "Other things belong to circumstances,|chance, or the decisions of other people.",
+    "Much of our energy can disappear|into wishing those things were different.",
+    "Recognizing the difference|doesn't mean we stop caring.",
+    "It means we can care|without carrying everything."
+   ],
+   "memo": "Care deeply, without trying to control everything.",
+   "timings": [
+    [
+     1.8,
+     3.87
+    ],
+    [
+     5.97,
+     12.34
+    ],
+    [
+     14.44,
+     19.25
+    ],
+    [
+     21.35,
+     25.07
+    ],
+    [
+     27.17,
+     30.48
+    ]
+   ],
+   "duration": 32.7,
+   "art": {
+    "image": "art/07-golden-ginkgo.jpg",
+    "thumb": "art/07-golden-ginkgo-t.jpg",
+    "focus": 0.3,
+    "text": [
+     0.42,
+     0.96
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r31",
+   "number": 31,
+   "title": "A Day Without a Score",
+   "theme": "The art of letting life unfold",
+   "section": "III",
+   "lines": [
+    "Imagine looking back on a day|without asking how productive it was.",
+    "Perhaps there was a good conversation,|a delicious meal, a moment of laughter.",
+    "Perhaps you helped someone|or noticed something beautiful.",
+    "None of these things need to appear|on a list of accomplishments|for the day to have mattered."
+   ],
+   "memo": "There are many ways for a day to be worthwhile.",
+   "timings": [
+    [
+     1.8,
+     6.56
+    ],
+    [
+     8.66,
+     14.34
+    ],
+    [
+     16.44,
+     20.18
+    ],
+    [
+     22.28,
+     28.33
+    ]
+   ],
+   "duration": 30.5,
+   "art": {
+    "image": "art/stone-lantern-sakura.jpg",
+    "thumb": "art/stone-lantern-sakura-t.jpg",
+    "focus": 0.7,
+    "text": [
+     0.34,
+     0.8
+    ],
+    "glow": [
+     82,
+     58,
+     6
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r32",
+   "number": 32,
+   "title": "When the Seasons Turn",
+   "theme": "The art of letting life unfold",
+   "section": "III",
+   "lines": [
+    "A tree looks different in every season.",
+    "There are months of flowering,|months of abundance|and months when its branches are bare.",
+    "We don't usually look at a winter tree|and think it has failed.",
+    "Perhaps our own changing seasons|deserve a little of that same understanding."
+   ],
+   "memo": "Not every season is a season of blooming.",
+   "timings": [
+    [
+     1.8,
+     4.23
+    ],
+    [
+     6.33,
+     11.92
+    ],
+    [
+     14.02,
+     17.92
+    ],
+    [
+     20.02,
+     25.43
+    ]
+   ],
+   "duration": 27.6,
+   "art": {
+    "image": "rip/r4.jpg",
+    "thumb": "rip/r4-t.jpg",
+    "focus": 0.3,
+    "text": [
+     0.55,
+     0.985
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r33",
+   "number": 33,
+   "title": "Room for Both",
+   "theme": "Being human, together",
+   "section": "IV",
+   "lines": [
+    "There are moments when we're happy|and sad at the same time.",
+    "A child growing older.|Leaving a place we love.|Remembering someone who is no longer here.",
+    "Perhaps these feelings|aren't contradicting each other.",
+    "Perhaps they are different expressions|of how deeply something matters to us."
+   ],
+   "memo": "Joy and sadness can belong to the same moment.",
+   "timings": [
+    [
+     1.8,
+     5.28
+    ],
+    [
+     7.38,
+     14.23
+    ],
+    [
+     16.33,
+     19.83
+    ],
+    [
+     21.93,
+     26.85
+    ]
+   ],
+   "duration": 29,
+   "art": {
+    "image": "art/15-ocean-sunset.jpg",
+    "thumb": "art/15-ocean-sunset-t.jpg",
+    "focus": 0.62,
+    "text": [
+     0.03,
+     0.5
+    ],
+    "glow": [
+     66,
+     33,
+     9
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r34",
+   "number": 34,
+   "title": "A Little Space to Be",
+   "theme": "Being human, together",
+   "section": "IV",
+   "lines": [
+    "When we care about someone,|it's natural to want them to be happy.",
+    "Sometimes, without noticing,|we begin to decide|what their happiness should look like.",
+    "But loving someone also means discovering|who they are,|rather than shaping them|into someone we understand."
+   ],
+   "memo": "Love leaves room for another person to be.",
+   "timings": [
+    [
+     1.8,
+     6.06
+    ],
+    [
+     8.16,
+     14.23
+    ],
+    [
+     16.33,
+     24.39
+    ]
+   ],
+   "duration": 26.6,
+   "art": {
+    "image": "art/03-songbird.jpg",
+    "thumb": "art/03-songbird-t.jpg",
+    "focus": 0.62,
+    "text": [
+     0.6,
+     0.98
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r35",
+   "number": 35,
+   "title": "The Gift of Attention",
+   "theme": "Being human, together",
+   "section": "IV",
+   "lines": [
+    "Think of a time|when someone really listened to you.",
+    "They weren't looking at their phone|or preparing their next answer.",
+    "For a little while, you had their attention.",
+    "It's such a simple thing,|yet it can make us feel remarkably understood.",
+    "Perhaps attention is one of the quietest|forms of kindness."
+   ],
+   "memo": "Being present is a way of caring.",
+   "timings": [
+    [
+     1.8,
+     5.2
+    ],
+    [
+     7.3,
+     11.29
+    ],
+    [
+     13.39,
+     16.1
+    ],
+    [
+     18.2,
+     23.11
+    ],
+    [
+     25.21,
+     29.63
+    ]
+   ],
+   "duration": 31.8,
+   "art": {
+    "image": "art/lantern-doorway-minimal.jpg",
+    "thumb": "art/lantern-doorway-minimal-t.jpg",
+    "focus": 0.28,
+    "text": [
+     0.52,
+     0.96
+    ],
+    "glow": [
+     35,
+     36,
+     8
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r36",
+   "number": 36,
+   "title": "Everyone Is Becoming",
+   "theme": "Being human, together",
+   "section": "IV",
+   "lines": [
+    "We meet people at particular moments|in their lives.",
+    "Sometimes on their best days,|sometimes on their worst.",
+    "And from those brief encounters,|we form lasting impressions.",
+    "But everyone has chapters we haven't read,|experiences we know nothing about,|and possibilities we haven't seen."
+   ],
+   "memo": "A person is more than the moment in which you meet them.",
+   "timings": [
+    [
+     1.8,
+     5.06
+    ],
+    [
+     7.16,
+     10.82
+    ],
+    [
+     12.92,
+     17.13
+    ],
+    [
+     19.23,
+     27.29
+    ]
+   ],
+   "duration": 29.5,
+   "art": {
+    "image": "rip/r6.jpg",
+    "thumb": "rip/r6-t.jpg",
+    "focus": 0.35,
+    "text": [
+     0.52,
+     0.98
+    ],
+    "glow": [
+     19,
+     27,
+     16
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r37",
+   "number": 37,
+   "title": "A Place Within",
+   "theme": "Being human, together",
+   "section": "IV",
+   "lines": [
+    "Being alone can feel very different|from feeling lonely.",
+    "Sometimes solitude gives us the space|to hear our own thoughts,|rediscover our interests|and notice how we actually feel.",
+    "There is a kind of companionship|we can develop with ourselves.",
+    "And it can change the way we meet the world."
+   ],
+   "memo": "There is something worth discovering in your own company.",
+   "timings": [
+    [
+     1.8,
+     5.55
+    ],
+    [
+     7.65,
+     16.68
+    ],
+    [
+     18.78,
+     23.06
+    ],
+    [
+     25.16,
+     27.67
+    ]
+   ],
+   "duration": 29.9,
+   "art": {
+    "image": "rip/r8.jpg",
+    "thumb": "rip/r8-t.jpg",
+    "focus": 0.5,
+    "text": [
+     0.3,
+     0.74
+    ],
+    "glow": [
+     74.1,
+     57.6,
+     7
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r38",
+   "number": 38,
+   "title": "Letting Someone Change",
+   "theme": "Being human, together",
+   "section": "IV",
+   "lines": [
+    "Sometimes we keep remembering a person|as they used to be.",
+    "The mistakes they made,|the things they said,|the person we first knew.",
+    "But we are all changing,|often in ways|that aren't immediately visible.",
+    "We can remember what happened|without assuming|that nothing new is possible."
+   ],
+   "memo": "Leave room for people to surprise you.",
+   "timings": [
+    [
+     1.8,
+     6.26
+    ],
+    [
+     8.36,
+     13.39
+    ],
+    [
+     15.49,
+     20.15
+    ],
+    [
+     22.25,
+     27.5
+    ]
+   ],
+   "duration": 29.7,
+   "art": {
+    "image": "rip/r12.jpg",
+    "thumb": "rip/r12-t.jpg",
+    "focus": 0.4,
+    "text": [
+     0.36,
+     0.96
+    ],
+    "glow": [
+     79.5,
+     26,
+     12
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r39",
+   "number": 39,
+   "title": "The Invisible Hands",
+   "theme": "Being human, together",
+   "section": "IV",
+   "lines": [
+    "Consider a simple meal.",
+    "Someone grew the food.|Someone carried it. Someone prepared it.",
+    "There was soil, sunlight, rain|and the work of people we may never meet.",
+    "An ordinary moment can contain|an extraordinary number of connections.",
+    "We're supported by far more of the world|than we usually notice."
+   ],
+   "memo": "No ordinary moment exists entirely on its own.",
+   "timings": [
+    [
+     1.8,
+     3.33
+    ],
+    [
+     5.43,
+     9.62
+    ],
+    [
+     11.72,
+     16.74
+    ],
+    [
+     18.84,
+     23.93
+    ],
+    [
+     26.03,
+     30.47
+    ]
+   ],
+   "duration": 32.7,
+   "art": {
+    "image": "rip/r9.jpg",
+    "thumb": "rip/r9-t.jpg",
+    "focus": 0.3,
+    "text": [
+     0.42,
+     0.98
+    ],
+    "glow": [
+     73.5,
+     34,
+     12
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r40",
+   "number": 40,
+   "title": "When Happiness Visits",
+   "theme": "Being human, together",
+   "section": "IV",
+   "lines": [
+    "Sometimes a little happiness appears|in the middle of a difficult time.",
+    "A joke, a warm cup of tea,|a moment of sunlight.",
+    "We might feel that we shouldn't enjoy it|while something else is wrong.",
+    "But a difficult life chapter|can still contain beautiful moments.",
+    "One doesn't have to cancel the other."
+   ],
+   "memo": "Even difficult days can hold moments of joy.",
+   "timings": [
+    [
+     1.8,
+     6.78
+    ],
+    [
+     8.88,
+     12.59
+    ],
+    [
+     14.69,
+     18.81
+    ],
+    [
+     20.91,
+     25.62
+    ],
+    [
+     27.72,
+     29.93
+    ]
+   ],
+   "duration": 32.1,
+   "art": {
+    "image": "rip/r7.jpg",
+    "thumb": "rip/r7-t.jpg",
+    "focus": 0.74,
+    "text": [
+     0.02,
+     0.345
+    ],
+    "glow": [
+     83.3,
+     47.5,
+     9
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r41",
+   "number": 41,
+   "title": "A Kindness Without Witnesses",
+   "theme": "Being human, together",
+   "section": "IV",
+   "lines": [
+    "Someone holds a door open.",
+    "Someone moves a little closer|to make room for another person.",
+    "Someone takes a moment to help a stranger.",
+    "Most of these things will never be remembered|as important events.",
+    "Yet so much of the warmth we experience|in the world is made of these small,|almost invisible gestures."
+   ],
+   "memo": "Small kindnesses quietly shape the world.",
+   "timings": [
+    [
+     1.8,
+     3.59
+    ],
+    [
+     5.69,
+     9.82
+    ],
+    [
+     11.92,
+     14.63
+    ],
+    [
+     16.73,
+     21.49
+    ],
+    [
+     23.59,
+     31.65
+    ]
+   ],
+   "duration": 33.9,
+   "art": {
+    "image": "art/17-country-path.jpg",
+    "thumb": "art/17-country-path-t.jpg",
+    "focus": 0.55,
+    "text": [
+     0.03,
+     0.5
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r42",
+   "number": 42,
+   "title": "Being Human",
+   "theme": "Being human, together",
+   "section": "IV",
+   "lines": [
+    "We can understand something deeply|and still forget it the following morning.",
+    "We can know that life is precious|and still become impatient in traffic.",
+    "Perhaps wisdom isn't a state we arrive at once|and remain in forever.",
+    "Perhaps it's something we keep rediscovering|in the middle of being human."
+   ],
+   "memo": "Understanding life and learning to live it take time.",
+   "timings": [
+    [
+     1.8,
+     6.85
+    ],
+    [
+     8.95,
+     14.09
+    ],
+    [
+     16.19,
+     21.2
+    ],
+    [
+     23.3,
+     28.05
+    ]
+   ],
+   "duration": 30.3,
+   "art": {
+    "image": "rip/r3.jpg",
+    "thumb": "rip/r3-t.jpg",
+    "focus": 0.66,
+    "text": [
+     0.18,
+     0.64
+    ],
+    "glow": [
+     58.6,
+     49,
+     6
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r43",
+   "number": 43,
+   "title": "A World Within a Leaf",
+   "theme": "The wonder of being alive",
+   "section": "V",
+   "lines": [
+    "A leaf seems like such an ordinary thing.",
+    "Yet it grows from soil,|reaches toward sunlight|and quietly participates|in the life around it.",
+    "There is an entire process unfolding|in something we might walk past|a thousand times.",
+    "The world becomes remarkably interesting|when we look a little closer."
+   ],
+   "memo": "There is more to ordinary things than we usually see.",
+   "timings": [
+    [
+     1.8,
+     4.8
+    ],
+    [
+     6.9,
+     13.79
+    ],
+    [
+     15.89,
+     22.3
+    ],
+    [
+     24.4,
+     29.09
+    ]
+   ],
+   "duration": 31.3,
+   "art": {
+    "image": "rip/r10.jpg",
+    "thumb": "rip/r10-t.jpg",
+    "focus": 0.45,
+    "text": [
+     0.52,
+     0.98
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r44",
+   "number": 44,
+   "title": "An Impossible Ordinary Day",
+   "theme": "The wonder of being alive",
+   "section": "V",
+   "lines": [
+    "We wake up in the morning,|make breakfast and go about our lives.",
+    "And somewhere beneath all these familiar activities,|a heart is beating, a planet is turning,|and light from a distant star|is reaching our skin.",
+    "Being alive is such an extraordinary thing|to have grown accustomed to."
+   ],
+   "memo": "How extraordinary it is to be here at all.",
+   "timings": [
+    [
+     1.8,
+     5.96
+    ],
+    [
+     8.06,
+     18.85
+    ],
+    [
+     20.95,
+     26.04
+    ]
+   ],
+   "duration": 28.2,
+   "art": {
+    "image": "art/01-morning-window.jpg",
+    "thumb": "art/01-morning-window-t.jpg",
+    "focus": 0.62,
+    "text": [
+     0.2,
+     0.62
+    ],
+    "glow": [
+     55,
+     35,
+     16
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r45",
+   "number": 45,
+   "title": "Before the Words",
+   "theme": "The wonder of being alive",
+   "section": "V",
+   "lines": [
+    "There is a difference between knowing the word rain|and feeling rain on your skin.",
+    "Between knowing what a rose is|and actually smelling one.",
+    "Words are wonderful things,|but they can only take us so far.",
+    "Some things can only be understood|through the experience of being here."
+   ],
+   "memo": "Life is more than our descriptions of it.",
+   "timings": [
+    [
+     1.8,
+     6.77
+    ],
+    [
+     8.87,
+     12.9
+    ],
+    [
+     15,
+     19.5
+    ],
+    [
+     21.6,
+     26.26
+    ]
+   ],
+   "duration": 28.5,
+   "art": {
+    "image": "rip/r2.jpg",
+    "thumb": "rip/r2-t.jpg",
+    "focus": 0.3,
+    "text": [
+     0.48,
+     0.98
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r46",
+   "number": 46,
+   "title": "The Things That Don't Ask",
+   "theme": "The wonder of being alive",
+   "section": "V",
+   "lines": [
+    "The morning light doesn't ask us|to notice it.",
+    "A bird doesn't wait for us to listen|before it begins to sing.",
+    "The world is full of little beautiful things|that make no demands on our attention.",
+    "And perhaps that's why they're|so easy to miss."
+   ],
+   "memo": "Not everything worth noticing asks for your attention.",
+   "timings": [
+    [
+     1.8,
+     4.83
+    ],
+    [
+     6.93,
+     11.06
+    ],
+    [
+     13.16,
+     18.75
+    ],
+    [
+     20.85,
+     23.78
+    ]
+   ],
+   "duration": 26,
+   "art": {
+    "image": "art/14-little-bird.jpg",
+    "thumb": "art/14-little-bird-t.jpg",
+    "focus": 0.45,
+    "text": [
+     0.55,
+     0.98
+    ],
+    "glow": null,
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r47",
+   "number": 47,
+   "title": "The River Is Never Still",
+   "theme": "The wonder of being alive",
+   "section": "V",
+   "lines": [
+    "We return to a favorite place|and find that something has changed.",
+    "Perhaps the trees have grown,|a building has disappeared,|or the light feels different.",
+    "But we have changed, too.",
+    "Every encounter|with the world is a little new,|even when it feels like a return."
+   ],
+   "memo": "There is no exact return to yesterday.",
+   "timings": [
+    [
+     1.8,
+     6.31
+    ],
+    [
+     8.41,
+     14.39
+    ],
+    [
+     16.49,
+     18.08
+    ],
+    [
+     20.18,
+     26.07
+    ]
+   ],
+   "duration": 28.3,
+   "art": {
+    "image": "art/09-river-stones.jpg",
+    "thumb": "art/09-river-stones-t.jpg",
+    "focus": 0.3,
+    "text": [
+     0.5,
+     0.98
+    ],
+    "glow": [
+     80,
+     15,
+     14
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r48",
+   "number": 48,
+   "title": "A Little Smaller, a Little Larger",
+   "theme": "The wonder of being alive",
+   "section": "V",
+   "lines": [
+    "Looking at the night sky,|we can feel very small.",
+    "And yet, the matter that makes up our bodies|has its own ancient cosmic history.",
+    "We are not simply spectators looking out|at the universe.",
+    "In a very real sense,|we are a small part of the universe|experiencing itself."
+   ],
+   "memo": "You are part of something unimaginably vast.",
+   "timings": [
+    [
+     1.8,
+     5.16
+    ],
+    [
+     7.26,
+     13.09
+    ],
+    [
+     15.19,
+     18.76
+    ],
+    [
+     20.86,
+     26.54
+    ]
+   ],
+   "duration": 28.7,
+   "art": {
+    "image": "art/08-moonlit-mountains.jpg",
+    "thumb": "art/08-moonlit-mountains-t.jpg",
+    "focus": 0.5,
+    "text": [
+     0.12,
+     0.62
+    ],
+    "glow": [
+     78,
+     17,
+     9
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r49",
+   "number": 49,
+   "title": "Just This Once",
+   "theme": "The wonder of being alive",
+   "section": "V",
+   "lines": [
+    "We don't always know|which moments we'll remember.",
+    "A walk with someone we love.|An afternoon at home.|An ordinary conversation.",
+    "At the time,|they might seem like any other day.",
+    "Only much later do we realize how precious|some of those unremarkable moments were."
+   ],
+   "memo": "Today will never happen in quite this way again.",
+   "timings": [
+    [
+     1.8,
+     4.76
+    ],
+    [
+     6.86,
+     13.01
+    ],
+    [
+     15.11,
+     18.11
+    ],
+    [
+     20.21,
+     26.69
+    ]
+   ],
+   "duration": 28.9,
+   "art": {
+    "image": "art/12-tea-and-flowers.jpg",
+    "thumb": "art/12-tea-and-flowers-t.jpg",
+    "focus": 0.6,
+    "text": [
+     0.52,
+     0.98
+    ],
+    "glow": [
+     80,
+     30,
+     16
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  },
+  {
+   "id": "r50",
+   "number": 50,
+   "title": "Awake",
+   "theme": "The wonder of being alive",
+   "section": "V",
+   "lines": [
+    "Perhaps waking up isn't|about discovering some great secret.",
+    "Perhaps it's noticing the life|we've been living all along.",
+    "The people beside us, the changing sky,|the thoughts passing through our minds,|the simple feeling of being here.",
+    "Nothing extraordinary needs to happen.",
+    "Something extraordinary is already happening."
+   ],
+   "memo": "Being alive is already extraordinary.",
+   "timings": [
+    [
+     1.8,
+     5.88
+    ],
+    [
+     7.98,
+     11.84
+    ],
+    [
+     13.94,
+     22.23
+    ],
+    [
+     24.33,
+     26.94
+    ],
+    [
+     29.04,
+     32.02
+    ]
+   ],
+   "duration": 34.2,
+   "art": {
+    "image": "art/02-light-through-clouds.jpg",
+    "thumb": "art/02-light-through-clouds-t.jpg",
+    "focus": 0.45,
+    "text": [
+     0.52,
+     0.98
+    ],
+    "glow": [
+     45,
+     58,
+     16
+    ],
+    "lantern": null,
+    "steam": false
+   },
+   "autumnArt": null
+  }
+ ]
+}
