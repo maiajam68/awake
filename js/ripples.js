@@ -17,7 +17,7 @@ const LS='awake-ripples-v1', LP='awake-prefs-v1';
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const S=Object.assign({kept:{},notes:{},pool:[],pin:null,cycle:{order:[],i:0,day:''},sent:[]},rd(LS)||{});if(!Array.isArray(S.sent))S.sent=[];
-const P=Object.assign({vv:90,sound:true,music:'pad',mv:50,nv:60,season:'auto',font:'literata'},rd(LP)||{});if(!{off:1,pad:1,morning:1,evening:1}[P.music])P.music='pad';if((P.pv||0)<2){P.music='pad';P.pv=2;try{localStorage.setItem(LP,JSON.stringify(P))}catch(e){}}P.voice='bella';P.font='literata';P.music='pad';if((P.pv||0)<3){P.font='literata';P.pv=3;try{localStorage.setItem(LP,JSON.stringify(P))}catch(e){}}
+const P=Object.assign({vv:90,sound:true,music:'pad',mv:50,season:'auto',font:'literata'},rd(LP)||{});if(!{off:1,pad:1,morning:1,evening:1}[P.music])P.music='pad';if((P.pv||0)<2){P.music='pad';P.pv=2;try{localStorage.setItem(LP,JSON.stringify(P))}catch(e){}}P.voice='bella';P.font='literata';P.music='pad';if((P.pv||0)<3){P.font='literata';P.pv=3;try{localStorage.setItem(LP,JSON.stringify(P))}catch(e){}}
 let DB=null, base='', stTimer=0;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let dirty=false;
@@ -105,7 +105,6 @@ function initAudio(){
   amb=AC.createGain(); amb.gain.value=0; amb.connect(AC.destination);
   applyLevels();
   if(P.music!=='off')setMusic(P.music);
-  setNature(natFor(CUR.id));
 }
 function plip(v=1){if(!AC||!P.sound||!amb||AC.state!=='running'||document.hidden)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),f=R(620,1100);o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.9,t+.08);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.03*v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.2)}
 const nar=$('#nar');
@@ -115,12 +114,9 @@ function applyLevels(){
   nar.volume=P.sound?P.vv/100:0; nar.muted=!P.sound;
   if(!AC)return;
   const mL=P.sound&&P.music!=='off'?(P.mv/100)*.55*(nar.paused?1:.62):0;
-  const nL=P.sound&&!app.classList.contains('sp-garden')?(P.nv/100)*.9*(nar.paused?1:.7):0;
   if(mGain)rampTo(mGain.gain,mL,.7);
-  if(nGain)rampTo(nGain.gain,nL,.9);
-  // At zero a layer really stops (a fading gain can leave it faintly audible on iOS); it starts again when raised.
+  // At zero the music really stops (a fading gain can leave it faintly audible on iOS); it starts again when raised.
   if(mL<=0){if(mSrc){fadeStop(mSrc);mSrc=null}}else if(!mSrc&&!mLoading)setMusic(P.music);
-  if(nL<=0){if(nSrc){fadeStop(nSrc);nSrc=null}nKind=''}else if(!nSrc&&!nKind)setNature(natFor(CUR.id));
   
 }
 
@@ -200,7 +196,7 @@ applySeason();
 const thumbOf=r=>r.id==='r1'?(artKey==='autumn'||document.documentElement.dataset.season==='autumn'?'img/rip/r1a-t.jpg':'img/rip/r1-t.jpg'):((ART[r.id]&&ART[r.id].thumb)||'img/rip/'+r.id+'-t.jpg');
 const durOf=r=>Math.round(((TIM[r.id]||{})[P.voice]||(TIM[r.id]||{}).bella||{d:35}).d);
 function setRipple(id){const r=ripBy(id);
-  if(r!==CUR){pauseNar();CUR=r;try{setNature(natFor(r.id))}catch(e){}PH=r.lines;LINES=PH.map(x=>x.replace(/\|/g,' '));MEMO=r.memo;TITLE=r.title;capIdx=-2;artKey='';try{nar.removeAttribute('src');nar.load()}catch(e){}}
+  if(r!==CUR){pauseNar();CUR=r;PH=r.lines;LINES=PH.map(x=>x.replace(/\|/g,' '));MEMO=r.memo;TITLE=r.title;capIdx=-2;artKey='';try{nar.removeAttribute('src');nar.load()}catch(e){}}
   $('#thought').textContent=MEMO;$('#lines').innerHTML=PH.map(l=>`<p>${phr(l)}</p>`).join('');
   setSrc();applySeason();renderToday();renderSettle();setTimeout(()=>{try{refitText()}catch(e){}},60)}
 function renderToday(){const tr=todayRip(),isT=CUR.id===tr.id,d=new Date();
@@ -401,36 +397,8 @@ async function setMusic(id){
 }
 
 
-/* ---------- nature sounds: one quiet soundscape per painting (loops made in-house, see ROADMAP) ---------- */
-const NAT_BY_IMG={'r2':'lake','r3':'breeze','r4':'birds','r5':'breeze','r6':'lake','r7':'rain','r8':'lake','r9':'birds','r10':'lake','r11':'breeze','r12':'breeze',
-  '01-morning-window':'birds','02-light-through-clouds':'breeze','03-songbird':'birds','04-misty-lake':'lake','05-hillside-bench':'birds','06-dandelion-seeds':'breeze',
-  '07-golden-ginkgo':'breeze','08-moonlit-mountains':'night','09-river-stones':'stream','10-quiet-rowboat':'lake','11-rays-of-light':'breeze','12-tea-and-flowers':'birds',
-  '13-misty-forest':'breeze','14-little-bird':'birds','15-ocean-sunset':'ocean','16-water-lily':'lake','17-country-path':'birds','18-crescent-moon':'night',
-  'lantern-doorway-minimal':'birds','stone-lantern-sakura':'birds','torii-gate-lake':'lake'};
-function natFor(rid){if(rid==='r1')return 'birds';const im=(ART[rid]&&ART[rid].img)||'';const k=im.split('/').pop().replace(/\.jpg$/,'');return NAT_BY_IMG[k]||'breeze'}
-const nBuf={};let nSrc=null,nGain=null,nKind='',nOld=[];
-const NAT_PAD=.25,NAT_LEN=40;            // each file: 0.25 s lead-in, a seamless 40 s loop, 0.25 s tail
-async function setNature(kind){
-  if(!AC||kind===nKind)return;
-  if(!P.sound||P.nv<=0||app.classList.contains('sp-garden')){if(nSrc){fadeStop(nSrc);nSrc=null}nKind='';return}
-  nKind=kind;
-  if(!nGain){nGain=AC.createGain();nGain.gain.value=0;nGain.connect(AC.destination)}
-  // one soundscape at a time: cut any earlier fade short, fade the current one out, then the new one comes in
-  const now=AC.currentTime,old=nSrc;nSrc=null;
-  nOld.forEach(x=>{try{x._g.gain.cancelScheduledValues(now);x._g.gain.setValueAtTime(x._g.gain.value,now);x._g.gain.linearRampToValueAtTime(0,now+.06);x.stop(now+.1)}catch(e){}});nOld=[];
-  if(old){try{const g=old._g.gain;g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);g.linearRampToValueAtTime(0,now+.7);old.stop(now+.75);nOld.push(old);old.onended=()=>{nOld=nOld.filter(x=>x!==old)}}catch(e){}}
-  applyLevels();
-  try{if(!nBuf[kind]){const r=await fetch('audio/nature-'+kind+'.mp3');const b=await AC.decodeAudioData(await r.arrayBuffer());
-    for(const k in nBuf)if(k!==kind&&k!==(old&&old._k))delete nBuf[k];nBuf[kind]=b}}catch(e){return}
-  if(nKind!==kind||nSrc)return;
-  const src=AC.createBufferSource(),g=AC.createGain(),b=nBuf[kind];src.buffer=b;src.loop=true;
-  const lead=Math.max(0,Math.min(NAT_PAD,(b.duration-NAT_LEN)/2));src.loopStart=lead;src.loopEnd=lead+Math.min(NAT_LEN,b.duration-2*lead);
-  const t0=AC.currentTime,wait=nOld.length?.7:0;g.gain.value=0;g.gain.setValueAtTime(0,t0+wait);g.gain.linearRampToValueAtTime(1,t0+wait+1.6);src.connect(g).connect(nGain);src._g=g;src._k=kind;src.start(0,lead+Math.random()*20);nSrc=src;applyLevels();
-}
-new MutationObserver(()=>applyLevels()).observe(app,{attributes:true,attributeFilter:['class']});
 const VOL_OK=(()=>{try{const a=document.createElement('audio');a.volume=.5;return Math.abs(a.volume-.5)<.01}catch(e){return false}})();
 if(!VOL_OK){const v=$('#vVol');if(v){v.previousElementSibling.hidden=true;v.hidden=true;const h=document.createElement('p');h.className='hint';h.textContent='The voice follows your device’s volume.';v.parentElement.after(h)}}
-window.AWNAT=()=>({kind:nKind,playing:!!nSrc,gain:nGain?+nGain.gain.value.toFixed(3):0,loop:nSrc?[+nSrc.loopStart.toFixed(3),+nSrc.loopEnd.toFixed(3),+nSrc.buffer.duration.toFixed(3)]:null});
 
 /* ---------- screens ---------- */
 let cur='sToday';
@@ -596,9 +564,9 @@ $('#collBody').addEventListener('change',e=>{const id=e.target.dataset.pool;if(!
 document.addEventListener('transitionend',e=>{if(e.target.id==='shColl'&&!e.target.classList.contains('on'))openColl=false});
 
 /* sound sheet */
-$('#bSound').onclick=()=>{initAudio();renderMusicSeg();$$('#voiceSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===P.voice));$('#sOn').checked=P.sound;$('#vVol').value=P.vv;$('#mVol').value=P.mv;$('#nVol').value=P.nv;['vVol','mVol','nVol'].forEach(k=>$('#'+k).style.setProperty('--p',$('#'+k).value+'%'));sheet('shSound')};
+$('#bSound').onclick=()=>{initAudio();renderMusicSeg();$$('#voiceSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===P.voice));$('#sOn').checked=P.sound;$('#vVol').value=P.vv;$('#mVol').value=P.mv;['vVol','mVol'].forEach(k=>$('#'+k).style.setProperty('--p',$('#'+k).value+'%'));sheet('shSound')};
 $('#sOn').onchange=e=>{P.sound=e.target.checked;savePrefs();applyLevels()};
-['vVol','mVol','nVol'].forEach(k=>$('#'+k).addEventListener('input',e=>{P[{vVol:'vv',mVol:'mv',nVol:'nv'}[k]]=+e.target.value;e.target.style.setProperty('--p',e.target.value+'%');savePrefs();applyLevels()}));
+['vVol','mVol'].forEach(k=>$('#'+k).addEventListener('input',e=>{P[{vVol:'vv',mVol:'mv'}[k]]=+e.target.value;e.target.style.setProperty('--p',e.target.value+'%');savePrefs();applyLevels()}));
 
 /* tap anywhere on the paper to send a ripple */
 $('#ui').addEventListener('pointerdown',e=>{
