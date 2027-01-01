@@ -109,10 +109,18 @@ function initAudio(){
 }
 function plip(v=1){if(!AC||!P.sound||!amb||AC.state!=='running'||document.hidden)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),f=R(620,1100);o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.9,t+.08);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.03*v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.2)}
 const nar=$('#nar');
+function rampTo(p,v,tc){const t=AC.currentTime;try{p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);p.setTargetAtTime(v,t,tc)}catch(e){p.value=v}}
+function fadeStop(s){const t=AC.currentTime;try{const g=s._g.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.3);s.stop(t+.35)}catch(e){try{s.stop()}catch(x){}}}
 function applyLevels(){
   nar.volume=P.sound?P.vv/100:0; nar.muted=!P.sound;
-  if(mGain&&AC)mGain.gain.setTargetAtTime(P.sound&&P.music!=='off'?(P.mv/100)*.55*(nar.paused?1:.62):0,AC.currentTime,.7);
-  if(nGain&&AC)nGain.gain.setTargetAtTime(P.sound&&!app.classList.contains('sp-garden')?(P.nv/100)*.9*(nar.paused?1:.7):0,AC.currentTime,.9);
+  if(!AC)return;
+  const mL=P.sound&&P.music!=='off'?(P.mv/100)*.55*(nar.paused?1:.62):0;
+  const nL=P.sound&&!app.classList.contains('sp-garden')?(P.nv/100)*.9*(nar.paused?1:.7):0;
+  if(mGain)rampTo(mGain.gain,mL,.7);
+  if(nGain)rampTo(nGain.gain,nL,.9);
+  // At zero a layer really stops (a fading gain can leave it faintly audible on iOS); it starts again when raised.
+  if(mL<=0){if(mSrc){fadeStop(mSrc);mSrc=null}}else if(!mSrc&&!mLoading)setMusic(P.music);
+  if(nL<=0){if(nSrc){fadeStop(nSrc);nSrc=null}nKind=''}else if(!nSrc&&!nKind)setNature(natFor(CUR.id));
   
 }
 
@@ -378,15 +386,17 @@ function applyFont(){if(!FONTS[P.font])P.font='literata';document.documentElemen
 applyFont();
 
 /* ---------- music ---------- */
-const mBuf={}; let mSrc=null, mGain=null;
+const mBuf={}; let mSrc=null, mGain=null, mLoading=false;
 function renderMusicSeg(){$$('#musicSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===P.music))}
 async function setMusic(id){
   P.music=id; savePrefs(); renderMusicSeg(); if(!AC)return;
   if(!mGain){mGain=AC.createGain();mGain.gain.value=0;mGain.connect(AC.destination)}
   const old=mSrc; mSrc=null; if(old){old._g.gain.setTargetAtTime(0,AC.currentTime,.6);setTimeout(()=>{try{old.stop()}catch(e){}},3000)}
-  applyLevels(); if(id==='off')return;
-  try{if(!mBuf[id]){const r=await fetch('audio/music-'+id+'.mp3');mBuf[id]=await AC.decodeAudioData(await r.arrayBuffer())}}catch(e){toast('Music could not load');return}
-  if(P.music!==id||mSrc)return;
+  if(id==='off'||!P.sound||P.mv<=0){applyLevels();return}
+  mLoading=true;applyLevels();
+  try{if(!mBuf[id]){const r=await fetch('audio/music-'+id+'.mp3');mBuf[id]=await AC.decodeAudioData(await r.arrayBuffer())}}catch(e){mLoading=false;toast('Music could not load');return}
+  mLoading=false;
+  if(P.music!==id||mSrc||!P.sound||P.mv<=0)return;
   const src=AC.createBufferSource(),g=AC.createGain();src.buffer=mBuf[id];src.loop=true;g.gain.value=0;src.connect(g).connect(mGain);src._g=g;src.start();g.gain.setTargetAtTime(1,AC.currentTime,.9);mSrc=src;applyLevels();
 }
 
@@ -401,7 +411,9 @@ function natFor(rid){if(rid==='r1')return 'birds';const im=(ART[rid]&&ART[rid].i
 const nBuf={};let nSrc=null,nGain=null,nKind='',nOld=[];
 const NAT_PAD=.25,NAT_LEN=40;            // each file: 0.25 s lead-in, a seamless 40 s loop, 0.25 s tail
 async function setNature(kind){
-  if(!AC||kind===nKind)return;nKind=kind;
+  if(!AC||kind===nKind)return;
+  if(!P.sound||P.nv<=0||app.classList.contains('sp-garden')){if(nSrc){fadeStop(nSrc);nSrc=null}nKind='';return}
+  nKind=kind;
   if(!nGain){nGain=AC.createGain();nGain.gain.value=0;nGain.connect(AC.destination)}
   // one soundscape at a time: cut any earlier fade short, fade the current one out, then the new one comes in
   const now=AC.currentTime,old=nSrc;nSrc=null;
@@ -416,6 +428,8 @@ async function setNature(kind){
   const t0=AC.currentTime,wait=nOld.length?.7:0;g.gain.value=0;g.gain.setValueAtTime(0,t0+wait);g.gain.linearRampToValueAtTime(1,t0+wait+1.6);src.connect(g).connect(nGain);src._g=g;src._k=kind;src.start(0,lead+Math.random()*20);nSrc=src;applyLevels();
 }
 new MutationObserver(()=>applyLevels()).observe(app,{attributes:true,attributeFilter:['class']});
+const VOL_OK=(()=>{try{const a=document.createElement('audio');a.volume=.5;return Math.abs(a.volume-.5)<.01}catch(e){return false}})();
+if(!VOL_OK){const v=$('#vVol');if(v){v.previousElementSibling.hidden=true;v.hidden=true;const h=document.createElement('p');h.className='hint';h.textContent='The voice follows your device’s volume.';v.parentElement.after(h)}}
 window.AWNAT=()=>({kind:nKind,playing:!!nSrc,gain:nGain?+nGain.gain.value.toFixed(3):0,loop:nSrc?[+nSrc.loopStart.toFixed(3),+nSrc.loopEnd.toFixed(3),+nSrc.buffer.duration.toFixed(3)]:null});
 
 /* ---------- screens ---------- */

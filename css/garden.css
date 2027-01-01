@@ -126,3 +126,4 @@ button.brand{cursor:pointer;border:0;color:inherit}
 .nrow .chk{flex:1}
 .nrow .tin{width:auto;min-width:120px}
 .nrow .tin.off{opacity:.5}
+.vol [hidden]{display:none!important}
