@@ -4,18 +4,7 @@
 const {$,$$,esc}=AW, app=$('#app');
 const KEY='awake-garden-v1';
 let G=[];try{G=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){G=[]}
-/* Change tracking for backup and sync: each entry gets mt (last changed) when it differs from what was last saved,
-   and removed entries leave a small tombstone {id: time}, so a merge never brings back something you deleted. */
-const DKEY='awake-garden-del',PVKEY='awake-photo-v';
-let DEL={};try{DEL=JSON.parse(localStorage.getItem(DKEY)||'{}')||{}}catch(e){DEL={}}
-let PV={};try{PV=JSON.parse(localStorage.getItem(PVKEY)||'{}')||{}}catch(e){PV={}}
-const sig=m=>{const {mt,...r}=m;return JSON.stringify(r)};
-let snap=new Map(G.map(m=>[m.id,sig(m)]));
-function stamp(){const now=Date.now(),ids=new Set();
-  for(const m of G){ids.add(m.id);const k=sig(m);if(snap.get(m.id)!==k){m.mt=now;snap.set(m.id,k)}if(DEL[m.id])delete DEL[m.id]}
-  for(const id of [...snap.keys()])if(!ids.has(id)){snap.delete(id);DEL[id]=now}}
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(G));localStorage.setItem(DKEY,JSON.stringify(DEL));localStorage.setItem(PVKEY,JSON.stringify(PV))}catch(e){AW.toast('Couldn’t save on this device')}};
-const save=()=>{stamp();persist();try{AW.syncPool(false)}catch(e){}try{window.AWSYNC&&AWSYNC.changed()}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){AW.toast('Couldn’t save on this device')}try{AW.syncPool(false)}catch(e){}};
 const uid=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 /* ---------- one-time move: Collection, notes and My thoughts all become Garden entries ---------- */
@@ -122,7 +111,7 @@ $('#gFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.targe
 $('#gInPh').onclick=()=>{pend=null;$('#gInPh').hidden=true;grow()};
 $('#gForm').onsubmit=async e=>{e.preventDefault();const t=inp.value.trim();if(!t&&!pend)return;
   const m={id:uid(),at:Date.now(),kind:'moment',text:t};
-  if(pend){try{await putPhoto(m.id,pend);m.photo=true;m.pv=Date.now();PV[m.id]=m.pv}catch(err){AW.toast('Photo couldn’t be saved on this device')}}
+  if(pend){try{await putPhoto(m.id,pend);m.photo=true}catch(err){AW.toast('Photo couldn’t be saved on this device')}}
   G.push(m);save();inp.value='';pend=null;$('#gInPh').hidden=true;grow();render();inp.blur();AW.toast('Added to your garden')};
 
 /* tap to edit in place (photos open the larger view) */
@@ -175,7 +164,7 @@ $('#mSave').onclick=async()=>{
   const text=$('#mText').value.trim(),preset=openSheet.preset;let m=sheetFor,isNew=false;
   if(!m){if(!preset)return;m={id:uid(),at:Date.now(),kind:preset.kind,rid:preset.rid,text:''};G.push(m);isNew=true}
   m.text=text;
-  if(pendingPhoto){try{await putPhoto(m.id,pendingPhoto);m.photo=true;m.pv=Date.now();PV[m.id]=m.pv;thumbs.delete(m.id)}catch(e){AW.toast('Photo couldn’t be saved on this device')}}
+  if(pendingPhoto){try{await putPhoto(m.id,pendingPhoto);m.photo=true;thumbs.delete(m.id)}catch(e){AW.toast('Photo couldn’t be saved on this device')}}
   else if(pendingPhoto===null&&m.photo){await delPhoto(m.id);m.photo=false;thumbs.delete(m.id)}
   if(m.kind==='moment'&&!m.text&&!m.photo){remove(m.id);AW.closeSheet();return}
   save();AW.closeSheet();if(space==='garden')render();try{AW.renderSettle()}catch(e){}
@@ -198,17 +187,6 @@ window.AWG={
   daily(){const m=resurfaced()||(G.length?G.slice().sort((a,b)=>b.at-a.at)[0]:null);return m?{text:mainText(m)}:null}
 };
 window.AWGS={setSpace,space:()=>space};
-/* for backup and sync (js/sync.js): read the Garden, and replace it with a merged copy without re-stamping */
-window.AWGSTORE={
-  state:()=>({g:JSON.parse(JSON.stringify(G)),del:{...DEL}}),
-  pv:()=>({...PV}),
-  apply(g,del){const gone=G.filter(m=>m.photo&&!g.find(x=>x.id===m.id&&x.photo));G=g;DEL=del;snap=new Map(G.map(m=>[m.id,sig(m)]));persist();
-    gone.forEach(m=>{delPhoto(m.id);delete PV[m.id];thumbs.delete(m.id)});persist();
-    try{AW.syncPool(false)}catch(e){}if(space==='garden'&&!editingId)render();try{AW.renderSettle();AW.renderChip()}catch(e){}},
-  getPhoto,async putPhoto(id,blob,pv){await putPhoto(id,blob);PV[id]=pv;thumbs.delete(id);persist()},
-  hasPhoto:async id=>!!(await getPhoto(id).catch(()=>null)),
-  refresh(){if(space==='garden'&&!editingId)render()}
-};
 
 if(location.hash==='#garden')setSpace('garden');
 try{AW.renderChip();AW.renderSettle()}catch(e){}

@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F1E9">
 <title>AWAKE</title>
-<link rel="stylesheet" href="css/app.css?v=48">
-<link rel="stylesheet" href="css/garden.css?v=48">
+<link rel="stylesheet" href="css/app.css?v=49">
+<link rel="stylesheet" href="css/garden.css?v=49">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -212,10 +212,6 @@
         <div class="nrow"><label class="chk"><input type="checkbox" class="sw" id="nMemo"> From my garden</label><input type="time" id="nMemoT" value="19:30" class="tin" aria-label="Time for something from your garden"></div>
       </div>
       <p class="hint" id="dailyHint"></p>
-      <div class="lbl">Your garden</div>
-      <div class="gsrow"><button class="gsb" id="gsExport">Save a copy</button><button class="gsb" id="gsImport">Restore a copy</button><input type="file" id="gsFile" accept=".json,application/json" hidden></div>
-      <button class="gsline" id="gsSync"><span>Sync with my other devices</span><span class="gsst" id="gsState">Off</span><svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-      <p class="hint">Your garden is kept on this device. A copy, or sync, keeps it safe if the app is removed or you change phones.</p>
       <details class="more"><summary>More: season colors</summary>
       <div class="lbl">Season colors</div>
       <div class="seg mus" id="seasonSeg"><button data-s="auto">Automatic</button><button data-s="spring">Spring</button><button data-s="summer">Summer</button><button data-s="autumn">Autumn</button><button data-s="winter">Winter</button></div>
@@ -230,37 +226,12 @@
     <div class="sh-b" id="collBody"></div>
   </div>
 
-  <div class="sheet" id="shSync" role="dialog" aria-modal="true" aria-labelledby="syH">
-    <div class="sh-h"><h2 id="syH">Sync your garden</h2><button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" class="i"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <div class="sh-b">
-      <div id="syOff">
-        <p class="sy-p">Keep the same garden on your iPhone and iPad. Entries and photos are locked with a private code on this device before they leave it, so no one else can read them, including us.</p>
-        <button class="sy-btn pri" id="syStart">Start syncing</button>
-        <button class="sy-btn" id="syHave">I have a code from another device</button>
-        <div id="syJoinBox" hidden>
-          <input class="sy-in" id="syIn" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" aria-label="Sync code">
-          <button class="sy-btn pri" id="syJoin">Join</button>
-          <p class="hint">Both gardens are merged. Nothing is lost.</p>
-        </div>
-      </div>
-      <div id="syOn" hidden>
-        <div class="lbl">Your code</div>
-        <div class="sy-code"><span id="syCode"></span><button class="gsb" id="syCopy">Copy</button></div>
-        <p class="hint">On your other device, open Settings, then Sync with my other devices, then “I have a code”. Keep this code private: anyone with it can open your garden. Without it, your garden can’t be recovered.</p>
-        <p class="sy-p" id="syStatus"></p>
-        <button class="sy-btn" id="syNow">Sync now</button>
-        <button class="sy-btn quiet" id="syStop">Stop syncing on this device</button>
-      </div>
-    </div>
-  </div>
-
   <div class="toast" id="toast" role="status"></div>
   <audio id="nar" preload="auto"></audio>
 </div>
 
-<script src="js/ripples.js?v=48"></script>
-<script src="js/garden.js?v=48"></script>
-<script src="js/sync.js?v=48"></script>
+<script src="js/ripples.js?v=49"></script>
+<script src="js/garden.js?v=49"></script>
 <script>if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
