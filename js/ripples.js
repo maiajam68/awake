@@ -398,19 +398,22 @@ const NAT_BY_IMG={'r2':'lake','r3':'breeze','r4':'birds','r5':'breeze','r6':'lak
   '13-misty-forest':'breeze','14-little-bird':'birds','15-ocean-sunset':'ocean','16-water-lily':'lake','17-country-path':'birds','18-crescent-moon':'night',
   'lantern-doorway-minimal':'birds','stone-lantern-sakura':'birds','torii-gate-lake':'lake'};
 function natFor(rid){if(rid==='r1')return 'birds';const im=(ART[rid]&&ART[rid].img)||'';const k=im.split('/').pop().replace(/\.jpg$/,'');return NAT_BY_IMG[k]||'breeze'}
-const nBuf={};let nSrc=null,nGain=null,nKind='';
+const nBuf={};let nSrc=null,nGain=null,nKind='',nOld=[];
 const NAT_PAD=.25,NAT_LEN=40;            // each file: 0.25 s lead-in, a seamless 40 s loop, 0.25 s tail
 async function setNature(kind){
   if(!AC||kind===nKind)return;nKind=kind;
   if(!nGain){nGain=AC.createGain();nGain.gain.value=0;nGain.connect(AC.destination)}
-  const old=nSrc;nSrc=null;if(old){old._g.gain.setTargetAtTime(0,AC.currentTime,.8);setTimeout(()=>{try{old.stop()}catch(e){}},4000)}
+  // one soundscape at a time: cut any earlier fade short, fade the current one out, then the new one comes in
+  const now=AC.currentTime,old=nSrc;nSrc=null;
+  nOld.forEach(x=>{try{x._g.gain.cancelScheduledValues(now);x._g.gain.setValueAtTime(x._g.gain.value,now);x._g.gain.linearRampToValueAtTime(0,now+.06);x.stop(now+.1)}catch(e){}});nOld=[];
+  if(old){try{const g=old._g.gain;g.cancelScheduledValues(now);g.setValueAtTime(g.value,now);g.linearRampToValueAtTime(0,now+.7);old.stop(now+.75);nOld.push(old);old.onended=()=>{nOld=nOld.filter(x=>x!==old)}}catch(e){}}
   applyLevels();
   try{if(!nBuf[kind]){const r=await fetch('audio/nature-'+kind+'.mp3');const b=await AC.decodeAudioData(await r.arrayBuffer());
     for(const k in nBuf)if(k!==kind&&k!==(old&&old._k))delete nBuf[k];nBuf[kind]=b}}catch(e){return}
   if(nKind!==kind||nSrc)return;
   const src=AC.createBufferSource(),g=AC.createGain(),b=nBuf[kind];src.buffer=b;src.loop=true;
   const lead=Math.max(0,Math.min(NAT_PAD,(b.duration-NAT_LEN)/2));src.loopStart=lead;src.loopEnd=lead+Math.min(NAT_LEN,b.duration-2*lead);
-  g.gain.value=0;src.connect(g).connect(nGain);src._g=g;src._k=kind;src.start(0,lead+Math.random()*20);g.gain.setTargetAtTime(1,AC.currentTime,1.2);nSrc=src;applyLevels();
+  const t0=AC.currentTime,wait=nOld.length?.7:0;g.gain.value=0;g.gain.setValueAtTime(0,t0+wait);g.gain.linearRampToValueAtTime(1,t0+wait+1.6);src.connect(g).connect(nGain);src._g=g;src._k=kind;src.start(0,lead+Math.random()*20);nSrc=src;applyLevels();
 }
 new MutationObserver(()=>applyLevels()).observe(app,{attributes:true,attributeFilter:['class']});
 window.AWNAT=()=>({kind:nKind,playing:!!nSrc,gain:nGain?+nGain.gain.value.toFixed(3):0,loop:nSrc?[+nSrc.loopStart.toFixed(3),+nSrc.loopEnd.toFixed(3),+nSrc.buffer.duration.toFixed(3)]:null});
