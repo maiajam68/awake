@@ -99,3 +99,18 @@ Kept thoughts, notes, daily memo choices and settings are saved on the device in
 ## Going native later
 
 The same code can be wrapped as iOS and Android apps with Capacitor, which adds real home-screen widgets, notifications and store distribution, once the web version feels right on real devices.
+
+## Android app (native/)
+
+The Android app is the same web app wrapped with Capacitor, plus native audio: narration and music
+play through Android's media player (`PlaybackService` + `AwakeAudioPlugin`), so they keep going with
+the screen locked and show controls on the lock screen. `js/native.js` connects the app to it and does
+nothing on the website.
+
+- **Build:** every push to `main` that touches the app builds a debug APK on GitHub
+  (Actions → "Android app" → latest run → Artifacts → `awake-debug-apk`).
+- **Install:** unzip the artifact on an Android phone and open `app-debug.apk` (allow installs from
+  your browser or Files app when asked), or drag it onto an emulator in Android Studio.
+- **Build locally:** `cd native && npm ci && npm run sync`, then open `native/android` in Android Studio.
+- Edit the web app at the repo root as usual; `npm run sync` copies it into the Android project.
+- Not in the app yet: reminders (web push only), sharing via the Android share sheet.
