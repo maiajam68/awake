@@ -243,9 +243,62 @@ export class Hub extends DurableObject {
   }
 }
 
+/* ---------- Garden sync ----------
+   Each synced Garden has its own small store, addressed by an id derived from the person's sync code.
+   Everything arrives encrypted on the device (AES-GCM, key derived from the same code): this server
+   only ever sees opaque bytes, never entries or photos. */
+const GID = /^[0-9a-f]{64}$/, PKEY = /^[A-Za-z0-9._-]{1,80}$/;
+const MAX_DATA = 1500000, MAX_PHOTO = 1900000, MAX_PHOTOS = 3000;
+export class Garden extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS g(k INTEGER PRIMARY KEY CHECK (k = 1), v INTEGER, data BLOB, at INTEGER);
+      CREATE TABLE IF NOT EXISTS p(key TEXT PRIMARY KEY, data BLOB, at INTEGER);`);
+  }
+  async fetch(request) {
+    const url = new URL(request.url), parts = url.pathname.split("/"), key = parts[5], m = request.method;
+    if (parts.length >= 5 && parts[4] !== "" && !(parts[4] === "p" && key)) return json({ error: "path" }, 404);
+    if (!key) {                                          // /api/garden/<gid>
+      const row = this.sql.exec("SELECT v, data FROM g WHERE k = 1").toArray()[0];
+      if (m === "GET") return row ? new Response(row.data, { headers: { "x-v": String(row.v), "cache-control": "no-store" } }) : json({ v: 0 }, 404);
+      if (m === "PUT") {
+        const want = parseInt(request.headers.get("x-v") || "0", 10), cur = row ? row.v : 0;
+        if (want !== cur) return json({ v: cur, conflict: true }, 409);
+        const body = await request.arrayBuffer();
+        if (!body.byteLength || body.byteLength > MAX_DATA) return json({ error: "size" }, 413);
+        this.sql.exec("INSERT INTO g(k, v, data, at) VALUES(1, ?, ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, data = excluded.data, at = excluded.at", cur + 1, body, Date.now());
+        return json({ v: cur + 1 });
+      }
+      if (m === "DELETE") { this.sql.exec("DELETE FROM g"); this.sql.exec("DELETE FROM p"); return json({ ok: true }); }
+      return json({ error: "method" }, 405);
+    }
+    if (parts[4] !== "p" || !PKEY.test(key) || parts.length > 6) return json({ error: "path" }, 404);
+    if (m === "GET") {
+      const row = this.sql.exec("SELECT data FROM p WHERE key = ?", key).toArray()[0];
+      return row ? new Response(row.data, { headers: { "cache-control": "no-store" } }) : json({ error: "missing" }, 404);
+    }
+    if (m === "PUT") {
+      const body = await request.arrayBuffer();
+      if (!body.byteLength || body.byteLength > MAX_PHOTO) return json({ error: "size" }, 413);
+      const n = this.sql.exec("SELECT COUNT(*) AS n FROM p WHERE key <> ?", key).one().n;
+      if (n >= MAX_PHOTOS) return json({ error: "full" }, 507);
+      this.sql.exec("INSERT INTO p(key, data, at) VALUES(?, ?, ?) ON CONFLICT(key) DO UPDATE SET data = excluded.data, at = excluded.at", key, body, Date.now());
+      return json({ ok: true });
+    }
+    if (m === "DELETE") { this.sql.exec("DELETE FROM p WHERE key = ?", key); return json({ ok: true }); }
+    return json({ error: "method" }, 405);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/garden/")) {       // /api/garden/<gid>[/p/<key>]
+      const gid = url.pathname.split("/")[3] || "";
+      if (!GID.test(gid)) return json({ error: "id" }, 404);
+      return env.GARDEN.get(env.GARDEN.idFromName("g:" + gid)).fetch(request);
+    }
     if (url.pathname.startsWith("/api/push/")) {
       const hub = env.HUB.get(env.HUB.idFromName("main"));
       return hub.fetch(request);
