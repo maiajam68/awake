@@ -107,13 +107,14 @@ function initAudio(){
   if(P.music!=='off')setMusic(P.music);
 }
 function plip(v=1){if(!AC||!P.sound||!amb||AC.state!=='running'||document.hidden)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),f=R(620,1100);o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.9,t+.08);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.03*v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.2)}
-const nar=$('#nar');
+const nar=(window.AWN&&AWN.narration)||$('#nar');   // in the native app: the native player (js/native.js)
 function rampTo(p,v,tc){const t=AC.currentTime;try{p.cancelScheduledValues(t);p.setValueAtTime(p.value,t);p.setTargetAtTime(v,t,tc)}catch(e){p.value=v}}
 function fadeStop(s){const t=AC.currentTime;try{const g=s._g.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.3);s.stop(t+.35)}catch(e){try{s.stop()}catch(x){}}}
 function applyLevels(){
   nar.volume=P.sound?P.vv/100:0; nar.muted=!P.sound;
   if(!AC)return;
   const mL=P.sound&&P.music!=='off'?(P.mv/100)*.55*(nar.paused?1:.62):0;
+  if(window.AWN&&AWN.narration){AWN.music(mL>0?'audio/music-'+P.music+'.mp3':null,mL);return}   // native app: music plays natively
   if(mGain)rampTo(mGain.gain,mL,.7);
   // At zero the music really stops (a fading gain can leave it faintly audible on iOS); it starts again when raised.
   if(mL<=0){if(mSrc){fadeStop(mSrc);mSrc=null}}else if(!mSrc&&!mLoading)setMusic(P.music);
@@ -331,7 +332,7 @@ async function drawCard(){
   try{$('#cardImg').src=cv.toDataURL('image/jpeg',.88)}catch(e){}
 }
 function giftURL(){const q=new URLSearchParams({g:sendRid});const n=$('#sendNote').value.trim(),f=$('#sendFrom').value.trim();if(n)q.set('n',n);if(f)q.set('f',f);
-  return location.origin+location.pathname.replace(/index\.html$/,'')+'?'+q.toString()}
+  return (window.AWN?AWN.site:location.origin+location.pathname.replace(/index\.html$/,''))+'?'+q.toString()}
 let cardFile=null,cardJob=null;function prepCard(){cardFile=null;const job=cardJob=(async()=>{await drawCard();const b=await new Promise(ok=>$('#card').toBlob(ok,'image/jpeg',.9));if(job===cardJob&&b)cardFile=new File([b],'awake-ripple.jpg',{type:'image/jpeg'})})();return job}
 let cardT=0;const redraw=()=>{cardFile=null;clearTimeout(cardT);cardT=setTimeout(prepCard,180)};
 $('#sendNote').addEventListener('input',redraw);$('#sendFrom').addEventListener('input',redraw);
@@ -386,6 +387,7 @@ const mBuf={}; let mSrc=null, mGain=null, mLoading=false;
 function renderMusicSeg(){$$('#musicSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===P.music))}
 async function setMusic(id){
   P.music=id; savePrefs(); renderMusicSeg(); if(!AC)return;
+  if(window.AWN&&AWN.narration){applyLevels();return}
   if(!mGain){mGain=AC.createGain();mGain.gain.value=0;mGain.connect(AC.destination)}
   const old=mSrc; mSrc=null; if(old){old._g.gain.setTargetAtTime(0,AC.currentTime,.6);setTimeout(()=>{try{old.stop()}catch(e){}},3000)}
   if(id==='off'||!P.sound||P.mv<=0){applyLevels();return}
@@ -397,7 +399,7 @@ async function setMusic(id){
 }
 
 
-const VOL_OK=(()=>{try{const a=document.createElement('audio');a.volume=.5;return Math.abs(a.volume-.5)<.01}catch(e){return false}})();
+const VOL_OK=!!(window.AWN&&AWN.narration)||(()=>{try{const a=document.createElement('audio');a.volume=.5;return Math.abs(a.volume-.5)<.01}catch(e){return false}})();
 if(!VOL_OK){const v=$('#vVol');if(v){v.previousElementSibling.hidden=true;v.hidden=true;const h=document.createElement('p');h.className='hint';h.textContent='The voice follows your device’s volume.';v.parentElement.after(h)}}
 
 /* ---------- screens ---------- */
@@ -412,7 +414,7 @@ function go(id){app.dataset.scr=id;if(id===cur)return;if(id==='sRead')setTimeout
 let settleT=0, capIdx=-2, capFlip=false;
 const V=()=>{const tv=TIM[CUR.id]||{},k=tv[P.voice]?P.voice:'bella',x=tv[k]||{t:[],d:30};return {src:'audio/'+CUR.id+'-'+k+'.mp3?v=3',t:x.t,d:x.d}};
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-function setSrc(){const want=V().src;if(!nar.src.endsWith(want)){nar.src=want;nar.load()}$('#tDur').textContent=fmt(V().d)}
+function setSrc(){const want=V().src;if(!nar.src.endsWith(want)){if(window.AWN&&AWN.meta)AWN.meta({title:CUR.title,artist:'AWAKE · Ripples',artwork:thumbOf(CUR)});nar.src=want;nar.load()}$('#tDur').textContent=fmt(V().d)}
 function showCap(i){
   if(i===capIdx)return; capIdx=i; capFlip=!capFlip;
   const inn=capFlip?$('#capA'):$('#capB'), out=capFlip?$('#capB'):$('#capA');

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AWAKE</string>
+    <string name="title_activity_main">AWAKE</string>
+    <string name="package_name">com.pocketwhale.awake</string>
+    <string name="custom_url_scheme">com.pocketwhale.awake</string>
+</resources>

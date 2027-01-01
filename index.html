@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2F1E9">
 <title>AWAKE</title>
-<link rel="stylesheet" href="css/app.css?v=52">
-<link rel="stylesheet" href="css/garden.css?v=52">
+<link rel="stylesheet" href="css/app.css?v=53">
+<link rel="stylesheet" href="css/garden.css?v=53">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -206,12 +206,14 @@
       <label class="chk"><input type="checkbox" class="sw" id="sOn"> Sound</label>
       <div class="lbl">Levels</div>
       <div class="vol"><span>Voice</span><input type="range" id="vVol" min="0" max="100" aria-label="Voice volume"><span>Music</span><input type="range" id="mVol" min="0" max="100" aria-label="Music volume"></div>
+      <div class="webonly">
       <div class="lbl">Notifications</div>
       <div class="nrows" id="nRows">
         <div class="nrow"><label class="chk"><input type="checkbox" class="sw" id="nToday"> Today’s Ripple</label><input type="time" id="nTodayT" value="08:30" class="tin" aria-label="Time for today’s Ripple"></div>
         <div class="nrow"><label class="chk"><input type="checkbox" class="sw" id="nMemo"> From my garden</label><input type="time" id="nMemoT" value="19:30" class="tin" aria-label="Time for something from your garden"></div>
       </div>
       <p class="hint" id="dailyHint"></p>
+      </div>
       <details class="more"><summary>More: season colors</summary>
       <div class="lbl">Season colors</div>
       <div class="seg mus" id="seasonSeg"><button data-s="auto">Automatic</button><button data-s="spring">Spring</button><button data-s="summer">Summer</button><button data-s="autumn">Autumn</button><button data-s="winter">Winter</button></div>
@@ -230,8 +232,9 @@
   <audio id="nar" preload="auto"></audio>
 </div>
 
-<script src="js/ripples.js?v=52"></script>
-<script src="js/garden.js?v=52"></script>
-<script>if("serviceWorker" in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script src="js/native.js?v=53"></script>
+<script src="js/ripples.js?v=53"></script>
+<script src="js/garden.js?v=53"></script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:"&&!window.Capacitor)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

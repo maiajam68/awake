@@ -1,0 +1,9 @@
+{
+  "appId": "com.pocketwhale.awake",
+  "appName": "AWAKE",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#fbfaf7",
+    "allowMixedContent": false
+  }
+}

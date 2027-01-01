@@ -1,0 +1,17 @@
+{
+  "name": "awake-native",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AWAKE as a native app (Capacitor). The web app at the repo root is the source; `npm run sync` copies it in.",
+  "scripts": {
+    "web": "node copy-web.mjs",
+    "sync": "node copy-web.mjs && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}
